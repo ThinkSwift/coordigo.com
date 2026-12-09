@@ -5,7 +5,9 @@
         "appIDs": ["39P72BL7K9.Coordigo"],
         "components": [
           { "/": "/mystery", "comment": "Mystery Pictures: the picture is in the #fragment; the app opens it into the Inbox" },
-          { "/": "/mystery/*" }
+          { "/": "/mystery/*" },
+          { "/": "/turn", "comment": "Rotate: a friend's puzzle is in the #fragment; the app (6.3 and later) deals it in Rotate" },
+          { "/": "/turn/*" }
         ]
       }
     ]
