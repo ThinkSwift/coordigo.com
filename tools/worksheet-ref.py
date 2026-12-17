@@ -18,6 +18,9 @@ def build():
     # the app's icon from its asset catalog (a command-line tool has no bundle to name it from)
     mark = SRC / 'Sources/Resources/Assets.xcassets/PrintMark.imageset/printmark.png'
     part = part.replace('NSImage(named: "PrintMark")', f'NSImage(contentsOfFile: "{mark}")')
+    # Words.swift also names the app's FreeSheet, so the tool carries just the plural it uses (Co 6.4, Words.lines)
+    if 'Words.' in part and 'enum Words' not in part:
+        part += '\nenum Words { static func lines(_ n: Int) -> String { String(localized: "\\(n) lines") } }\n'
     tmp = pathlib.Path(tempfile.mkdtemp())
     (tmp / 'Worksheet.swift').write_text('import Foundation\nimport CoreText\nimport AppKit\nimport SwiftUI\n\n' + part)
     (tmp / 'main.swift').write_text((HERE / 'worksheet-ref.swift').read_text())

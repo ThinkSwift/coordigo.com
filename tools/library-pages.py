@@ -13,7 +13,7 @@ sitemap entries in sitemap.xml. The head, the shared app menu, tabs, footer and 
 pages look like the rest of the site. Re-run whenever library.js changes (Coordigo scripts/web-library.py).
 """
 import base64, html, io, json, os, re, sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGIN = 'https://coordigo.com'
@@ -107,10 +107,15 @@ def render(d, size=600, pad=30):
     S = 3; W = size * S
     im = Image.new('RGB', (W, W), (255, 253, 248))
     side = (size - 2 * pad) * S; ox = oy = pad * S; u = side / 15
-    if d['pixels']:
-        raw = base64.b64decode(d['pixels'])
-        fills = Image.frombytes('RGBA', (d['w'], d['h']), raw).resize((int(side), int(side)), Image.NEAREST)
-        im.paste(fills, (ox, oy), fills)
+    # each face filled even-odd (its rings XORed: a hole stays open), in the engine's order (tools/library-data.mjs fills)
+    for f in d.get('fills') or []:
+        mask = Image.new('1', (W, W), 0)
+        for ring in re.findall(r'M([^MZ]+)Z', f['d']):
+            nums = [float(v) for v in re.findall(r'-?[\d.]+', ring)]
+            pts = [(ox + nums[i] * u, oy + nums[i + 1] * u) for i in range(0, len(nums) - 1, 2)]
+            one = Image.new('1', (W, W), 0); ImageDraw.Draw(one).polygon(pts, fill=1)
+            mask = ImageChops.logical_xor(mask, one)
+        im.paste(Image.new('RGB', (W, W), tuple(f['color'])), (0, 0), mask)
     dr = ImageDraw.Draw(im)
     lw = max(2, int(0.2 * u)); r = lw / 2
     for seg in d['segments']:
@@ -375,7 +380,7 @@ def stills(kind, d, h1):
     f = files_have(kind, d)
     if not f: return ''
     names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']
-    return ''.join(f'<img src="{u}" width="979" height="1267" tabindex="0" data-still alt="{h1}, page {i + 1}: {n}">' for i, (u, n) in enumerate(zip(f['img'], names)))
+    return ''.join(f'<img src="{u}" width="979" height="1267" tabindex="0" data-still alt="{h1} from CoordiGo, page {i + 1}: {n}">' for i, (u, n) in enumerate(zip(f['img'], names)))
 
 def sheet_page(kind, d, prev, nxt):
     sec = SEC[kind]; path = f'{sec["path"]}{d["id"]}/'; T = d['title']; t = T[0].lower() + T[1:] if T[:2] != T[:2].upper() else T
@@ -408,14 +413,20 @@ def sheet_page(kind, d, prev, nxt):
         desc = (f'Free {t} cross stitch pattern (PDF): {f["W"]} × {f["H"]} stitches, {f["colors"]} DMC colours plus black backstitch, '
                 f'a chart with symbols and a floss key. Letter or A4, in your language or English.')
         image = f'/cross-stitch/img/{d["id"]}.jpg'
-        pic = f'<figure class="sample hoop"><img src="{image}" width="600" height="648" alt="{esc(T)} cross stitch pattern, stitched in a hoop"></figure>'
+        pic = f'<figure class="sample hoop"><img src="{image}" width="600" height="648" alt="{esc(T)} cross stitch pattern from CoordiGo, stitched in a hoop"></figure>'
         words = ''
         ld_main = {'@type': 'CreativeWork', 'name': f'{T} cross stitch pattern', 'url': ORIGIN + path, 'image': ORIGIN + image,
                    'description': desc, 'isAccessibleForFree': True, 'genre': 'Cross stitch pattern', 'encodingFormat': 'application/pdf',
                    'inLanguage': LANGS, 'publisher': {'@id': 'https://swiftian.com/#org'}, 'isPartOf': {'@id': 'https://coordigo.com/#site'}}
     have_files = files_have(kind, d)
+    plain = h1.replace('&amp;', '&')
+    shots = [(ORIGIN + image, f'{T} cross stitch pattern from CoordiGo, stitched in a hoop' if kind == 'stitch' else alt(d))]
     if have_files:
-        ld_main['image'] = [ld_main['image']] + [ORIGIN + u for u in have_files['img']]
+        names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']
+        shots += [(ORIGIN + u, f'{plain} from CoordiGo, page {i + 1}: {n}') for i, (u, n) in enumerate(zip(have_files['img'], names))]
+    ld_main['image'] = [{'@type': 'ImageObject', 'contentUrl': u, 'url': u, 'caption': c, 'creditText': 'CoordiGo',
+                         'creator': {'@id': 'https://swiftian.com/#org'}, 'copyrightNotice': '© Swiftian Inc. · free to print and share'}
+                        for u, c in shots]
     graph = ([ld_main] if ld_main else []) + [{'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': sec['crumb'], 'item': ORIGIN + sec['path']},
         {'@type': 'ListItem', 'position': 2, 'name': h1.replace('&amp;', '&'), 'item': ORIGIN + path}]}]
@@ -456,9 +467,9 @@ def sheet_page(kind, d, prev, nxt):
 
 def hub_tile(kind, d):
     if kind == 'stitch':
-        href, src, w, h, alt_ = f'/cross-stitch/{d["id"]}/', f'/cross-stitch/img/{d["id"]}.jpg', 600, 648, f'{d["title"]} cross stitch pattern, stitched in a hoop'
+        href, src, w, h, alt_ = f'/cross-stitch/{d["id"]}/', f'/cross-stitch/img/{d["id"]}.jpg', 600, 648, f'{d["title"]} cross stitch pattern from CoordiGo, stitched in a hoop'
     else:
-        href, src, w, h, alt_ = f'/library/{d["id"]}/', f'/library/img/{d["id"]}.png', 600, 600, f'{d["title"]} mystery picture'
+        href, src, w, h, alt_ = f'/library/{d["id"]}/', f'/library/img/{d["id"]}.png', 600, 600, f'{d["title"]} mystery picture from CoordiGo'
     return (f'<a class="tile" href="{href}"><div class="face{" hoop" if kind == "stitch" else ""}"><img src="{src}" width="{w}" height="{h}" '
             f'loading="lazy" alt="{esc(alt_)}"></div><div class="t">{esc(d["title"])}</div></a>')
 
@@ -533,6 +544,9 @@ for base, img in ([('cross-stitch', lambda i: f'/cross-stitch/img/{i}.jpg')] if 
     urls += [f'  <url><loc>{ORIGIN}/{base}/</loc></url>'] + [f'  <url><loc>{ORIGIN}/{base}/{k}/</loc></url>' for k in range(2, hub_count('stitch') + 1)]
     urls += [f'  <url><loc>{ORIGIN}/{base}/{d["id"]}/</loc>{sm_images("stitch", d, img(d["id"]))}</url>' for d in newest]
 
+import datetime
+TODAY = datetime.date.today().isoformat()
+urls = [u.replace('</loc>', f'</loc><lastmod>{TODAY}</lastmod>', 1) for u in urls]
 sm = sm.replace('</urlset>', '\n'.join(urls) + '\n</urlset>')
 # what tools/page-files.py makes: each page's two images
 json.dump({'library': {d['id']: files_of('library', d) for d in order}, 'stitch': {d['id']: files_of('stitch', d) for d in newest} if STITCH else {}},

@@ -1,5 +1,497 @@
 {
  "library": {
+  "next3-skier": {
+   "img": [
+    "/library/files/next3-skier/skier-mystery-picture-worksheet.webp",
+    "/library/files/next3-skier/skier-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-cardinal": {
+   "img": [
+    "/library/files/next3-cardinal/cardinal-on-a-snowy-branch-mystery-picture-worksheet.webp",
+    "/library/files/next3-cardinal/cardinal-on-a-snowy-branch-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-hot-cocoa": {
+   "img": [
+    "/library/files/next3-hot-cocoa/hot-cocoa-mystery-picture-worksheet.webp",
+    "/library/files/next3-hot-cocoa/hot-cocoa-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-snow-globe": {
+   "img": [
+    "/library/files/next3-snow-globe/snow-globe-mystery-picture-worksheet.webp",
+    "/library/files/next3-snow-globe/snow-globe-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-nutcracker": {
+   "img": [
+    "/library/files/next3-nutcracker/nutcracker-mystery-picture-worksheet.webp",
+    "/library/files/next3-nutcracker/nutcracker-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-anubis": {
+   "img": [
+    "/library/files/next3-anubis/anubis-mystery-picture-worksheet.webp",
+    "/library/files/next3-anubis/anubis-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-husky": {
+   "img": [
+    "/library/files/next3-husky/husky-mystery-picture-worksheet.webp",
+    "/library/files/next3-husky/husky-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-falcon-on-glove": {
+   "img": [
+    "/library/files/next3-falcon-on-glove/falcon-on-a-glove-mystery-picture-worksheet.webp",
+    "/library/files/next3-falcon-on-glove/falcon-on-a-glove-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-ice-fishing-hut": {
+   "img": [
+    "/library/files/next3-ice-fishing-hut/ice-fishing-hut-mystery-picture-worksheet.webp",
+    "/library/files/next3-ice-fishing-hut/ice-fishing-hut-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-trojan-horse": {
+   "img": [
+    "/library/files/next3-trojan-horse/trojan-horse-mystery-picture-worksheet.webp",
+    "/library/files/next3-trojan-horse/trojan-horse-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-igloo": {
+   "img": [
+    "/library/files/next3-igloo/igloo-at-night-mystery-picture-worksheet.webp",
+    "/library/files/next3-igloo/igloo-at-night-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-rangoli": {
+   "img": [
+    "/library/files/next3-rangoli/rangoli-mystery-picture-worksheet.webp",
+    "/library/files/next3-rangoli/rangoli-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-festival-elephant": {
+   "img": [
+    "/library/files/next3-festival-elephant/festival-elephant-mystery-picture-worksheet.webp",
+    "/library/files/next3-festival-elephant/festival-elephant-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-toy-train": {
+   "img": [
+    "/library/files/next3-toy-train/toy-train-under-the-tree-mystery-picture-worksheet.webp",
+    "/library/files/next3-toy-train/toy-train-under-the-tree-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-downhill-skier": {
+   "img": [
+    "/library/files/next3-downhill-skier/downhill-skier-mystery-picture-worksheet.webp",
+    "/library/files/next3-downhill-skier/downhill-skier-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-sabre-toothed-cat": {
+   "img": [
+    "/library/files/next3-sabre-toothed-cat/sabre-toothed-cat-mystery-picture-worksheet.webp",
+    "/library/files/next3-sabre-toothed-cat/sabre-toothed-cat-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-kappa": {
+   "img": [
+    "/library/files/next3-kappa/kappa-mystery-picture-worksheet.webp",
+    "/library/files/next3-kappa/kappa-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-dodo": {
+   "img": [
+    "/library/files/next3-dodo/dodo-mystery-picture-worksheet.webp",
+    "/library/files/next3-dodo/dodo-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-outrigger-canoe": {
+   "img": [
+    "/library/files/next3-outrigger-canoe/outrigger-canoe-mystery-picture-worksheet.webp",
+    "/library/files/next3-outrigger-canoe/outrigger-canoe-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-henna-hand": {
+   "img": [
+    "/library/files/next3-henna-hand/henna-hand-mystery-picture-worksheet.webp",
+    "/library/files/next3-henna-hand/henna-hand-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-advent-candles": {
+   "img": [
+    "/library/files/next3-advent-candles/advent-candles-mystery-picture-worksheet.webp",
+    "/library/files/next3-advent-candles/advent-candles-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-angel-topper": {
+   "img": [
+    "/library/files/next3-angel-topper/angel-tree-topper-mystery-picture-worksheet.webp",
+    "/library/files/next3-angel-topper/angel-tree-topper-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-christmas-pudding": {
+   "img": [
+    "/library/files/next3-christmas-pudding/christmas-pudding-mystery-picture-worksheet.webp",
+    "/library/files/next3-christmas-pudding/christmas-pudding-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-eye-of-horus": {
+   "img": [
+    "/library/files/next3-eye-of-horus/eye-of-horus-mystery-picture-worksheet.webp",
+    "/library/files/next3-eye-of-horus/eye-of-horus-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-moai": {
+   "img": [
+    "/library/files/next3-moai/moai-mystery-picture-worksheet.webp",
+    "/library/files/next3-moai/moai-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-snowy-owl": {
+   "img": [
+    "/library/files/next3-snowy-owl/snowy-owl-mystery-picture-worksheet.webp",
+    "/library/files/next3-snowy-owl/snowy-owl-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-yeti": {
+   "img": [
+    "/library/files/next3-yeti/yeti-mystery-picture-worksheet.webp",
+    "/library/files/next3-yeti/yeti-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-pan-flute": {
+   "img": [
+    "/library/files/next3-pan-flute/pan-flute-mystery-picture-worksheet.webp",
+    "/library/files/next3-pan-flute/pan-flute-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-ant-grasshopper": {
+   "img": [
+    "/library/files/next3-ant-grasshopper/ant-and-grasshopper-mystery-picture-worksheet.webp",
+    "/library/files/next3-ant-grasshopper/ant-and-grasshopper-mystery-picture-answer.webp"
+   ]
+  },
+  "next3-flying-carpet": {
+   "img": [
+    "/library/files/next3-flying-carpet/flying-carpet-mystery-picture-worksheet.webp",
+    "/library/files/next3-flying-carpet/flying-carpet-mystery-picture-answer.webp"
+   ]
+  },
+  "scream": {
+   "img": [
+    "/library/files/scream/the-scream-mystery-picture-worksheet.webp",
+    "/library/files/scream/the-scream-mystery-picture-answer.webp"
+   ]
+  },
+  "pearl_earring": {
+   "img": [
+    "/library/files/pearl_earring/girl-with-a-pearl-earring-mystery-picture-worksheet.webp",
+    "/library/files/pearl_earring/girl-with-a-pearl-earring-mystery-picture-answer.webp"
+   ]
+  },
+  "pagoda": {
+   "img": [
+    "/library/files/pagoda/pagoda-mystery-picture-worksheet.webp",
+    "/library/files/pagoda/pagoda-mystery-picture-answer.webp"
+   ]
+  },
+  "earth": {
+   "img": [
+    "/library/files/earth/earth-s-layers-mystery-picture-worksheet.webp",
+    "/library/files/earth/earth-s-layers-mystery-picture-answer.webp"
+   ]
+  },
+  "starry_night": {
+   "img": [
+    "/library/files/starry_night/the-starry-night-mystery-picture-worksheet.webp",
+    "/library/files/starry_night/the-starry-night-mystery-picture-answer.webp"
+   ]
+  },
+  "tower_crane": {
+   "img": [
+    "/library/files/tower_crane/tower-crane-mystery-picture-worksheet.webp",
+    "/library/files/tower_crane/tower-crane-mystery-picture-answer.webp"
+   ]
+  },
+  "geode": {
+   "img": [
+    "/library/files/geode/geode-split-open-mystery-picture-worksheet.webp",
+    "/library/files/geode/geode-split-open-mystery-picture-answer.webp"
+   ]
+  },
+  "anglerfish": {
+   "img": [
+    "/library/files/anglerfish/anglerfish-mystery-picture-worksheet.webp",
+    "/library/files/anglerfish/anglerfish-mystery-picture-answer.webp"
+   ]
+  },
+  "treehouse": {
+   "img": [
+    "/library/files/treehouse/treehouse-mystery-picture-worksheet.webp",
+    "/library/files/treehouse/treehouse-mystery-picture-answer.webp"
+   ]
+  },
+  "bakery": {
+   "img": [
+    "/library/files/bakery/corner-bakery-mystery-picture-worksheet.webp",
+    "/library/files/bakery/corner-bakery-mystery-picture-answer.webp"
+   ]
+  },
+  "ammonite": {
+   "img": [
+    "/library/files/ammonite/ammonite-fossil-mystery-picture-worksheet.webp",
+    "/library/files/ammonite/ammonite-fossil-mystery-picture-answer.webp"
+   ]
+  },
+  "bookshop": {
+   "img": [
+    "/library/files/bookshop/bookshop-mystery-picture-worksheet.webp",
+    "/library/files/bookshop/bookshop-mystery-picture-answer.webp"
+   ]
+  },
+  "hahoe_mask": {
+   "img": [
+    "/library/files/hahoe_mask/hahoe-mask-mystery-picture-worksheet.webp",
+    "/library/files/hahoe_mask/hahoe-mask-mystery-picture-answer.webp"
+   ]
+  },
+  "beanstalk": {
+   "img": [
+    "/library/files/beanstalk/beanstalk-mystery-picture-worksheet.webp",
+    "/library/files/beanstalk/beanstalk-mystery-picture-answer.webp"
+   ]
+  },
+  "solar_eclipse": {
+   "img": [
+    "/library/files/solar_eclipse/solar-eclipse-mystery-picture-worksheet.webp",
+    "/library/files/solar_eclipse/solar-eclipse-mystery-picture-answer.webp"
+   ]
+  },
+  "northern_lights": {
+   "img": [
+    "/library/files/northern_lights/northern-lights-mystery-picture-worksheet.webp",
+    "/library/files/northern_lights/northern-lights-mystery-picture-answer.webp"
+   ]
+  },
+  "monarch": {
+   "img": [
+    "/library/files/monarch/monarch-butterfly-mystery-picture-worksheet.webp",
+    "/library/files/monarch/monarch-butterfly-mystery-picture-answer.webp"
+   ]
+  },
+  "cable_car": {
+   "img": [
+    "/library/files/cable_car/cable-car-mystery-picture-worksheet.webp",
+    "/library/files/cable_car/cable-car-mystery-picture-answer.webp"
+   ]
+  },
+  "detective": {
+   "img": [
+    "/library/files/detective/detective-mystery-picture-worksheet.webp",
+    "/library/files/detective/detective-mystery-picture-answer.webp"
+   ]
+  },
+  "magic_lamp": {
+   "img": [
+    "/library/files/magic_lamp/magic-lamp-mystery-picture-worksheet.webp",
+    "/library/files/magic_lamp/magic-lamp-mystery-picture-answer.webp"
+   ]
+  },
+  "maneki_neko": {
+   "img": [
+    "/library/files/maneki_neko/maneki-neko-mystery-picture-worksheet.webp",
+    "/library/files/maneki_neko/maneki-neko-mystery-picture-answer.webp"
+   ]
+  },
+  "pumpkin_coach": {
+   "img": [
+    "/library/files/pumpkin_coach/pumpkin-coach-mystery-picture-worksheet.webp",
+    "/library/files/pumpkin_coach/pumpkin-coach-mystery-picture-answer.webp"
+   ]
+  },
+  "red_fuji": {
+   "img": [
+    "/library/files/red_fuji/red-fuji-mystery-picture-worksheet.webp",
+    "/library/files/red_fuji/red-fuji-mystery-picture-answer.webp"
+   ]
+  },
+  "red_riding_hood": {
+   "img": [
+    "/library/files/red_riding_hood/red-riding-hood-mystery-picture-worksheet.webp",
+    "/library/files/red_riding_hood/red-riding-hood-mystery-picture-answer.webp"
+   ]
+  },
+  "star_pinata": {
+   "img": [
+    "/library/files/star_pinata/star-pi-ata-mystery-picture-worksheet.webp",
+    "/library/files/star_pinata/star-pi-ata-mystery-picture-answer.webp"
+   ]
+  },
+  "sunbeams": {
+   "img": [
+    "/library/files/sunbeams/sunbeams-through-clouds-mystery-picture-worksheet.webp",
+    "/library/files/sunbeams/sunbeams-through-clouds-mystery-picture-answer.webp"
+   ]
+  },
+  "sunflowers": {
+   "img": [
+    "/library/files/sunflowers/sunflowers-in-a-vase-mystery-picture-worksheet.webp",
+    "/library/files/sunflowers/sunflowers-in-a-vase-mystery-picture-answer.webp"
+   ]
+  },
+  "pirate": {
+   "img": [
+    "/library/files/pirate/pirate-captain-mystery-picture-worksheet.webp",
+    "/library/files/pirate/pirate-captain-mystery-picture-answer.webp"
+   ]
+  },
+  "daruma": {
+   "img": [
+    "/library/files/daruma/daruma-mystery-picture-worksheet.webp",
+    "/library/files/daruma/daruma-mystery-picture-answer.webp"
+   ]
+  },
+  "greenhouse": {
+   "img": [
+    "/library/files/greenhouse/greenhouse-mystery-picture-worksheet.webp",
+    "/library/files/greenhouse/greenhouse-mystery-picture-answer.webp"
+   ]
+  },
+  "firefighter": {
+   "img": [
+    "/library/files/firefighter/firefighter-mystery-picture-worksheet.webp",
+    "/library/files/firefighter/firefighter-mystery-picture-answer.webp"
+   ]
+  },
+  "matryoshka": {
+   "img": [
+    "/library/files/matryoshka/matryoshka-mystery-picture-worksheet.webp",
+    "/library/files/matryoshka/matryoshka-mystery-picture-answer.webp"
+   ]
+  },
+  "orange": {
+   "img": [
+    "/library/files/orange/orange-cut-in-half-mystery-picture-worksheet.webp",
+    "/library/files/orange/orange-cut-in-half-mystery-picture-answer.webp"
+   ]
+  },
+  "typewriter": {
+   "img": [
+    "/library/files/typewriter/typewriter-mystery-picture-worksheet.webp",
+    "/library/files/typewriter/typewriter-mystery-picture-answer.webp"
+   ]
+  },
+  "chef": {
+   "img": [
+    "/library/files/chef/chef-mystery-picture-worksheet.webp",
+    "/library/files/chef/chef-mystery-picture-answer.webp"
+   ]
+  },
+  "rainbow": {
+   "img": [
+    "/library/files/rainbow/rainbow-after-rain-mystery-picture-worksheet.webp",
+    "/library/files/rainbow/rainbow-after-rain-mystery-picture-answer.webp"
+   ]
+  },
+  "excavator": {
+   "img": [
+    "/library/files/excavator/excavator-mystery-picture-worksheet.webp",
+    "/library/files/excavator/excavator-mystery-picture-answer.webp"
+   ]
+  },
+  "food_truck": {
+   "img": [
+    "/library/files/food_truck/food-truck-mystery-picture-worksheet.webp",
+    "/library/files/food_truck/food-truck-mystery-picture-answer.webp"
+   ]
+  },
+  "ballerina": {
+   "img": [
+    "/library/files/ballerina/ballerina-mystery-picture-worksheet.webp",
+    "/library/files/ballerina/ballerina-mystery-picture-answer.webp"
+   ]
+  },
+  "totem_pole": {
+   "img": [
+    "/library/files/totem_pole/totem-pole-mystery-picture-worksheet.webp",
+    "/library/files/totem_pole/totem-pole-mystery-picture-answer.webp"
+   ]
+  },
+  "mona_lisa": {
+   "img": [
+    "/library/files/mona_lisa/mona-lisa-mystery-picture-worksheet.webp",
+    "/library/files/mona_lisa/mona-lisa-mystery-picture-answer.webp"
+   ]
+  },
+  "seahorse": {
+   "img": [
+    "/library/files/seahorse/seahorse-mystery-picture-worksheet.webp",
+    "/library/files/seahorse/seahorse-mystery-picture-answer.webp"
+   ]
+  },
+  "whale": {
+   "img": [
+    "/library/files/whale/whale-mystery-picture-worksheet.webp",
+    "/library/files/whale/whale-mystery-picture-answer.webp"
+   ]
+  },
+  "windmill": {
+   "img": [
+    "/library/files/windmill/windmill-mystery-picture-worksheet.webp",
+    "/library/files/windmill/windmill-mystery-picture-answer.webp"
+   ]
+  },
+  "mole": {
+   "img": [
+    "/library/files/mole/mole-in-its-burrow-mystery-picture-worksheet.webp",
+    "/library/files/mole/mole-in-its-burrow-mystery-picture-answer.webp"
+   ]
+  },
+  "rapunzel_tower": {
+   "img": [
+    "/library/files/rapunzel_tower/rapunzel-s-tower-mystery-picture-worksheet.webp",
+    "/library/files/rapunzel_tower/rapunzel-s-tower-mystery-picture-answer.webp"
+   ]
+  },
+  "pocket_watch": {
+   "img": [
+    "/library/files/pocket_watch/pocket-watch-mystery-picture-worksheet.webp",
+    "/library/files/pocket_watch/pocket-watch-mystery-picture-answer.webp"
+   ]
+  },
+  "gingerbread_house": {
+   "img": [
+    "/library/files/gingerbread_house/gingerbread-house-mystery-picture-worksheet.webp",
+    "/library/files/gingerbread_house/gingerbread-house-mystery-picture-answer.webp"
+   ]
+  },
+  "diver": {
+   "img": [
+    "/library/files/diver/deep-sea-diver-mystery-picture-worksheet.webp",
+    "/library/files/diver/deep-sea-diver-mystery-picture-answer.webp"
+   ]
+  },
+  "nautilus": {
+   "img": [
+    "/library/files/nautilus/nautilus-shell-mystery-picture-worksheet.webp",
+    "/library/files/nautilus/nautilus-shell-mystery-picture-answer.webp"
+   ]
+  },
+  "tornado": {
+   "img": [
+    "/library/files/tornado/tornado-mystery-picture-worksheet.webp",
+    "/library/files/tornado/tornado-mystery-picture-answer.webp"
+   ]
+  },
+  "jellyfish": {
+   "img": [
+    "/library/files/jellyfish/jellyfish-mystery-picture-worksheet.webp",
+    "/library/files/jellyfish/jellyfish-mystery-picture-answer.webp"
+   ]
+  },
   "genre-greek-helmet": {
    "img": [
     "/library/files/genre-greek-helmet/crested-greek-helmet-mystery-picture-worksheet.webp",
@@ -1454,6 +1946,498 @@
   }
  },
  "stitch": {
+  "next3-skier": {
+   "img": [
+    "/cross-stitch/files/next3-skier/skier-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-skier/skier-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-cardinal": {
+   "img": [
+    "/cross-stitch/files/next3-cardinal/cardinal-on-a-snowy-branch-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-cardinal/cardinal-on-a-snowy-branch-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-hot-cocoa": {
+   "img": [
+    "/cross-stitch/files/next3-hot-cocoa/hot-cocoa-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-hot-cocoa/hot-cocoa-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-snow-globe": {
+   "img": [
+    "/cross-stitch/files/next3-snow-globe/snow-globe-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-snow-globe/snow-globe-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-nutcracker": {
+   "img": [
+    "/cross-stitch/files/next3-nutcracker/nutcracker-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-nutcracker/nutcracker-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-anubis": {
+   "img": [
+    "/cross-stitch/files/next3-anubis/anubis-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-anubis/anubis-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-husky": {
+   "img": [
+    "/cross-stitch/files/next3-husky/husky-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-husky/husky-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-falcon-on-glove": {
+   "img": [
+    "/cross-stitch/files/next3-falcon-on-glove/falcon-on-a-glove-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-falcon-on-glove/falcon-on-a-glove-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-ice-fishing-hut": {
+   "img": [
+    "/cross-stitch/files/next3-ice-fishing-hut/ice-fishing-hut-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-ice-fishing-hut/ice-fishing-hut-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-trojan-horse": {
+   "img": [
+    "/cross-stitch/files/next3-trojan-horse/trojan-horse-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-trojan-horse/trojan-horse-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-igloo": {
+   "img": [
+    "/cross-stitch/files/next3-igloo/igloo-at-night-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-igloo/igloo-at-night-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-rangoli": {
+   "img": [
+    "/cross-stitch/files/next3-rangoli/rangoli-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-rangoli/rangoli-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-festival-elephant": {
+   "img": [
+    "/cross-stitch/files/next3-festival-elephant/festival-elephant-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-festival-elephant/festival-elephant-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-toy-train": {
+   "img": [
+    "/cross-stitch/files/next3-toy-train/toy-train-under-the-tree-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-toy-train/toy-train-under-the-tree-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-downhill-skier": {
+   "img": [
+    "/cross-stitch/files/next3-downhill-skier/downhill-skier-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-downhill-skier/downhill-skier-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-sabre-toothed-cat": {
+   "img": [
+    "/cross-stitch/files/next3-sabre-toothed-cat/sabre-toothed-cat-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-sabre-toothed-cat/sabre-toothed-cat-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-kappa": {
+   "img": [
+    "/cross-stitch/files/next3-kappa/kappa-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-kappa/kappa-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-dodo": {
+   "img": [
+    "/cross-stitch/files/next3-dodo/dodo-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-dodo/dodo-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-outrigger-canoe": {
+   "img": [
+    "/cross-stitch/files/next3-outrigger-canoe/outrigger-canoe-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-outrigger-canoe/outrigger-canoe-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-henna-hand": {
+   "img": [
+    "/cross-stitch/files/next3-henna-hand/henna-hand-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-henna-hand/henna-hand-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-advent-candles": {
+   "img": [
+    "/cross-stitch/files/next3-advent-candles/advent-candles-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-advent-candles/advent-candles-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-angel-topper": {
+   "img": [
+    "/cross-stitch/files/next3-angel-topper/angel-tree-topper-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-angel-topper/angel-tree-topper-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-christmas-pudding": {
+   "img": [
+    "/cross-stitch/files/next3-christmas-pudding/christmas-pudding-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-christmas-pudding/christmas-pudding-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-eye-of-horus": {
+   "img": [
+    "/cross-stitch/files/next3-eye-of-horus/eye-of-horus-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-eye-of-horus/eye-of-horus-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-moai": {
+   "img": [
+    "/cross-stitch/files/next3-moai/moai-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-moai/moai-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-snowy-owl": {
+   "img": [
+    "/cross-stitch/files/next3-snowy-owl/snowy-owl-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-snowy-owl/snowy-owl-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-yeti": {
+   "img": [
+    "/cross-stitch/files/next3-yeti/yeti-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-yeti/yeti-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-pan-flute": {
+   "img": [
+    "/cross-stitch/files/next3-pan-flute/pan-flute-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-pan-flute/pan-flute-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-ant-grasshopper": {
+   "img": [
+    "/cross-stitch/files/next3-ant-grasshopper/ant-and-grasshopper-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-ant-grasshopper/ant-and-grasshopper-cross-stitch-chart.webp"
+   ]
+  },
+  "next3-flying-carpet": {
+   "img": [
+    "/cross-stitch/files/next3-flying-carpet/flying-carpet-cross-stitch-pattern.webp",
+    "/cross-stitch/files/next3-flying-carpet/flying-carpet-cross-stitch-chart.webp"
+   ]
+  },
+  "scream": {
+   "img": [
+    "/cross-stitch/files/scream/the-scream-cross-stitch-pattern.webp",
+    "/cross-stitch/files/scream/the-scream-cross-stitch-chart.webp"
+   ]
+  },
+  "pearl_earring": {
+   "img": [
+    "/cross-stitch/files/pearl_earring/girl-with-a-pearl-earring-cross-stitch-pattern.webp",
+    "/cross-stitch/files/pearl_earring/girl-with-a-pearl-earring-cross-stitch-chart.webp"
+   ]
+  },
+  "pagoda": {
+   "img": [
+    "/cross-stitch/files/pagoda/pagoda-cross-stitch-pattern.webp",
+    "/cross-stitch/files/pagoda/pagoda-cross-stitch-chart.webp"
+   ]
+  },
+  "earth": {
+   "img": [
+    "/cross-stitch/files/earth/earth-s-layers-cross-stitch-pattern.webp",
+    "/cross-stitch/files/earth/earth-s-layers-cross-stitch-chart.webp"
+   ]
+  },
+  "starry_night": {
+   "img": [
+    "/cross-stitch/files/starry_night/the-starry-night-cross-stitch-pattern.webp",
+    "/cross-stitch/files/starry_night/the-starry-night-cross-stitch-chart.webp"
+   ]
+  },
+  "tower_crane": {
+   "img": [
+    "/cross-stitch/files/tower_crane/tower-crane-cross-stitch-pattern.webp",
+    "/cross-stitch/files/tower_crane/tower-crane-cross-stitch-chart.webp"
+   ]
+  },
+  "geode": {
+   "img": [
+    "/cross-stitch/files/geode/geode-split-open-cross-stitch-pattern.webp",
+    "/cross-stitch/files/geode/geode-split-open-cross-stitch-chart.webp"
+   ]
+  },
+  "anglerfish": {
+   "img": [
+    "/cross-stitch/files/anglerfish/anglerfish-cross-stitch-pattern.webp",
+    "/cross-stitch/files/anglerfish/anglerfish-cross-stitch-chart.webp"
+   ]
+  },
+  "treehouse": {
+   "img": [
+    "/cross-stitch/files/treehouse/treehouse-cross-stitch-pattern.webp",
+    "/cross-stitch/files/treehouse/treehouse-cross-stitch-chart.webp"
+   ]
+  },
+  "bakery": {
+   "img": [
+    "/cross-stitch/files/bakery/corner-bakery-cross-stitch-pattern.webp",
+    "/cross-stitch/files/bakery/corner-bakery-cross-stitch-chart.webp"
+   ]
+  },
+  "ammonite": {
+   "img": [
+    "/cross-stitch/files/ammonite/ammonite-fossil-cross-stitch-pattern.webp",
+    "/cross-stitch/files/ammonite/ammonite-fossil-cross-stitch-chart.webp"
+   ]
+  },
+  "bookshop": {
+   "img": [
+    "/cross-stitch/files/bookshop/bookshop-cross-stitch-pattern.webp",
+    "/cross-stitch/files/bookshop/bookshop-cross-stitch-chart.webp"
+   ]
+  },
+  "hahoe_mask": {
+   "img": [
+    "/cross-stitch/files/hahoe_mask/hahoe-mask-cross-stitch-pattern.webp",
+    "/cross-stitch/files/hahoe_mask/hahoe-mask-cross-stitch-chart.webp"
+   ]
+  },
+  "beanstalk": {
+   "img": [
+    "/cross-stitch/files/beanstalk/beanstalk-cross-stitch-pattern.webp",
+    "/cross-stitch/files/beanstalk/beanstalk-cross-stitch-chart.webp"
+   ]
+  },
+  "solar_eclipse": {
+   "img": [
+    "/cross-stitch/files/solar_eclipse/solar-eclipse-cross-stitch-pattern.webp",
+    "/cross-stitch/files/solar_eclipse/solar-eclipse-cross-stitch-chart.webp"
+   ]
+  },
+  "northern_lights": {
+   "img": [
+    "/cross-stitch/files/northern_lights/northern-lights-cross-stitch-pattern.webp",
+    "/cross-stitch/files/northern_lights/northern-lights-cross-stitch-chart.webp"
+   ]
+  },
+  "monarch": {
+   "img": [
+    "/cross-stitch/files/monarch/monarch-butterfly-cross-stitch-pattern.webp",
+    "/cross-stitch/files/monarch/monarch-butterfly-cross-stitch-chart.webp"
+   ]
+  },
+  "cable_car": {
+   "img": [
+    "/cross-stitch/files/cable_car/cable-car-cross-stitch-pattern.webp",
+    "/cross-stitch/files/cable_car/cable-car-cross-stitch-chart.webp"
+   ]
+  },
+  "detective": {
+   "img": [
+    "/cross-stitch/files/detective/detective-cross-stitch-pattern.webp",
+    "/cross-stitch/files/detective/detective-cross-stitch-chart.webp"
+   ]
+  },
+  "magic_lamp": {
+   "img": [
+    "/cross-stitch/files/magic_lamp/magic-lamp-cross-stitch-pattern.webp",
+    "/cross-stitch/files/magic_lamp/magic-lamp-cross-stitch-chart.webp"
+   ]
+  },
+  "maneki_neko": {
+   "img": [
+    "/cross-stitch/files/maneki_neko/maneki-neko-cross-stitch-pattern.webp",
+    "/cross-stitch/files/maneki_neko/maneki-neko-cross-stitch-chart.webp"
+   ]
+  },
+  "pumpkin_coach": {
+   "img": [
+    "/cross-stitch/files/pumpkin_coach/pumpkin-coach-cross-stitch-pattern.webp",
+    "/cross-stitch/files/pumpkin_coach/pumpkin-coach-cross-stitch-chart.webp"
+   ]
+  },
+  "red_fuji": {
+   "img": [
+    "/cross-stitch/files/red_fuji/red-fuji-cross-stitch-pattern.webp",
+    "/cross-stitch/files/red_fuji/red-fuji-cross-stitch-chart.webp"
+   ]
+  },
+  "red_riding_hood": {
+   "img": [
+    "/cross-stitch/files/red_riding_hood/red-riding-hood-cross-stitch-pattern.webp",
+    "/cross-stitch/files/red_riding_hood/red-riding-hood-cross-stitch-chart.webp"
+   ]
+  },
+  "star_pinata": {
+   "img": [
+    "/cross-stitch/files/star_pinata/star-pi-ata-cross-stitch-pattern.webp",
+    "/cross-stitch/files/star_pinata/star-pi-ata-cross-stitch-chart.webp"
+   ]
+  },
+  "sunbeams": {
+   "img": [
+    "/cross-stitch/files/sunbeams/sunbeams-through-clouds-cross-stitch-pattern.webp",
+    "/cross-stitch/files/sunbeams/sunbeams-through-clouds-cross-stitch-chart.webp"
+   ]
+  },
+  "sunflowers": {
+   "img": [
+    "/cross-stitch/files/sunflowers/sunflowers-in-a-vase-cross-stitch-pattern.webp",
+    "/cross-stitch/files/sunflowers/sunflowers-in-a-vase-cross-stitch-chart.webp"
+   ]
+  },
+  "pirate": {
+   "img": [
+    "/cross-stitch/files/pirate/pirate-captain-cross-stitch-pattern.webp",
+    "/cross-stitch/files/pirate/pirate-captain-cross-stitch-chart.webp"
+   ]
+  },
+  "daruma": {
+   "img": [
+    "/cross-stitch/files/daruma/daruma-cross-stitch-pattern.webp",
+    "/cross-stitch/files/daruma/daruma-cross-stitch-chart.webp"
+   ]
+  },
+  "greenhouse": {
+   "img": [
+    "/cross-stitch/files/greenhouse/greenhouse-cross-stitch-pattern.webp",
+    "/cross-stitch/files/greenhouse/greenhouse-cross-stitch-chart.webp"
+   ]
+  },
+  "firefighter": {
+   "img": [
+    "/cross-stitch/files/firefighter/firefighter-cross-stitch-pattern.webp",
+    "/cross-stitch/files/firefighter/firefighter-cross-stitch-chart.webp"
+   ]
+  },
+  "matryoshka": {
+   "img": [
+    "/cross-stitch/files/matryoshka/matryoshka-cross-stitch-pattern.webp",
+    "/cross-stitch/files/matryoshka/matryoshka-cross-stitch-chart.webp"
+   ]
+  },
+  "orange": {
+   "img": [
+    "/cross-stitch/files/orange/orange-cut-in-half-cross-stitch-pattern.webp",
+    "/cross-stitch/files/orange/orange-cut-in-half-cross-stitch-chart.webp"
+   ]
+  },
+  "typewriter": {
+   "img": [
+    "/cross-stitch/files/typewriter/typewriter-cross-stitch-pattern.webp",
+    "/cross-stitch/files/typewriter/typewriter-cross-stitch-chart.webp"
+   ]
+  },
+  "chef": {
+   "img": [
+    "/cross-stitch/files/chef/chef-cross-stitch-pattern.webp",
+    "/cross-stitch/files/chef/chef-cross-stitch-chart.webp"
+   ]
+  },
+  "rainbow": {
+   "img": [
+    "/cross-stitch/files/rainbow/rainbow-after-rain-cross-stitch-pattern.webp",
+    "/cross-stitch/files/rainbow/rainbow-after-rain-cross-stitch-chart.webp"
+   ]
+  },
+  "excavator": {
+   "img": [
+    "/cross-stitch/files/excavator/excavator-cross-stitch-pattern.webp",
+    "/cross-stitch/files/excavator/excavator-cross-stitch-chart.webp"
+   ]
+  },
+  "food_truck": {
+   "img": [
+    "/cross-stitch/files/food_truck/food-truck-cross-stitch-pattern.webp",
+    "/cross-stitch/files/food_truck/food-truck-cross-stitch-chart.webp"
+   ]
+  },
+  "ballerina": {
+   "img": [
+    "/cross-stitch/files/ballerina/ballerina-cross-stitch-pattern.webp",
+    "/cross-stitch/files/ballerina/ballerina-cross-stitch-chart.webp"
+   ]
+  },
+  "totem_pole": {
+   "img": [
+    "/cross-stitch/files/totem_pole/totem-pole-cross-stitch-pattern.webp",
+    "/cross-stitch/files/totem_pole/totem-pole-cross-stitch-chart.webp"
+   ]
+  },
+  "mona_lisa": {
+   "img": [
+    "/cross-stitch/files/mona_lisa/mona-lisa-cross-stitch-pattern.webp",
+    "/cross-stitch/files/mona_lisa/mona-lisa-cross-stitch-chart.webp"
+   ]
+  },
+  "seahorse": {
+   "img": [
+    "/cross-stitch/files/seahorse/seahorse-cross-stitch-pattern.webp",
+    "/cross-stitch/files/seahorse/seahorse-cross-stitch-chart.webp"
+   ]
+  },
+  "whale": {
+   "img": [
+    "/cross-stitch/files/whale/whale-cross-stitch-pattern.webp",
+    "/cross-stitch/files/whale/whale-cross-stitch-chart.webp"
+   ]
+  },
+  "windmill": {
+   "img": [
+    "/cross-stitch/files/windmill/windmill-cross-stitch-pattern.webp",
+    "/cross-stitch/files/windmill/windmill-cross-stitch-chart.webp"
+   ]
+  },
+  "mole": {
+   "img": [
+    "/cross-stitch/files/mole/mole-in-its-burrow-cross-stitch-pattern.webp",
+    "/cross-stitch/files/mole/mole-in-its-burrow-cross-stitch-chart.webp"
+   ]
+  },
+  "rapunzel_tower": {
+   "img": [
+    "/cross-stitch/files/rapunzel_tower/rapunzel-s-tower-cross-stitch-pattern.webp",
+    "/cross-stitch/files/rapunzel_tower/rapunzel-s-tower-cross-stitch-chart.webp"
+   ]
+  },
+  "pocket_watch": {
+   "img": [
+    "/cross-stitch/files/pocket_watch/pocket-watch-cross-stitch-pattern.webp",
+    "/cross-stitch/files/pocket_watch/pocket-watch-cross-stitch-chart.webp"
+   ]
+  },
+  "gingerbread_house": {
+   "img": [
+    "/cross-stitch/files/gingerbread_house/gingerbread-house-cross-stitch-pattern.webp",
+    "/cross-stitch/files/gingerbread_house/gingerbread-house-cross-stitch-chart.webp"
+   ]
+  },
+  "diver": {
+   "img": [
+    "/cross-stitch/files/diver/deep-sea-diver-cross-stitch-pattern.webp",
+    "/cross-stitch/files/diver/deep-sea-diver-cross-stitch-chart.webp"
+   ]
+  },
+  "nautilus": {
+   "img": [
+    "/cross-stitch/files/nautilus/nautilus-shell-cross-stitch-pattern.webp",
+    "/cross-stitch/files/nautilus/nautilus-shell-cross-stitch-chart.webp"
+   ]
+  },
+  "tornado": {
+   "img": [
+    "/cross-stitch/files/tornado/tornado-cross-stitch-pattern.webp",
+    "/cross-stitch/files/tornado/tornado-cross-stitch-chart.webp"
+   ]
+  },
+  "jellyfish": {
+   "img": [
+    "/cross-stitch/files/jellyfish/jellyfish-cross-stitch-pattern.webp",
+    "/cross-stitch/files/jellyfish/jellyfish-cross-stitch-chart.webp"
+   ]
+  },
   "genre-greek-helmet": {
    "img": [
     "/cross-stitch/files/genre-greek-helmet/crested-greek-helmet-cross-stitch-pattern.webp",

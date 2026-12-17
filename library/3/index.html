@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="p:domain_verify" content="bcf3668df62d22017fbe4dd0caf4bc02">
 <title>Free Mystery Picture Worksheets · Coordinate Graphing PDFs · CoordiGo · page 3</title>
 <meta name="description" content="Free printable mystery picture worksheets: plot coordinates on a 16 × 16 grid, join the points and a picture appears. Answer page included. PDF for Letter or A4, in your language or English.">
 <meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
@@ -19,7 +20,7 @@
 <meta property="og:url" content="https://coordigo.com/library/3/">
 <meta property="og:title" content="Free Mystery Picture Worksheets · Coordinate Graphing PDFs · CoordiGo · page 3">
 <meta property="og:description" content="Free printable mystery picture worksheets: plot coordinates on a 16 × 16 grid, join the points and a picture appears. Answer page included. PDF for Letter or A4, in your language or English.">
-<meta property="og:image" content="https://coordigo.com/library/img/genre-skyline.png">
+<meta property="og:image" content="https://coordigo.com/library/img/geode.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=1486330879">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261103">
@@ -128,33 +129,46 @@
   body .am-g{min-width:auto}  /* a group never narrower than its buttons, so names wrap instead of buttons overlapping near 1100px */
   @media (max-width:600px){ .tab{min-width:0;flex:1;padding:10px 6px 9px} .tabs{flex:1} }
 
-  /* landing: a small film beside the words, then the puzzle as the page's main */
-  /* the puzzle first, then the intro with How it works folded behind one line (founder 2026-11-05) */
-  .intro{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:center;padding:34px 0 6px}
-  .howto{margin:14px 0 0}
-  .howto summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
-  .howto summary::-webkit-details-marker{display:none}
-  .howto summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
-  .howto[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
-  .howto .how{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:1fr}
-  .howto .how li{display:flex;gap:10px;align-items:baseline;background:var(--mat);border:1px solid var(--hair);border-radius:12px;padding:10px 14px}
-  .howto .how b{flex:0 0 auto;margin:0}
-  .intro .film{margin:0;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
-  .intro .film video{border-radius:0}
+  /* landing (2026-11-20): Rotate first, then Decode, Print, Send and the app */
+  .hero{display:block;text-align:center;padding:30px 0 4px}
+  .hero h1{margin:6px auto 10px;max-width:16em}
+  .hero .lede{margin:0 auto;max-width:34em}
+  .board{margin:18px auto 0;max-width:700px;background:var(--mat);border:1px solid var(--hair);border-radius:18px;box-shadow:var(--shadow);padding:6px 0 0;overflow:hidden}
+  .board iframe{display:block;width:100%;height:760px;border:0;background:transparent}
+  .part{padding:56px 0 0}
+  .part > .caps, .part > h2, .part > .sub{text-align:center;margin-left:auto;margin-right:auto}
+  .part h2{font-size:clamp(24px,3vw,32px);line-height:1.18;margin:6px auto 8px;max-width:20em}
+  .part .sub{max-width:34em;margin-bottom:18px}
+  .puzzle{max-width:700px;margin:0 auto;background:var(--mat);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--shadow);padding:12px 6px 4px}
+  .puzzle .head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 12px 0}
+  .puzzle iframe{display:block;width:100%;height:640px;border:0;background:transparent}
+  .another{font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border:1px solid var(--ink);border-radius:999px;padding:8px 16px;background:none;color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:700px;margin:0 auto}
+  .card{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--mat);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+  .card:hover{border-color:var(--ink)}
+  .card .ti{width:34px;height:34px;flex:0 0 auto}
+  .card b{font-size:19px;font-weight:600}
+  .card .go{margin-left:auto;font:600 18px -apple-system,sans-serif;color:var(--muted)}
+  .send{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:center;max-width:860px;margin:0 auto}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .steps li{display:flex;gap:12px;align-items:baseline;background:var(--mat);border:1px solid var(--hair);border-radius:12px;padding:12px 16px}
+  .steps b{flex:0 0 auto;font:12px ui-monospace,Menlo,monospace;color:var(--gold)}
+  .send .film{position:relative;margin:0;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+  .send .film video{display:block;width:100%;aspect-ratio:1;border-radius:0;background:#fff}
   .bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;background:rgba(27,25,23,.12);cursor:pointer}
   .bigplay span{width:64px;height:64px;border-radius:50%;background:rgba(27,25,23,.72);display:grid;place-items:center}
   .bigplay svg{width:26px;height:26px;margin-left:4px;fill:#fff}
   .bigplay[hidden]{display:none}
-  .puzzle{margin:18px 0 0;background:var(--mat);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--shadow);padding:12px 6px 4px}
-  .puzzle .head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 12px 0}
-  .puzzle iframe{display:block;width:100%;height:640px;border:0;background:transparent}
-  .another{font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border:1px solid var(--ink);border-radius:999px;padding:8px 16px;background:none;color:var(--ink)}
-  @media (max-width:820px){ .intro{grid-template-columns:1fr 200px;gap:16px} }
+  .app{text-align:center;padding:56px 0 8px}
+  .app .sub{margin:0 auto 6px}
+  .app .btn{margin-top:10px}
+  @media (max-width:760px){ .send{grid-template-columns:1fr} .send .film{width:min(260px,72%);margin:0 auto} }
   @media (max-width:600px){
-    .intro{grid-template-columns:1fr;gap:12px}
-    .intro .film{width:min(240px,70%);margin:0 auto}
-    .puzzle{margin:16px -16px 0;border-radius:0;border-left:0;border-right:0;padding:8px 0 0}
+    .hero{padding-top:16px} .hero h1{font-size:28px} .hero .lede{font-size:16px}
+    .board,.puzzle{margin-left:-16px;margin-right:-16px;border-radius:0;border-left:0;border-right:0}
+    .board iframe{height:640px}
+    .part{padding-top:40px}
+    .cards{grid-template-columns:1fr}
   }
   /* three tabs, each an icon and one word, so the menu reads in every language (founder 2026-11-08: puzzle · worksheet · cross stitch) */
   .tab{display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -166,7 +180,7 @@
   /* the Library, open (founder 2026-11-04): pictures as images, a page per picture with its worksheet */
   .tile{display:block;text-decoration:none;color:inherit}
   .tile .face img{position:absolute;inset:0;width:100%;height:100%;display:block}
-  /* rarity as in the app (CoordiGo Theme.swift): the frame in its colour, a chip with its name */
+  /* rarity as in the app (Coordigo Theme.swift): the frame in its colour, a chip with its name */
   .tier{display:inline-block;font:600 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:3px 7px;border-radius:999px;margin-right:6px;vertical-align:1px;
     background:#efebe4;color:#3d3a37}
   .tier.rare{background:#d6e8ff;color:#00468f} .tier.epic{background:#e2e0fa;color:#2f2a8f} .tier.legendary{background:#ffe2bd;color:#6b3a00}
@@ -299,17 +313,17 @@
   <section class="hub dense">
     <h1>Mystery pictures to plot</h1>
     <p class="sub">Each worksheet hides a picture in a list of coordinates. Plot the points on the grid, join them in order and watch it appear; the answer is on the back page. Print it free on Letter or A4, in your language or English.</p>
-    <div class="grid"><a class="tile" href="/library/genre-skyline/"><div class="face"><img src="/library/img/genre-skyline.png" width="600" height="600" loading="lazy" alt="City at sunset mystery picture"></div><div class="t">City at sunset</div></a><a class="tile" href="/library/genre-sandcastle/"><div class="face"><img src="/library/img/genre-sandcastle.png" width="600" height="600" loading="lazy" alt="Sandcastle mystery picture"></div><div class="t">Sandcastle</div></a><a class="tile" href="/library/genre-fireworks/"><div class="face"><img src="/library/img/genre-fireworks.png" width="600" height="600" loading="lazy" alt="Fireworks mystery picture"></div><div class="t">Fireworks</div></a><a class="tile" href="/library/genre-cauldron/"><div class="face"><img src="/library/img/genre-cauldron.png" width="600" height="600" loading="lazy" alt="Cauldron mystery picture"></div><div class="t">Cauldron</div></a><a class="tile" href="/library/genre-clownfish/"><div class="face"><img src="/library/img/genre-clownfish.png" width="600" height="600" loading="lazy" alt="Clownfish mystery picture"></div><div class="t">Clownfish</div></a><a class="tile" href="/library/genre-dice/"><div class="face"><img src="/library/img/genre-dice.png" width="600" height="600" loading="lazy" alt="Dice mystery picture"></div><div class="t">Dice</div></a><a class="tile" href="/library/genre-gift-box/"><div class="face"><img src="/library/img/genre-gift-box.png" width="600" height="600" loading="lazy" alt="Gift box mystery picture"></div><div class="t">Gift box</div></a><a class="tile" href="/library/genre-hot-air-balloon/"><div class="face"><img src="/library/img/genre-hot-air-balloon.png" width="600" height="600" loading="lazy" alt="Hot-air balloon mystery picture"></div><div class="t">Hot-air balloon</div></a><a class="tile" href="/library/genre-mushrooms/"><div class="face"><img src="/library/img/genre-mushrooms.png" width="600" height="600" loading="lazy" alt="Mushrooms mystery picture"></div><div class="t">Mushrooms</div></a><a class="tile" href="/library/genre-pyramids/"><div class="face"><img src="/library/img/genre-pyramids.png" width="600" height="600" loading="lazy" alt="Pyramids of Giza mystery picture"></div><div class="t">Pyramids of Giza</div></a><a class="tile" href="/library/genre-snowman/"><div class="face"><img src="/library/img/genre-snowman.png" width="600" height="600" loading="lazy" alt="Snowman mystery picture"></div><div class="t">Snowman</div></a><a class="tile" href="/library/founder-snowVillage/"><div class="face"><img src="/library/img/founder-snowVillage.png" width="600" height="600" loading="lazy" alt="Snowy village mystery picture"></div><div class="t">Snowy village</div></a><a class="tile" href="/library/genre-space-station/"><div class="face"><img src="/library/img/genre-space-station.png" width="600" height="600" loading="lazy" alt="Ring space station mystery picture"></div><div class="t">Ring space station</div></a><a class="tile" href="/library/genre-love-lock/"><div class="face"><img src="/library/img/genre-love-lock.png" width="600" height="600" loading="lazy" alt="Love lock mystery picture"></div><div class="t">Love lock</div></a><a class="tile" href="/library/genre-apple-branch/"><div class="face"><img src="/library/img/genre-apple-branch.png" width="600" height="600" loading="lazy" alt="Apple on the branch mystery picture"></div><div class="t">Apple on the branch</div></a><a class="tile" href="/library/genre-castle-gate/"><div class="face"><img src="/library/img/genre-castle-gate.png" width="600" height="600" loading="lazy" alt="Castle gate mystery picture"></div><div class="t">Castle gate</div></a><a class="tile" href="/library/genre-dandelion/"><div class="face"><img src="/library/img/genre-dandelion.png" width="600" height="600" loading="lazy" alt="Dandelion clock mystery picture"></div><div class="t">Dandelion clock</div></a><a class="tile" href="/library/genre-golden-gate/"><div class="face"><img src="/library/img/genre-golden-gate.png" width="600" height="600" loading="lazy" alt="Golden Gate Bridge mystery picture"></div><div class="t">Golden Gate Bridge</div></a></div>
-    <nav class="walk" aria-label="Pages"><a href="/library/2/" rel="prev">← Newer</a><span>3 / 14</span><a href="/library/4/" rel="next">Older →</a></nav>
+    <div class="grid"><a class="tile" href="/library/geode/"><div class="face"><img src="/library/img/geode.png" width="600" height="600" loading="lazy" alt="Geode split open mystery picture from CoordiGo"></div><div class="t">Geode split open</div></a><a class="tile" href="/library/anglerfish/"><div class="face"><img src="/library/img/anglerfish.png" width="600" height="600" loading="lazy" alt="Anglerfish mystery picture from CoordiGo"></div><div class="t">Anglerfish</div></a><a class="tile" href="/library/treehouse/"><div class="face"><img src="/library/img/treehouse.png" width="600" height="600" loading="lazy" alt="Treehouse mystery picture from CoordiGo"></div><div class="t">Treehouse</div></a><a class="tile" href="/library/bakery/"><div class="face"><img src="/library/img/bakery.png" width="600" height="600" loading="lazy" alt="Corner bakery mystery picture from CoordiGo"></div><div class="t">Corner bakery</div></a><a class="tile" href="/library/ammonite/"><div class="face"><img src="/library/img/ammonite.png" width="600" height="600" loading="lazy" alt="Ammonite fossil mystery picture from CoordiGo"></div><div class="t">Ammonite fossil</div></a><a class="tile" href="/library/bookshop/"><div class="face"><img src="/library/img/bookshop.png" width="600" height="600" loading="lazy" alt="Bookshop mystery picture from CoordiGo"></div><div class="t">Bookshop</div></a><a class="tile" href="/library/hahoe_mask/"><div class="face"><img src="/library/img/hahoe_mask.png" width="600" height="600" loading="lazy" alt="Hahoe mask mystery picture from CoordiGo"></div><div class="t">Hahoe mask</div></a><a class="tile" href="/library/beanstalk/"><div class="face"><img src="/library/img/beanstalk.png" width="600" height="600" loading="lazy" alt="Beanstalk mystery picture from CoordiGo"></div><div class="t">Beanstalk</div></a><a class="tile" href="/library/solar_eclipse/"><div class="face"><img src="/library/img/solar_eclipse.png" width="600" height="600" loading="lazy" alt="Solar eclipse mystery picture from CoordiGo"></div><div class="t">Solar eclipse</div></a><a class="tile" href="/library/northern_lights/"><div class="face"><img src="/library/img/northern_lights.png" width="600" height="600" loading="lazy" alt="Northern lights mystery picture from CoordiGo"></div><div class="t">Northern lights</div></a><a class="tile" href="/library/monarch/"><div class="face"><img src="/library/img/monarch.png" width="600" height="600" loading="lazy" alt="Monarch butterfly mystery picture from CoordiGo"></div><div class="t">Monarch butterfly</div></a><a class="tile" href="/library/cable_car/"><div class="face"><img src="/library/img/cable_car.png" width="600" height="600" loading="lazy" alt="Cable car mystery picture from CoordiGo"></div><div class="t">Cable car</div></a><a class="tile" href="/library/detective/"><div class="face"><img src="/library/img/detective.png" width="600" height="600" loading="lazy" alt="Detective mystery picture from CoordiGo"></div><div class="t">Detective</div></a><a class="tile" href="/library/magic_lamp/"><div class="face"><img src="/library/img/magic_lamp.png" width="600" height="600" loading="lazy" alt="Magic lamp mystery picture from CoordiGo"></div><div class="t">Magic lamp</div></a><a class="tile" href="/library/maneki_neko/"><div class="face"><img src="/library/img/maneki_neko.png" width="600" height="600" loading="lazy" alt="Maneki-neko mystery picture from CoordiGo"></div><div class="t">Maneki-neko</div></a><a class="tile" href="/library/pumpkin_coach/"><div class="face"><img src="/library/img/pumpkin_coach.png" width="600" height="600" loading="lazy" alt="Pumpkin coach mystery picture from CoordiGo"></div><div class="t">Pumpkin coach</div></a><a class="tile" href="/library/red_fuji/"><div class="face"><img src="/library/img/red_fuji.png" width="600" height="600" loading="lazy" alt="Red Fuji mystery picture from CoordiGo"></div><div class="t">Red Fuji</div></a><a class="tile" href="/library/red_riding_hood/"><div class="face"><img src="/library/img/red_riding_hood.png" width="600" height="600" loading="lazy" alt="Red Riding Hood mystery picture from CoordiGo"></div><div class="t">Red Riding Hood</div></a></div>
+    <nav class="walk" aria-label="Pages"><a href="/library/2/" rel="prev">← Newer</a><span>3 / 18</span><a href="/library/4/" rel="next">Older →</a></nav>
   </section>
 
   <!-- site-footer --><footer class="sf"><span class="sf-c">&copy; 2026 CoordiGo &middot; <a href="https://swiftian.com/">Swiftian Inc.</a></span><span class="sf-x"><span class="sf-dot" aria-hidden="true">&middot;</span><a href="/support/" data-sf="support">Support</a></span><span class="sf-x"><span class="sf-dot" aria-hidden="true">&middot;</span><a href="/privacy/" data-sf="privacy">Privacy</a></span><span class="sf-x"><span class="sf-dot" aria-hidden="true">&middot;</span><a class="mail email" data-u="hello" data-d="swiftian.com" href="#" aria-label="Email us" title="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></span></footer><!-- /site-footer -->
 </main>
-<div class="appbar" data-apple><a class="appbar-in" href="https://apps.apple.com/app/id1486330879?ct=web-co-library" data-store="web-co-library"><img src="/art/icon-512.png" width="36" height="36" alt=""><span class="nm"><b>CoordiGo</b><small>Draw, send, solve · iPhone, iPad, Mac</small></span><span class="get"><small>Download on the</small><b>App Store</b></span></a></div>
+<div class="appbar" data-apple><a class="appbar-in" href="https://apps.apple.com/app/id1486330879?ct=web-co-library" data-store="web-co-library"><img src="/art/icon-512.png" width="36" height="36" alt=""><span class="nm"><b>CoordiGo</b><small>Rotate, decode, send · iPhone, iPad, Mac, Watch</small></span><span class="get"><small>Download on the</small><b>App Store</b></span></a></div>
 <script src="/store.js"></script>
 <script src="/mystery/strings.js"></script>
 <script>
-  (function () {   // the site's words in the reader's language, and the App Store bar on Apple devices once CoordiGo 6.2 is in the store
+  (function () {   // the site's words in the reader's language, and the App Store bar on Apple devices once Coordigo 6.2 is in the store
     var table = window.MYSTERY_STRINGS || {}, lang = (navigator.language || 'en').toLowerCase(), L = 'en';
     if (lang.indexOf('zh') === 0) L = /hant|tw|hk|mo/.test(lang) ? 'zh-Hant' : 'zh-Hans';
     else if (lang.indexOf('pt') === 0) L = 'pt-BR'; else if (table[lang.split('-')[0]]) L = lang.split('-')[0];
