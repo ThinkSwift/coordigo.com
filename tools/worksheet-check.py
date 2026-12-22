@@ -50,8 +50,7 @@ if '--shot' in args:
     sys.exit(0)
 
 ids = opt('--ids', '')
-ids = ids.split(',') if ids else sorted(p.parent.name for p in (SITE / 'library').glob('*/index.html')
-                                        if not p.parent.name.isdigit() and p.parent.name != 'img')
+ids = ids.split(',') if ids else sorted(json.load(open(SITE / 'tools' / 'page-files.json'))['library'])   # pictures only: /library/ also holds list and theme pages
 res = []
 for k in range(0, len(ids), 20):
     chunk = ids[k:k + 20]

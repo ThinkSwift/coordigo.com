@@ -4,7 +4,7 @@ image files Google can find, a grid of them in pages (newest number first), and 
 (settings, PDF), its PNG and solving it here.
 
   node tools/library-data.mjs [library.js] > co-lib.json && python3 tools/library-pages.py co-lib.json [Coordigo library.json] [faces.json]
-(tools/library-sync.sh runs the whole chain from a Coordigo ref.)
+(tools/library-sync.sh runs the whole chain from a Coordigo ref.) The theme pages (/library/christmas/ ...) come from tools/themes.py.
 
 The app's whole Library (242 in Coordigo 6.2) comes from Coordigo scripts/web-library.py <dir> → <dir>/library.js.
 
@@ -101,6 +101,24 @@ def files_of(kind, d):
 def have(u): return os.path.exists(os.path.join(ROOT, u.strip('/')))
 def files_have(kind, d):
     f = files_of(kind, d); return f if all(have(u) for u in f['img']) else None
+
+# MARK: Themes (tools/themes.py; founder 2026-12-22, RDM-co-web-theme-pages) - what people type is a theme, not a number
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from themes import THEMES
+BY_ID = {d['id']: d for d in newest}
+OF = {}   # each picture's own theme: the first that lists it, the seasons last
+SEASONS = ('winter', 'easter-spring', 'summer', 'fall')   # a robin is a bird before it is spring
+for th in sorted(THEMES, key=lambda th: th['slug'] in SEASONS):
+    th['pics'] = [BY_ID.get(i) or sys.exit(f'themes.py: {th["slug"]} names an unknown picture {i}') for i in th['ids'].split()]
+    if th['slug'] in BY_ID or th['slug'] in ('img', 'files', 'stitch') or th['slug'].isdigit(): sys.exit(f'themes.py: the address {th["slug"]} is taken')
+    for d in th['pics']: OF.setdefault(d['id'], th)
+if set(BY_ID) - set(OF): sys.exit(f'themes.py: no theme for {sorted(set(BY_ID) - set(OF))}')
+def theme_label(th): return th.get('label') or th['name']
+def theme_word(th): return ' '.join(w if i == 0 or w in ('Day', 'Year') else w.lower() for i, w in enumerate(th['name'].split()))   # in a sentence-case heading
+PROPER = {'christmas', 'valentines-day', 'halloween', 'thanksgiving', 'new-year', 'easter-spring'}
+def theme_in(th): return theme_word(th) if th['slug'] in PROPER else theme_word(th).lower()   # inside a sentence
+WHAT = {'library': 'coordinate graphing worksheets', 'stitch': 'cross stitch patterns'}
 
 # MARK: The pictures as PNGs — the fills at their raster cells, the lines drawn smooth at 3x and filtered down.
 def render(d, size=600, pad=30):
@@ -218,6 +236,31 @@ CSS = '''
   .free{color:var(--muted);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:4px 0 14px}
   .pn{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .pn a{color:var(--ink)}
+  /* a theme's page: each printable as the sheet you get, with the finished picture laid on its corner; and the row of themes */
+  .hub .crumb{margin:0 0 10px}
+  .hub .themes{display:flex;flex-wrap:wrap;gap:8px;margin:-24px 0 48px;padding:0;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hub .themes a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 15px}
+  .hub .themes a:hover{border-color:var(--ink)}
+  .hub .themes.last{margin:18px 0 0}
+  .hub h2,.pic-page .more-row h2{font-weight:400;font-size:22px;line-height:1.3;margin:0}
+  .hub h2{margin-top:72px}
+  .hub .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 38px}
+  .pick{display:block;text-decoration:none;color:inherit}
+  .pick .sheet{position:relative;display:block}
+  .pick .sheet > img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 10px 26px rgba(0,0,0,.16);transition:transform .2s}
+  .pick:hover .sheet > img{transform:translateY(-3px)}
+  .pick .sheet .on{position:absolute;right:-10px;bottom:-12px;width:46%;background:#fff;padding:5px;border-radius:5px;transform:rotate(3deg);box-shadow:0 1px 2px rgba(0,0,0,.16),0 8px 20px rgba(40,30,10,.22)}
+  .pick .sheet .on img{display:block;width:100%;height:auto;border-radius:2px}
+  .pick .t{display:block;font:400 18px/1.3 "Young Serif",Georgia,serif;margin:24px 0 0}
+  .pick .d{display:block;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted);margin:4px 0 0}
+  .pic-page .more-row{margin-top:64px}
+  .pic-page .more-row h2 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--line)}
+  .pic-page .more-row .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin:22px 0 0}
+  .pic-page .more-row .tile .face{border-radius:14px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.14)}
+  .pic-page .more-row .tile .t{font:400 15px/1.3 "Young Serif",Georgia,serif;text-align:center;margin:11px 2px 0}
+  @media (max-width:900px){ .hub .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px} }
+  @media (max-width:760px){ .hub .picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px} .pick .t{font-size:16px;margin-top:20px} .hub .themes{margin:-12px 0 36px}
+    .hub .themes a{padding:11px 14px} .pic-page .more-row .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px} .pic-page .more-row .tile .t{font-size:13px} }
   @media (max-width:760px){ .pic-grid{grid-template-columns:1fr} .pic-grid figure{width:100%;max-width:220px;margin:0 auto} }
   /* the picture page as a product page (founder 2026-11-08: the big picture looked childish, the form unrefined): the printed pages
      small on a backdrop with the finished picture laid on them like a sample, the words and the way to get it beside them */
@@ -383,7 +426,9 @@ def stills(kind, d, h1):
     return ''.join(f'<img src="{u}" width="979" height="1267" tabindex="0" data-still alt="{h1} from CoordiGo, page {i + 1}: {n}">' for i, (u, n) in enumerate(zip(f['img'], names)))
 
 def sheet_page(kind, d, prev, nxt):
-    sec = SEC[kind]; path = f'{sec["path"]}{d["id"]}/'; T = d['title']; t = T[0].lower() + T[1:] if T[:2] != T[:2].upper() else T
+    sec = SEC[kind]; path = f'{sec["path"]}{d["id"]}/'; T = t = d['title']   # as written: "eiffel Tower" and "christmas tree" were wrong
+    own = OF[d['id']]; at = own['pics'].index(d)
+    near = (own['pics'][at + 1:] + own['pics'][:at])[:6]   # the next six round the theme, so every picture is linked as often as the others
     link = lambda e, label: f'<a href="{sec["path"]}{e["id"]}/">{label}: {esc(title(e))}</a>' if e else '<span></span>'
     words = f'<p class="words">“{esc(message(d))}”</p>' if message(d) else ''
     attrs = f'''data-picture="{d['id']}" data-number="{number.get(d['id'], 0)}" data-title="{esc(d['title'])}" data-tier="{TIER.get(d['id'], '')}" data-file="{file_stem(d)}" data-payload="{esc(d['payload'])}"'''
@@ -392,7 +437,7 @@ def sheet_page(kind, d, prev, nxt):
     if kind == 'library':
         h1 = f'{esc(T)} coordinate graphing worksheet'
         count = f'''{badge(d)}Free printable PDF · {len(d['segments'])} lines · {points(d)} points{'' if d['theme'] == 'messages' else ' · ' + esc(length(d))}'''
-        lead = (f'<p class="free">Plot the points on the 16 × 16 coordinate grid, join each line in order and a {esc(t)} appears. '
+        lead = (f'<p class="free">Plot the points on the 16 × 16 coordinate grid, join each line in order and the picture appears: {esc(t)}. '
                 f'The answer page comes with it. Letter or A4, in your language or English: download, print or share it free, or solve it here.</p>')
         page_title = f'{T} Mystery Picture · Free Coordinate Graphing Worksheet (PDF) · CoordiGo'
         desc = (f'Free printable {t} coordinate graphing worksheet, a mystery picture (PDF): plot the points on a 16 × 16 grid and join them to reveal '
@@ -429,10 +474,11 @@ def sheet_page(kind, d, prev, nxt):
                         for u, c in shots]
     graph = ([ld_main] if ld_main else []) + [{'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': sec['crumb'], 'item': ORIGIN + sec['path']},
-        {'@type': 'ListItem', 'position': 2, 'name': h1.replace('&amp;', '&'), 'item': ORIGIN + path}]}]
+        {'@type': 'ListItem', 'position': 2, 'name': theme_label(own), 'item': f'{ORIGIN}{sec["path"]}{own["slug"]}/'},
+        {'@type': 'ListItem', 'position': 3, 'name': h1.replace('&amp;', '&'), 'item': ORIGIN + path}]}]
     inner = f'''
   <section class="pic-page" {attrs}>
-    <p class="crumb"><a href="{sec['path']}" data-t="{sec['t']}">{sec['crumb']}</a></p>
+    <p class="crumb"><a href="{sec['path']}" data-t="{sec['t']}">{sec['crumb']}</a> › <a href="{sec['path']}{own['slug']}/">{esc(theme_label(own))}</a></p>
     <h1>{h1}</h1>
     <p class="count">{count}</p>
     <div class="pic-hero">
@@ -447,6 +493,8 @@ def sheet_page(kind, d, prev, nxt):
       </div>
     </div>
     {'<iframe id="player" title="Mystery picture" hidden></iframe>' if kind == 'library' else ''}
+    <section class="more-row"><h2><a href="{sec['path']}{own['slug']}/">{esc(theme_word(own))} {WHAT[kind]}</a></h2>
+      <div class="row">{''.join(hub_tile(kind, e) for e in near)}</div></section>
     <nav class="pn" aria-label="More pictures">{link(prev, 'Newer')}{link(nxt, 'Older')}</nav>
   </section>
   <dialog class="zoom" id="zoom" aria-label="Page"></dialog>
@@ -489,6 +537,57 @@ HUB = {
                'desc': 'Free small counted cross stitch patterns: symbol charts, DMC floss keys and a stitch guide, about 5 cm on 14 count Aida. '
                        'PDF for Letter or A4, in your language or English.'},
 }
+def theme_links(kind, cur=None, last=False):
+    links = ''.join(f'<a href="{SEC[kind]["path"]}{th["slug"]}/">{esc(theme_label(th))}</a>' for th in THEMES if th is not cur)
+    return f'<nav class="themes{" last" if last else ""}" aria-label="Themes">{links}</nav>'
+
+def card(kind, d, first):
+    f = files_have(kind, d) or sys.exit(f'no page images for {kind} {d["id"]}: run tools/page-files.py, then this again'); T = d['title']
+    if kind == 'stitch':
+        s = stitch_facts(d); sheet, on, w, h = f['img'][1], f'/cross-stitch/img/{d["id"]}.jpg', 600, 648
+        alt1, alt2, facts = f'{T} cross stitch chart from CoordiGo', f'{T} cross stitch pattern from CoordiGo, stitched in a hoop', f'{s["W"]} × {s["H"]} stitches · {s["colors"]} DMC colors'
+    else:
+        sheet, on, w, h = f['img'][0], f'/library/img/{d["id"]}.png', 600, 600
+        alt1, alt2, facts = f'{T} coordinate graphing worksheet from CoordiGo', f'{T} mystery picture from CoordiGo', f'{points(d)} points · {length(d)}'
+    lazy = '' if first else 'loading="lazy" '
+    return (f'<a class="pick" href="{SEC[kind]["path"]}{d["id"]}/"><span class="sheet"><img src="{sheet}" width="979" height="1267" {lazy}alt="{esc(alt1)}">'
+            f'<span class="on"><img src="{on}" width="{w}" height="{h}" {lazy}alt="{esc(alt2)}"></span></span>'
+            f'<span class="t">{esc(T)}</span><span class="d">{esc(facts)}</span></a>')
+
+def theme_page(kind, th):
+    sec = SEC[kind]; path = f'{sec["path"]}{th["slug"]}/'; h1 = f'{theme_word(th)} {WHAT[kind]}'
+    names = [d['title'] for d in th['pics'][:5]]; some = ', '.join(names[:-1]) + ' and ' + names[-1]
+    if kind == 'library':
+        page_title = f'{th["name"]} Coordinate Graphing Worksheets · Free Mystery Pictures (PDF) · CoordiGo'
+        desc = f'Free printable {theme_in(th)} mystery picture worksheets: {some}. Plot the coordinates, join the points, check the answer page. PDF, Letter or A4.'
+        how = 'Free PDF with an answer page, Letter or A4. The grid is 16 × 16 and its coordinates run from 0 to F.'
+        words, image = th['ws'], f'/library/img/{th["pics"][0]["id"]}.png'
+    else:
+        page_title = f'Free {th["name"]} Cross Stitch Patterns · Small PDF Charts · CoordiGo'
+        desc = f'Free small {theme_in(th)} cross stitch patterns: {some}. Symbol chart, DMC floss key and stitch guide in each PDF, about 2 in (5 cm) on 14 count Aida.'
+        how = 'Free PDF with a symbol chart, a DMC floss key and a stitch guide, Letter or A4. About 2 inches (5 cm) across on 14 count Aida.'
+        words, image = th['cs'], f'/cross-stitch/img/{th["pics"][0]["id"]}.jpg'
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', 'name': h1, 'url': ORIGIN + path, 'description': desc, 'image': ORIGIN + image, 'isPartOf': {'@id': 'https://coordigo.com/#site'},
+         'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+             {'@type': 'ListItem', 'position': i + 1, 'name': d['title'], 'url': f'{ORIGIN}{sec["path"]}{d["id"]}/'} for i, d in enumerate(th['pics'])]}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': sec['crumb'], 'item': ORIGIN + sec['path']},
+            {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': ORIGIN + path}]}]}
+    inner = f'''
+  <section class="hub">
+    <p class="crumb"><a href="{sec['path']}" data-t="{sec['t']}">{sec['crumb']}</a></p>
+    <h1>{esc(h1)}</h1>
+    <p class="sub">{esc(words)} {how}</p>
+    <div class="picks">{''.join(card(kind, d, i < 4) for i, d in enumerate(th['pics']))}</div>
+    <h2>More themes</h2>
+    {theme_links(kind, th, True)}
+  </section>
+'''
+    out = os.path.join(ROOT, path.strip('/'), 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w').write(head(page_title, desc, path, image, ld) + body(inner, kind))
+
 def hub_page(kind, k):
     sec = SEC[kind]; base = sec['path']; path = base if k == 1 else f'{base}{k}/'
     items = newest[(k - 1) * HUB_PER[kind]: k * HUB_PER[kind]]; hub_pages = hub_count(kind)
@@ -500,6 +599,7 @@ def hub_page(kind, k):
   <section class="hub{' dense' if kind == 'library' else ''}">
     <h1>{h['h1']}</h1>
     <p class="sub">{h['sub']}</p>
+    {theme_links(kind)}
     <div class="grid">{''.join(hub_tile(kind, d) for d in items)}</div>
     <nav class="walk" aria-label="Pages">{walk}</nav>
   </section>
@@ -510,7 +610,12 @@ def hub_page(kind, k):
           'isPartOf': {'@id': 'https://coordigo.com/#site'}}
     out = os.path.join(ROOT, path.strip('/'), 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w').write(head(h['title'] + ('' if k == 1 else f' · page {k}'), h['desc'], path, image, ld) + body(inner, kind))
+    # a later page says what is on it: 43 pages with one title were one page to a search engine (2026-12-22)
+    names = [d['title'] for d in items]; what = 'mystery picture worksheets' if kind == 'library' else 'cross stitch patterns'
+    page_title = h['title'] if k == 1 else f'{names[0]}, {names[1]} and more · Free {what}, page {k} · CoordiGo'
+    desc = h['desc'] if k == 1 else f'Free printable {what}, page {k}: {", ".join(names[:-1])} and {names[-1]}. PDF for Letter or A4.'
+    ld.update(name=h['h1'] if k == 1 else f'{h["h1"]}, page {k}', description=desc)
+    open(out, 'w').write(head(page_title, desc, path, image, ld) + body(inner, kind))
 
 # the two sections are made again from nothing each time (the hoop images stay: tools/stitch-hoops.py makes them)
 shutil.rmtree(os.path.join(ROOT, 'worksheets'), ignore_errors=True)   # merged into /library/ (founder 2026-11-08)
@@ -524,6 +629,8 @@ order = newest + messages
 for i, d in enumerate(order):
     sheet_page('library', d, order[i - 1] if i > 0 else None, order[i + 1] if i + 1 < len(order) else None)
 for k in range(1, hub_count('library') + 1): hub_page('library', k)
+for th in THEMES:
+    for kind in ('library',) + (('stitch',) if STITCH else ()): theme_page(kind, th)
 for kind in (('stitch',) if STITCH else ()):
     for k in range(1, hub_count(kind) + 1): hub_page(kind, k)
     for i, d in enumerate(newest):
@@ -538,10 +645,15 @@ urls = [f'  <url><loc>{ORIGIN}/library/</loc></url>'] + [f'  <url><loc>{ORIGIN}/
 def sm_images(kind, d, first):
     f = files_have(kind, d)
     return ''.join(f'<image:image><image:loc>{ORIGIN}{u}</image:loc></image:image>' for u in [first] + (f['img'] if f else []))
+def theme_urls(kind, first):
+    img = lambda u: f'<image:image><image:loc>{ORIGIN}{u}</image:loc></image:image>'
+    return [f'  <url><loc>{ORIGIN}{SEC[kind]["path"]}{th["slug"]}/</loc>' + ''.join(img(files_of(kind, d)['img'][first]) for d in th['pics']) + '</url>' for th in THEMES]
+urls += theme_urls('library', 0)
 urls += [f'  <url><loc>{ORIGIN}/library/{d["id"]}/</loc>{sm_images("library", d, f"/library/img/{d["id"]}.png")}</url>' for d in order]
 
 for base, img in ([('cross-stitch', lambda i: f'/cross-stitch/img/{i}.jpg')] if STITCH else []):
     urls += [f'  <url><loc>{ORIGIN}/{base}/</loc></url>'] + [f'  <url><loc>{ORIGIN}/{base}/{k}/</loc></url>' for k in range(2, hub_count('stitch') + 1)]
+    urls += theme_urls('stitch', 1)
     urls += [f'  <url><loc>{ORIGIN}/{base}/{d["id"]}/</loc>{sm_images("stitch", d, img(d["id"]))}</url>' for d in newest]
 
 import datetime
@@ -552,4 +664,4 @@ sm = sm.replace('</urlset>', '\n'.join(urls) + '\n</urlset>')
 json.dump({'library': {d['id']: files_of('library', d) for d in order}, 'stitch': {d['id']: files_of('stitch', d) for d in newest} if STITCH else {}},
           open(os.path.join(ROOT, 'tools', 'page-files.json'), 'w'), indent=1)
 open(sm_path, 'w').write(sm)
-print(f'{len(data)} pictures · {hub_count('library')} Library pages · {len(order)} picture pages · cross stitch: {hub_count('stitch')} hub pages and {len(newest)} pages')
+print(f'{len(data)} pictures · {hub_count('library')} Library pages · {len(THEMES)} themes · {len(order)} picture pages · cross stitch: {hub_count('stitch')} hub pages and {len(newest)} pages')
