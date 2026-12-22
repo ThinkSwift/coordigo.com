@@ -288,10 +288,9 @@
   };
   for (const el of document.querySelectorAll('[data-t]')) { const s = t(el.dataset.t); if (s) el.textContent = s; }
   for (const el of document.querySelectorAll('[data-store]')) el.href = STORE + '?ct=' + el.dataset.store;
-  // CoordiGo runs on iPhone, iPad, Mac and Apple Watch; before the version is in the App Store (store.js) no link leads to the app.
-  const appleDevice = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  // The App Store links show on every device, Windows and Android too (founder 2026-12-22, RDM-web-store-link-every-device); only store.js turns them off.
   const preview = /[?&]store=preview/.test(location.search);
-  if (!preview && (!appleDevice || window.CO_STORE !== true)) for (const el of document.querySelectorAll('[data-apple]')) el.hidden = true;
+  if (!preview && window.CO_STORE !== true) for (const el of document.querySelectorAll('[data-apple]')) el.hidden = true;
 
   // MARK: Rotate — the turn player, a first-stage puzzle from the Library; "New puzzle" is on the board
   const turn = $('turn');

@@ -266,7 +266,7 @@ CSS = '''
 I18N = '''<script src="/store.js"></script>
 <script src="/mystery/strings.js"></script>
 <script>
-  (function () {   // the site's words in the reader's language, and the App Store bar on Apple devices once Coordigo 6.2 is in the store
+  (function () {   // the site's words in the reader's language, and the App Store bar on every device once Coordigo 6.2 is in the store
     var table = window.MYSTERY_STRINGS || {}, lang = (navigator.language || 'en').toLowerCase(), L = 'en';
     if (lang.indexOf('zh') === 0) L = /hant|tw|hk|mo/.test(lang) ? 'zh-Hant' : 'zh-Hans';
     else if (lang.indexOf('pt') === 0) L = 'pt-BR'; else if (table[lang.split('-')[0]]) L = lang.split('-')[0];
@@ -274,8 +274,8 @@ I18N = '''<script src="/store.js"></script>
     var pin = (location.search.match(/[?&]utm_campaign=(web-co-pin-[a-z]+)/) || [])[1];   // a visit from a Pinterest pin (tools/pins.py) keeps its board's ct for the session
     try { if (pin) sessionStorage.setItem('co_ct', pin); else pin = sessionStorage.getItem('co_ct'); } catch (e) {}
     document.querySelectorAll('[data-store]').forEach(function (a) { a.href = 'https://apps.apple.com/app/id1486330879?ct=' + (pin || a.dataset.store); });
-    var apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), preview = /[?&]store=preview/.test(location.search);
-    if (!preview && (!apple || window.CO_STORE !== true)) document.querySelectorAll('[data-apple]').forEach(function (e) { e.hidden = true; });
+    var preview = /[?&]store=preview/.test(location.search);
+    if (!preview && window.CO_STORE !== true) document.querySelectorAll('[data-apple]').forEach(function (e) { e.hidden = true; });
     var cur = document.querySelector('.tabs [aria-current]'), bar = cur && cur.parentNode;   // a phone shows the current tab
     if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2;
   })();
