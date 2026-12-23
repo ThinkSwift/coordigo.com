@@ -147,7 +147,7 @@ for d in data:
 
 # MARK: Pages
 CSS = site_parts.CSS + open(os.path.join(ROOT, 'tools/pages.css')).read()
-BAND = {'library': '#c9f4ff', 'stitch': '#ffc482'}   # each section's color, as in the home
+BAND = {'cards': '#ffd60a', 'library': '#c9f4ff', 'stitch': '#ffc482'}   # each section's color, as in the home
 
 I18N = '''<script src="/store.js"></script>
 <script src="/site-menu.js"></script>
@@ -178,9 +178,9 @@ def head(page_title, desc, path, image=None, ld=None):
     if ld: h = h.replace('</script>', '</script>\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>', 1)
     return h + CSS + '</style>\n</head>\n'
 
-def body(inner, kind='library', top=''):
+def body(inner, kind='library', top='', ct='web-co-library'):
     return f'''<body style="--band:{BAND[kind]}">
-{site_parts.header('web-co-library', kind)}
+{site_parts.header(ct, kind)}
 {top}<main>
 {inner}
 </main>
@@ -227,11 +227,15 @@ def menu(kind, d):
     if kind == 'library':
         form_head, extra = '', f'''
         <div class="quiet-links">
+          <a href="/cards/{d['id']}/" data-m="asCard">{site_parts.WORDS["en"]["asCard"]}</a>
           <a href="/library/img/{d['id']}.png" download="{file_stem(d)}.png">Save the picture (PNG)</a>
         </div>'''
     else:
         form_head = '          <input type="hidden" name="kind" value="stitch">\n' if kind == 'stitch' else ''
-        extra = ''
+        extra = f'''
+        <div class="quiet-links">
+          <a href="/cards/{d['id']}/" data-m="asCard">{site_parts.WORDS["en"]["asCard"]}</a>
+        </div>'''
     return f'''      <div class="menu">
         {top}
         <form id="sheetForm" onsubmit="return false">
@@ -466,7 +470,7 @@ for kind in (('stitch',) if STITCH else ()):
 
 # MARK: Sitemap — every Library page, each picture's page with its image
 sm_path = os.path.join(ROOT, 'sitemap.xml'); sm = open(sm_path).read()
-sm = re.sub(r'\s*<url><loc>https://coordigo\.com/(?:library|worksheets|cross-stitch|postcards|pictures|trace)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
+sm = re.sub(r'\s*<url><loc>https://coordigo\.com/(?:cards|library|worksheets|cross-stitch|postcards|pictures|trace)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
 if 'xmlns:image' not in sm:
     sm = sm.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', 1)
 def sm_images(kind, d, first):
@@ -486,6 +490,9 @@ for base, hoop in ([('cross-stitch', lambda i: f'/cross-stitch/img/{i}.jpg')] if
     urls += hub_urls('stitch', 1)
     urls += theme_urls('stitch', 1)
     urls += [f'  <url><loc>{ORIGIN}/{base}/{d["id"]}/</loc>{sm_images("stitch", d, hoop(d["id"]))}</url>' for d in newest]
+
+import card_pages
+urls += card_pages.write(ROOT, ORIGIN, head, body, newest, OWN, slug)   # /cards/ (founder 2026-12-23, RDM-co-web-cards)
 
 import datetime
 TODAY = datetime.date.today().isoformat()

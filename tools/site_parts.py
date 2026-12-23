@@ -1,4 +1,4 @@
-"""What every page of coordigo.com shares: the CoordiGo button, the menu of two and the footer (founder 2026-12-23,
+"""What every page of coordigo.com shares: the CoordiGo button, the menu of three (Cards first: RDM-co-web-cards) and the footer (founder 2026-12-23,
 RDM-co-web-clean-site: the pages and nothing else - no Swiftian bar, no tabs, no App Store bar at the bottom, no puzzles).
 
 Used by tools/home-pages.py, tools/library-pages.py and tools/plain-pages.py. The words are in tools/home-words.json; an
@@ -9,8 +9,8 @@ import html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = 'https://apps.apple.com/app/id1486330879?ct='
 WORDS = json.load(open(os.path.join(ROOT, 'tools/home-words.json')))
-KEYS = ('menuDraw', 'cd', 'cs', 'store', 'support', 'privacy')
-SECTIONS = (('library', '/library/', 'menuDraw'), ('stitch', '/cross-stitch/', 'cs'))
+KEYS = ('menuCards', 'asCard', 'menuDraw', 'cd', 'cs', 'store', 'support', 'privacy')
+SECTIONS = (('cards', '/cards/', 'menuCards'), ('library', '/library/', 'menuDraw'), ('stitch', '/cross-stitch/', 'cs'))
 FONTS = 'https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap'
 esc = lambda s: html.escape(s, quote=True)
 

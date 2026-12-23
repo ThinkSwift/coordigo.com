@@ -24,6 +24,7 @@ python3 "$SITE/tools/library-pages.py" "$TMP/lib.json" "$TMP/src/Sources/Resourc
   "$TMP/src/Sources/Resources/Mystery/messages.json" "$TMP/src/Sources/Resources/Localizable.xcstrings" "$TMP/descriptions.json" "$TMP/messages-rules.json"
 # the home, and support, privacy and the forwarding pages (founder 2026-12-23, RDM-co-web-clean-site: this site has its own
 # menu and footer, tools/site_parts.py, not the shared Swiftian bar)
+python3 "$SITE/tools/card-words.py"
 python3 "$SITE/tools/home-pages.py"
 python3 "$SITE/tools/plain-pages.py"
 echo "from $(git -C "$REPO" rev-parse --short "$REF") ($REF)"
