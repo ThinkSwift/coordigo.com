@@ -37,9 +37,11 @@
 .store{display:inline-flex;align-items:center;gap:12px;background:#fffdf8;color:#1b1917;border-radius:14px;padding:8px 18px;padding-inline-start:8px;font-size:14px;line-height:1.3;text-decoration:none}
 .store img{display:block;width:46px;height:46px;border-radius:10px}.store b{display:block;font:400 20px/1.15 "Young Serif",Georgia,serif}
 @media(hover:hover){.bar nav a:hover{border-color:currentColor}.store{transition:background-color .15s}.store:hover{background:#efe9da}}
+.lang{order:3;margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;padding:10px 0;color:inherit;font-size:16px;line-height:1.3;text-decoration:none;white-space:nowrap}.lang[hidden]{display:none}.lang svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}.lang:hover span{text-decoration:underline;text-underline-offset:4px}
 .foot{padding:28px 32px;font:14px/1.5 Karla,system-ui,-apple-system,"Segoe UI",sans-serif;color:#5d564a;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
 .foot a{color:inherit;text-decoration:none;padding:4px 0}.foot a:hover{text-decoration:underline}
-@media(max-width:760px){.bar{padding:14px 20px}.bar nav{gap:0 22px}.bar nav a{font-size:16px}}
+@media(max-width:760px){.bar{padding:14px 20px}.bar nav{gap:0 22px}.bar nav a{font-size:16px}.lang{order:0;font-size:15px}.bar:has(>.lang:not([hidden])){display:grid;grid-template-columns:minmax(0,max-content) 1fr;gap:10px 12px}.bar>.store{justify-self:start}.lang:not([hidden])~nav{flex-basis:100%;grid-column:1/-1}}
+@media(max-width:389px){.bar nav{gap:0 16px}.bar nav a{font-size:15.5px}}.store span{text-wrap:balance}.store :lang(ko){word-break:keep-all}
 *{box-sizing:border-box}html,body{margin:0}html{color-scheme:light;-webkit-text-size-adjust:100%}
 :root{--paper:#fffdf8;--ink:#1b1917;--muted:#5d564a;--line:#1b191733;--sans:Karla,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Young Serif",Georgia,serif}
 body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
@@ -107,7 +109,7 @@ dialog.zoom :is(canvas,img){display:block;width:auto;height:auto;max-width:94vw;
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Silkscreen&display=swap" rel="stylesheet">
 </head>
 <body style="--band:#ffc482">
-<header class="bar"><a class="store" data-apple data-store="web-co-library" href="https://apps.apple.com/app/id1486330879?ct=web-co-library"><img src="/art/icon-512.png" width="46" height="46" alt=""><span><b>CoordiGo</b><span data-m="store">Download on the App Store</span></span></a><nav aria-label="CoordiGo"><a href="/cards/" data-m="menuCards">Cards</a><a href="/library/" data-m="menuDraw">Coordinate drawings</a><a href="/cross-stitch/" aria-current="page" data-m="cs">Cross stitch</a></nav></header>
+<header class="bar"><a class="store" data-apple data-store="web-co-library" href="https://apps.apple.com/app/id1486330879?ct=web-co-library"><img src="/art/icon-512.png" width="46" height="46" alt=""><span><b>CoordiGo</b><span data-m="store">Download on the App Store</span></span></a><a class="lang" href="/" hreflang="en" lang="en" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span></a><nav aria-label="CoordiGo"><a href="/cards/" data-m="menuCards">Cards</a><a href="/library/" data-m="menuDraw">Coordinate drawings</a><a href="/cross-stitch/" aria-current="page" data-m="cs">Cross stitch</a></nav><script src="/lang.js"></script></header>
 <main>
 
   <section class="pic-page" data-picture="genre-broom-dustpan" data-number="56" data-title="Broom and dustpan" data-tier="Common" data-file="coordigo-56-genre-broom-dustpan" data-payload="FYxBDsIwDAS_YuVsRdhu0qQ3k_ghFb3SIihcEH_HOexotRrtN9zCEkosmJCBkWPCGcRZPQIcBUkiYYLJSeIlue1lAho2XRwGRJGHydjHXrG43gOGzf9TZSKaKmTNVapo1tnIRGFSMUiaDLp2K9YaNO1queemzaA0KB3qODr96Po8jjus-wbb-3U-1t33T1j49wc">
@@ -171,9 +173,7 @@ dialog.zoom :is(canvas,img){display:block;width:auto;height:auto;max-width:94vw;
 <script src="/library/stitch.js"></script>
 <script>
   (function () {   // the site's words in the reader's language, and the App Store links on every device
-    var table = window.MYSTERY_STRINGS || {}, lang = (navigator.language || 'en').toLowerCase(), L = 'en';
-    if (lang.indexOf('zh') === 0) L = /hant|tw|hk|mo/.test(lang) ? 'zh-Hant' : 'zh-Hans';
-    else if (lang.indexOf('pt') === 0) L = 'pt-BR'; else if (table[lang.split('-')[0]]) L = lang.split('-')[0];
+    var table = window.MYSTERY_STRINGS || {}, L = window.CO_LANG.L;   // /lang.js
     document.querySelectorAll('[data-t]').forEach(function (el) { var s = (table[L] || {})[el.dataset.t]; if (s && s.indexOf('%') < 0) el.textContent = s; });
     var pin = (location.search.match(/[?&]utm_campaign=(web-co-pin-[a-z]+)/) || [])[1];   // a visit from a Pinterest pin (tools/pins.py) keeps its board's ct for the session
     try { if (pin) sessionStorage.setItem('co_ct', pin); else pin = sessionStorage.getItem('co_ct'); } catch (e) {}

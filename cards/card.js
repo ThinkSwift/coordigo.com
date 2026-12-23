@@ -7,15 +7,8 @@
   const face = (family, size, weight = 400) => `${weight} ${size}px ${family}`;
   const TABLE = window.CO_CARD_WORDS || {}, $ = id => document.getElementById(id);
 
-  // MARK: The reader's language, as /site-menu.js picks it, and the picture's own title and message in it
-  const L = (() => {
-    for (const raw of navigator.languages || [navigator.language || 'en']) {
-      const l = raw.toLowerCase(); let p = l.split('-')[0];
-      p = p === 'zh' ? (/hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans') : p === 'pt' ? 'pt-BR' : p;
-      if (TABLE[p]) return p;
-    }
-    return 'en';
-  })();
+  // MARK: The language the page speaks (/lang.js), and the picture's own title and message in it
+  const L = window.CO_LANG && TABLE[CO_LANG.L] ? CO_LANG.L : 'en';
   const say = (k, l = L) => (TABLE[l] || {})[k] || (TABLE.en || {})[k] || '';
   const USUAL = { en: 'en-US', es: 'es-ES', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR', nl: 'nl-NL' };
   const pick = (all, l) => all ? all[l] || all[USUAL[l]] || all['en-US'] || '' : '';

@@ -154,9 +154,7 @@ I18N = '''<script src="/store.js"></script>
 <script src="/mystery/strings.js"></script>
 <script>
   (function () {   // the site's words in the reader's language, and the App Store links on every device
-    var table = window.MYSTERY_STRINGS || {}, lang = (navigator.language || 'en').toLowerCase(), L = 'en';
-    if (lang.indexOf('zh') === 0) L = /hant|tw|hk|mo/.test(lang) ? 'zh-Hant' : 'zh-Hans';
-    else if (lang.indexOf('pt') === 0) L = 'pt-BR'; else if (table[lang.split('-')[0]]) L = lang.split('-')[0];
+    var table = window.MYSTERY_STRINGS || {}, L = window.CO_LANG.L;   // /lang.js
     document.querySelectorAll('[data-t]').forEach(function (el) { var s = (table[L] || {})[el.dataset.t]; if (s && s.indexOf('%') < 0) el.textContent = s; });
     var pin = (location.search.match(/[?&]utm_campaign=(web-co-pin-[a-z]+)/) || [])[1];   // a visit from a Pinterest pin (tools/pins.py) keeps its board's ct for the session
     try { if (pin) sessionStorage.setItem('co_ct', pin); else pin = sessionStorage.getItem('co_ct'); } catch (e) {}

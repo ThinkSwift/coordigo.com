@@ -140,12 +140,7 @@ def page(lang):
     swap = '''<script src="/home-words.js"></script>
 <script>
 (function () {   // the visitor's own language on the English address; /ko/, /ja/ ... are the same page for search
-  var H = window.CO_HOME, L = 'en';
-  (navigator.languages || [navigator.language || 'en']).some(function (raw) {
-    var l = raw.toLowerCase(), p = l.split('-')[0];
-    p = p === 'zh' ? (/hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans') : p === 'pt' ? 'pt-BR' : p;
-    if (p === 'en' || H[p]) { L = p; return true; }
-  });
+  var H = window.CO_HOME, L = window.CO_LANG.L;   // /lang.js
   if (L === 'en') return;
   var root = document.documentElement, w = H[L], f = w.serif;
   root.lang = L; if (L === 'ar') root.dir = 'rtl';

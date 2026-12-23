@@ -26,15 +26,8 @@
   const NAMES = { en: 'English', ar: 'العربية', de: 'Deutsch', es: 'Español', fr: 'Français', hi: 'हिन्दी', id: 'Bahasa Indonesia',
     it: 'Italiano', ja: '日本語', ko: '한국어', nl: 'Nederlands', 'pt-BR': 'Português', ru: 'Русский', sv: 'Svenska', th: 'ไทย',
     tr: 'Türkçe', vi: 'Tiếng Việt', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文' };
-  const readerLang = (() => {
-    for (const raw of navigator.languages || [navigator.language || 'en']) {
-      const l = raw.toLowerCase();
-      if (l.startsWith('zh')) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans';
-      if (l.startsWith('pt')) return 'pt-BR';
-      if (WORDS[l.split('-')[0]]) return l.split('-')[0];
-    }
-    return 'en';
-  })();
+  const LANG = window.CO_LANG || { own: 'en', L: 'en' };   // /lang.js: the reader's own language, and the one the page speaks
+  const ownLang = WORDS[LANG.own] ? LANG.own : 'en', readerLang = WORDS[LANG.L] ? LANG.L : 'en';
   const say = (lang, key, ...args) => {
     let i = 0;
     return ((WORDS[lang] || {})[key] || (WORDS.en || {})[key] || '').replace(/%(?:(\d)\$)?@/g, (_, n) => String(args[n ? +n - 1 : i++]));
@@ -63,9 +56,9 @@
     // Two sheets to choose from: the reader's own language and English; an English reader is not asked
     // (founder 2026-11-07, RDM-co-site-free-printables)
     const own = $('langOwn');
-    if (own && readerLang !== 'en') {
-      own.value = readerLang; $('langOwnName').textContent = NAMES[readerLang] || readerLang;
-      $('langOwnName').lang = readerLang; $('langSet').hidden = false;
+    if (own && ownLang !== 'en') {
+      own.value = ownLang; $('langOwnName').textContent = NAMES[ownLang] || ownLang;
+      $('langOwnName').lang = ownLang; $('langSet').hidden = false;
     }
     form.elements.lang.value = readerLang;
     form.dataset.ready = '1';
