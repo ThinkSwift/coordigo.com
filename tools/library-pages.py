@@ -87,7 +87,7 @@ def files_of(kind, d):
     s = slug(d['title']) or d['id']
     if kind == 'library':
         b = f'/library/files/{d["id"]}/'
-        return {'img': [b + f'{s}-mystery-picture-worksheet.webp', b + f'{s}-mystery-picture-answer.webp', b + f'{s}-coordinate-drawing.webp']}   # the last: the sheet solved (founder 2026-12-23, RDM-co-web-coordinate-drawing)
+        return {'img': [b + f'{s}-mystery-picture-worksheet.webp', b + f'{s}-mystery-picture-answer.webp', b + f'{s}-coordinate-drawing.webp']}   # the last: the finished picture and its words (tools/drawing-files.py)
     b = f'/cross-stitch/files/{d["id"]}/'
     return {'img': [b + f'{s}-cross-stitch-pattern.webp', b + f'{s}-cross-stitch-chart.webp']}
 def have(u): return os.path.exists(os.path.join(ROOT, u.strip('/')))
@@ -250,13 +250,11 @@ def stitch_facts(d):
         for a, b in s: xs.append(a); ys.append(b)
     return {'W': max(xs) - min(xs), 'H': max(ys) - min(ys), 'colors': len(p['colors']), 'cells': len(p['cells'])}
 
-def drawing_alt(d): return f'{d["title"]} coordinate drawing with points and answer, from CoordiGo'
+def drawing_alt(d): return f'{d["title"]} coordinate drawing, the finished picture in color, from CoordiGo'
 def stills(kind, d, h1):
     f = files_have(kind, d)
     if not f: return ''
-    if kind == 'library':   # the blank sheet and the drawing it becomes; the answer page is in the row below
-        return ''.join(f'<img src="{u}" width="979" height="1267" tabindex="0" data-still alt="{a}">' for u, a in ((f['img'][0], f'{h1}: the grid and the points, from CoordiGo'), (f['img'][2], esc(drawing_alt(d)))))
-    names = ['the floss key and how to stitch it', 'the chart']
+    names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']
     return ''.join(f'<img src="{u}" width="979" height="1267" tabindex="0" data-still alt="{h1} from CoordiGo, page {i + 1}: {n}">' for i, (u, n) in enumerate(zip(f['img'], names)))
 
 def sheet_page(kind, d, prev, nxt):
@@ -266,9 +264,8 @@ def sheet_page(kind, d, prev, nxt):
     link = lambda e, label: f'<a href="{sec["path"]}{e["id"]}/">{label}: {esc(title(e))}</a>' if e else '<span></span>'
     words = f'<p class="words">“{esc(message(d))}”</p>' if message(d) else ''
     attrs = f'''data-picture="{d['id']}" data-number="{number.get(d['id'], 0)}" data-title="{esc(d['title'])}" data-tier="{TIER.get(d['id'], '')}" data-file="{file_stem(d)}" data-payload="{esc(d['payload'])}"'''
-    answer = files_have('library', d) if kind == 'library' else None
-    pic = (f'<div class="also"><figure><img src="/library/img/{d["id"]}.png" width="600" height="600" alt="{esc(alt(d))}"></figure>'
-           + (f'<figure><img src="{answer["img"][1]}" width="979" height="1267" loading="lazy" alt="{esc(T)} coordinate drawing worksheet from CoordiGo, the answer page"></figure>' if answer else '') + '</div>')
+    f = files_have('library', d) if kind == 'library' else None
+    pic = f'<img class="poster" src="{f["img"][2]}" width="1200" height="1600" fetchpriority="high" alt="{esc(drawing_alt(d))}">' if f else ''
 
     if kind == 'library':
         h1 = f'{esc(T)} coordinate drawing'
@@ -277,7 +274,7 @@ def sheet_page(kind, d, prev, nxt):
                 f'The answer page comes with it. Letter or A4, in your language or English: print or share it free.</p>')
         page_title = f'{T} Mystery Picture · Free Coordinate Drawing and Graphing Worksheet (PDF) · CoordiGo'
         desc = (f'Free printable {t} coordinate drawing worksheet, a coordinate graphing mystery picture (PDF): plot the points on a 16 × 16 grid and join '
-                f'them. Coordinate drawing with points and answer included. Letter or A4, in your language or English.')
+                f'them. The finished drawing and an answer page included. Letter or A4, in your language or English.')
         image = f'/library/img/{d["id"]}.png'
         ld_main = {'@type': ['CreativeWork', 'LearningResource'], 'name': f'{T} coordinate drawing worksheet', 'url': ORIGIN + path,
                    'image': ORIGIN + image, 'description': desc, 'isAccessibleForFree': True, 'learningResourceType': 'Worksheet',
@@ -305,7 +302,7 @@ def sheet_page(kind, d, prev, nxt):
     if have_files:
         names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']
         shots += [(ORIGIN + u, f'{plain} from CoordiGo, page {i + 1}: {n}') for i, (u, n) in enumerate(zip(have_files['img'], names))]
-        if kind == 'library': shots.insert(1, (ORIGIN + have_files['img'][2], drawing_alt(d)))
+        if kind == 'library': shots.insert(0, (ORIGIN + have_files['img'][2], drawing_alt(d)))
     ld_main['image'] = [{'@type': 'ImageObject', 'contentUrl': u, 'url': u, 'caption': c, 'creditText': 'CoordiGo',
                          'creator': {'@id': 'https://swiftian.com/#org'}, 'copyrightNotice': '© Swiftian Inc. · free to print and share'}
                         for u, c in shots]
@@ -317,8 +314,9 @@ def sheet_page(kind, d, prev, nxt):
   <section class="pic-page" {attrs}>
     <div class="pic-hero">
       <div class="show">
+        {pic if kind == 'library' else ''}
         <div class="stage"><div class="sheets" id="sheetPreview" aria-live="polite">{stills(kind, d, h1)}</div></div>
-        {pic}
+        {pic if kind == 'stitch' else ''}
       </div>
       <div class="aside">
         <h1>{h1}</h1>
@@ -377,14 +375,14 @@ def theme_links(kind, cur=None, last=False):
 def card(kind, d, first):
     f = files_have(kind, d) or sys.exit(f'no page images for {kind} {d["id"]}: run tools/page-files.py, then this again'); T = d['title']
     if kind == 'stitch':
-        s = stitch_facts(d); sheet, on, w, h = f['img'][1], f'/cross-stitch/img/{d["id"]}.jpg', 600, 648
+        s = stitch_facts(d); sheet, on, w, h, sw, sh = f['img'][1], f'/cross-stitch/img/{d["id"]}.jpg', 600, 648, 979, 1267
         alt1, alt2, facts = f'{T} cross stitch chart from CoordiGo', f'{T} cross stitch pattern from CoordiGo, stitched in a hoop', f'{s["W"]} × {s["H"]} stitches · {s["colors"]} DMC colors'
     else:
-        sheet, on = f['img'][2], None   # the drawing: blank sheets all look alike
+        sheet, on, sw, sh = f['img'][2], None, 1200, 1600   # the finished drawing (tools/drawing-files.py)
         alt1, facts = drawing_alt(d), f'{points(d)} points · {length(d)}'
     lazy = '' if first else 'loading="lazy" '
     corner = f'<span class="on"><img src="{on}" width="{w}" height="{h}" {lazy}alt="{esc(alt2)}"></span>' if on else ''
-    return (f'<a class="pick" href="{SEC[kind]["path"]}{d["id"]}/"><span class="sheet"><img src="{sheet}" width="979" height="1267" {lazy}alt="{esc(alt1)}">{corner}</span>'
+    return (f'<a class="pick" href="{SEC[kind]["path"]}{d["id"]}/"><span class="sheet"><img src="{sheet}" width="{sw}" height="{sh}" {lazy}alt="{esc(alt1)}">{corner}</span>'
             f'<span class="t">{esc(T)}</span><span class="d">{esc(facts)}</span></a>')
 
 def band(h1, p): return f'<div class="band"><div><h1>{esc(h1)}</h1><p>{esc(p)}</p></div></div>\n'
@@ -394,8 +392,8 @@ def theme_page(kind, th):
     names = [d['title'] for d in th['pics'][:5]]; some = ', '.join(names[:-1]) + ' and ' + names[-1]
     if kind == 'library':
         page_title = f'{th["name"]} Coordinate Drawing Worksheets · Free Coordinate Graphing Mystery Pictures (PDF) · CoordiGo'
-        desc = f'Free printable {theme_in(th)} coordinate drawing worksheets: {some}. Coordinate graphing mystery pictures with points and answers. PDF, Letter or A4.'
-        how = 'Each one is shown solved, as a coordinate drawing with its points; the PDF comes with a blank grid and an answer page, free, Letter or A4. The grid is 16 × 16 and its coordinates run from 0 to F.'
+        desc = f'Free printable {theme_in(th)} coordinate drawing worksheets: {some}. Coordinate graphing mystery pictures with answer pages. PDF, Letter or A4.'
+        how = 'Each one is shown finished; the PDF comes with a blank grid, the points and an answer page, free, Letter or A4. The grid is 16 × 16 and its coordinates run from 0 to F.'
         words, image = th['ws'], f'/library/img/{th["pics"][0]["id"]}.png'
     else:
         page_title = f'Free {th["name"]} Cross Stitch Patterns · Small PDF Charts · CoordiGo'
@@ -493,8 +491,9 @@ import datetime
 TODAY = datetime.date.today().isoformat()
 urls = [u.replace('</loc>', f'</loc><lastmod>{TODAY}</lastmod>', 1) for u in urls]
 sm = sm.replace('</urlset>', '\n'.join(urls) + '\n</urlset>')
-# what tools/page-files.py makes: each page's two images
-json.dump({'library': {d['id']: files_of('library', d) for d in order}, 'stitch': {d['id']: files_of('stitch', d) for d in newest} if STITCH else {}},
+# what tools/page-files.py makes (each page's two images) and tools/drawing-files.py (the drawing)
+plan = lambda f: {'img': f['img'][:2], 'drawing': f['img'][2]}
+json.dump({'library': {d['id']: plan(files_of('library', d)) for d in order}, 'stitch': {d['id']: files_of('stitch', d) for d in newest} if STITCH else {}},
           open(os.path.join(ROOT, 'tools', 'page-files.json'), 'w'), indent=1)
 open(sm_path, 'w').write(sm)
 print(f'{len(data)} pictures · {hub_count('library')} Library pages · {len(THEMES)} themes · {len(order)} picture pages · cross stitch: {hub_count('stitch')} hub pages and {len(newest)} pages')

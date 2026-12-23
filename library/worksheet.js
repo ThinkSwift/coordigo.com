@@ -3,7 +3,7 @@
 // optional Name and Class lines, a two-sentence instruction, the 16 x 16 grid and the code as numbered lines; answer page:
 // the picture's name as a kicker, the picture in the app's exact faces (the page's #faces), its message as the title and a
 // few lines that carry it further (the page's #picture-words: m message, t title, d description, by language). Every page
-// carries coordigo.com, "Free to download" and the stamp "coordigo #N · Tier". The words are in the site's 19 languages:
+// carries the stamp "CoordiGo #N · Tier". The words are in the site's 19 languages:
 // the app's own (worksheet-words.js, from its string catalog) and the site's (worksheet-site-words.js); the menu speaks
 // the reader's language; the sheet is in the reader's language or English. The settings: paper, answer page, Name and Class lines (renamable), the sheet's title and words.
 // Drawn for the preview (canvases, both pages) and for the PDF (lines and fills as vectors, words at 432 dpi).
@@ -224,7 +224,7 @@
   // Puzzle: the title, optional Name and Class lines, the two-sentence instruction, the 16 × 16 grid without dots (heavy
   // lines at 0, 5, A, F as the app's isMajor; never every 4), and the code as numbered lines in two to four columns.
   // Answer: the picture's name as a small kicker, the picture, its message as the title and a few lines that carry the
-  // message further. Every page: coordigo.com with "Free to download" and the stamp "coordigo #N · Tier" at the foot.
+  // message further. Every page: the stamp "CoordiGo #N · Tier" at the foot.
   // Latin text is set in Young Serif, Karla, JetBrains Mono and Silkscreen (Google Fonts, loaded with the page); other
   // scripts fall back to the reader's system fonts, as the words are drawn as fine images.
   const SITE_WORDS = window.CO_WORKSHEET_SITE_WORDS || {};
@@ -284,18 +284,15 @@
   }
   const blockH = (s, font, w, lang, lh) => lines(s, font, w, lang).length * lh;
 
-  // The foot of every page: coordigo.com over "Free to download", the page number, the stamp (mark, coordigo, #N · Tier)
+  // The foot of every page: the page number and the stamp (mark, CoordiGo, #N · Tier); nothing at the other corner (founder 2026-12-23)
   function foot(S, pg, k, n, o) {
     const m = MARGINS[o.paper], bottom = pg.h - 0.6 * m, rtl = RTL_LANG(o.lang);
     const left = m, right = pg.w - m;
-    const siteX = rtl ? right : left, siteA = rtl ? 'right' : 'left';
-    text(S, 'coordigo.com', face(F_SANS, 9), SOFT, siteX, bottom - 11, siteA);
-    text(S, sayS(o.lang, 'free'), face(F_SANS, 7), LIGHT, siteX, bottom - 2.2, siteA);
     if (n) text(S, k + ' / ' + n, face(F_PIX, 7), LIGHT, pg.w / 2, bottom - 2.2, 'center', 0.08);
-    const bf = face(F_SANS, 10, 700), bw = width('coordigo', bf), icon = 13, row = icon + 5 + bw;
+    const bf = face(F_SANS, 10, 700), bw = width('CoordiGo', bf), icon = 13, row = icon + 5 + bw;
     const sx = rtl ? left : right - row;
     S.mark(sx, bottom - 24, icon, 3);
-    text(S, 'coordigo', bf, D_INK, sx + icon + 5, bottom - 13.6);
+    text(S, 'CoordiGo', bf, D_INK, sx + icon + 5, bottom - 13.6);
     const lbl = label(o.lang);
     if (lbl) text(S, lbl, face(MONO, 7.5), SOFT, rtl ? left : right, bottom - 2.2, rtl ? 'left' : 'right');
   }
@@ -321,7 +318,7 @@
     });
   }
 
-  // The coordinate drawing: the picture in its own colours on the numbered grid, every point marked and joined in order
+  // The answer: the picture in its own colours on the numbered grid, its lines and its own dots
   // (founder 2026-12-23, RDM-co-web-coordinate-drawing)
   function plotted(S, x, y, GW, p) {
     const k = GW / 431.6, C = 26 * k, ox = x + C, oy = y + C, at = q => [ox + q.x * C, oy + q.y * C];
@@ -329,11 +326,7 @@
     grid(S, x, y, GW);
     const strokes = p.segments.filter(s => s.length > 1).map(s => s.map(at));
     if (strokes.length) S.lines(strokes, { color: INK, width: 0.085 * C, cap: 'round' });
-    const seen = new Set();
-    for (const s of p.segments) for (const q of s) {
-      const key = q.x + ',' + q.y; if (seen.has(key)) continue; seen.add(key);
-      S.dot(...at(q), 0.135 * C, INK);
-    }
+    for (const s of p.segments) if (s.length === 1) S.dot(...at(s[0]), 0.17 * C, INK);   // only the picture's own dots: a dot on every corner spoiled it (founder 2026-12-23)
   }
 
   // The code as numbered lines: each a ring to tick, its number and its pairs, wrapping inside its column; the columns are
@@ -385,8 +378,7 @@
   function puzzlePage(S, pg, p, o) {
     const m = MARGINS[o.paper], w = pg.w - 2 * m, rtl = RTL_LANG(o.lang), a = rtl ? 'right' : 'left';
     S.rect(0, 0, pg.w, pg.h, '#ffffff');
-    // o.drawing: the same sheet solved, for the page's image only (English): the picture's name and what it is
-    let y = block(S, o.drawing ? TITLE : say(o.lang, 'heading'), face(F_SERIF, 34), D_INK, m, m, w, o.lang, 34 * 1.02, a);
+    let y = block(S, say(o.lang, 'heading'), face(F_SERIF, 34), D_INK, m, m, w, o.lang, 34 * 1.02, a);
     // the Name and Class lines: two of the same length; their room is kept when they are off
     y += 4;
     if (o.fields) {
@@ -400,7 +392,7 @@
     }
     y += 22 + 8;
     const hf = face(F_SANS, 10.5), hw = Math.min(w, 60 * width('0', hf));
-    y = block(S, o.drawing ? 'Coordinate drawing with points: plot each pair on the grid, the first digit across, the second down, and join them in order.' : sayS(o.lang, 'how'), hf, SOFT, rtl ? pg.w - m - hw : m, y, hw, o.lang, 10.5 * 1.45, a);
+    y = block(S, sayS(o.lang, 'how'), hf, SOFT, rtl ? pg.w - m - hw : m, y, hw, o.lang, 10.5 * 1.45, a);
     // the grid, then the code under a rule; the code takes the first step that clears the foot, and only when none
     // does, the grid gives up a little room
     const items = p.segments.map((s, k) => ({ n: k + 1, pairs: s.map(q => M.pair(q)) }));
@@ -418,13 +410,13 @@
     }
     if (best.codeTop + best.L.h > footTop - 8) note('code: runs ' + Math.round(best.codeTop + best.L.h - footTop + 8) + ' pt into the foot');
     if (best.g < 1) note('grid: shrunk to ' + Math.round(best.g * 100) + '%');
-    (o.drawing ? plotted : grid)(S, (pg.w - best.GW) / 2, top, best.GW, p);
+    grid(S, (pg.w - best.GW) / 2, top, best.GW, p);
     const ry = top + best.GW + 14;
     S.lines([[[m, ry], [pg.w - m, ry]]], { color: RULE, width: PX });
     const cf = face(F_PIX, 7.5), cap = LATIN(counts) ? counts.toUpperCase() : counts.toLocaleUpperCase(o.lang);
     text(S, cap, cf, SOFT, rtl ? pg.w - m : m, ry + 9 + 7.5 * 0.95, a, 0.08);
     drawCode(S, best.L, m, best.codeTop, w, rtl);
-    foot(S, pg, 1, o.drawing ? 0 : o.answer ? 2 : 1, o);   // the drawing is no page of the PDF: no number
+    foot(S, pg, 1, o.answer ? 2 : 1, o);
     return { codeBottom: best.codeTop + best.L.h, footTop, columns: best.c, size: best.fz, grid: best.g };
   }
 
@@ -599,7 +591,6 @@
     pageCanvas, loadPDF, loadSVG, ready, OWN, page, note: s => note(s), collect: on => { const n = issues; issues = on ? [] : null; return n; } };
   window.CoWorksheet = {
     pages: async (o, scale = 3) => { const [p] = await ready(); return pagesOf(p, o).map(d => pageCanvas(PAPER[o.paper], d, scale).toDataURL('image/png')); },
-    drawing: async (scale = 3) => { const [p] = await ready(); return pageCanvas(PAPER.letter, S => puzzlePage(S, PAPER.letter, p, { ...complete({ paper: 'letter', answer: true, lang: 'en', fields: false }), drawing: true }), scale).toDataURL('image/png'); },
     check: async o => {
       const [p] = await ready();
       return pagesOf(p, o).map(d => { issues = []; const fit = d(nothing); const n = issues; issues = null; return { fit, notes: n }; });

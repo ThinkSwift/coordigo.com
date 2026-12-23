@@ -120,7 +120,7 @@ def page(lang):
     alt = lambda k: esc(f'{w["t:" + SHEETS]}: {w[k]}, CoordiGo')
     sheet = lambda src, a, cls='', wh='width="979" height="1267"': f'<img{cls} src="{src}" {wh} loading="lazy" alt="{a}">'
     two = (f'<section class="two"><h2 class="big"{t("free")}</h2><p class="lead"{t("lead")}</p>\n<div class="pair">'
-           f'<a href="/library/"><div class="obj">{sheet(SHEET, "")}{sheet(DRAWING, alt("cd"))}</div>'
+           f'<a href="/library/"><div class="obj">{sheet(SHEET, "")}{sheet(DRAWING, alt("cd"), "", 'width="1200" height="1600"')}</div>'
            f'<h3{t("draw")}</h3><p{t("drawSub")}</p><span class="go"{t("drawGo")}</span></a>\n'
            f'<a href="/cross-stitch/"><div class="obj">{sheet(CHART, "")}' + sheet(f'/cross-stitch/img/{SHEETS}.jpg', alt('cs'), ' class="hoop"', 'width="600" height="648"') +
            f'</div><h3{t("stitch")}</h3><p{t("stitchSub")}</p><span class="go"{t("stitchGo")}</span></a></div></section>\n')

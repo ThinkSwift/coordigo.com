@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Each printable's two pages as WebP, and a worksheet's coordinate drawing (the same sheet solved, founder 2026-12-23), so search sees them (founder 2026-11-08): the worksheet's and the pattern's pages,
+"""Each printable's two pages as WebP (a picture's coordinate drawing is tools/drawing-files.py), so search sees them (founder 2026-11-08): the worksheet's and the pattern's pages,
 English, Letter, drawn in headless Chrome by the pages' own code (tools/page-files.html). Where they go comes from
 tools/page-files.json, which tools/library-pages.py writes; it puts the files in the pages once they are there.
   tools/page-files.py [--kind library|stitch] [--ids a,b] [--force]

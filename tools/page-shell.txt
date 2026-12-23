@@ -6,6 +6,7 @@
 <meta name="p:domain_verify" content="bcf3668df62d22017fbe4dd0caf4bc02">
 <title>CoordiGo — Turn the dots. Find the picture.</title>
 <meta name="description" content="A picture is hidden in a cloud of dots. Turn it until they line up — play here, no app needed. Then decode pictures point by point, print them free, and send your own to a friend.">
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#fffdf8">
 <link rel="canonical" href="https://coordigo.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[

@@ -6,8 +6,7 @@ the foot at the design's grid, the message and description fit the answer page, 
   tools/worksheet-check.py [--langs en,ko,ja,ar,th,hi] [--ids a,b]
   tools/worksheet-check.py --shot <id> <letter|a4> <lang> <out.png> [--fields 1]   → the pages as PNG
   tools/worksheet-check.py --pdf <id> <letter|a4> <lang> <out.pdf> [--fields 1]    → the PDF the page makes
-  add --base /worksheets/ (or /cross-stitch/) to check those pages instead of the Library's
-  add --kind stitch to any of these for the cross stitch pattern (library/stitch.js): there every note is a failure
+  add --kind stitch to any of these for the cross stitch pattern (library/stitch.js, on the /cross-stitch/ pages): there every note is a failure
 
 Replaced the pixel parity with the app's sheet (tools/worksheet-parity.py) when the site took its own design on
 2026-11-07 (RDM-co-site-worksheet-redesign-19); the app's Print.swift follows in a later version. Notes that are not
@@ -27,7 +26,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler); port = srv.ser
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
 KIND = opt('--kind', 'worksheet')
-BASE = opt('--base', '')   # /worksheets/ or /cross-stitch/: the free-download pages instead of the Library's
+BASE = opt('--base', '/cross-stitch/' if KIND == 'stitch' else '')   # the pattern's script is on /cross-stitch/ pages only
 def run(query, budget=60000):
     if KIND == 'stitch': query = {**query, 'kind': 'stitch'}
     if BASE: query = {**query, 'base': BASE}
@@ -52,10 +51,11 @@ if '--shot' in args:
 ids = opt('--ids', '')
 ids = ids.split(',') if ids else sorted(json.load(open(SITE / 'tools' / 'page-files.json'))['library'])   # pictures only: /library/ also holds list and theme pages
 res = []
-for k in range(0, len(ids), 20):
-    chunk = ids[k:k + 20]
+STEP = 5 if KIND == 'stitch' else 20   # a pattern takes longer to draw
+for k in range(0, len(ids), STEP):
+    chunk = ids[k:k + STEP]
     res += run({'ids': ','.join(chunk), 'papers': 'letter,a4', 'langs': LANGS}, budget=120000)
-    print(f'{min(k + 20, len(ids))}/{len(ids)}', file=sys.stderr)
+    print(f'{min(k + STEP, len(ids))}/{len(ids)}', file=sys.stderr)
 # A batch of 20 can run out of headless Chrome's time budget before its last pictures load ("no worksheet"); those are
 # checked again on their own, so a slow batch is never reported as a broken sheet (2026-11-07: 2-3 such per full run)
 slow = sorted({r['id'] for r in res if r.get('error') == 'no worksheet' or (KIND == 'stitch' and 'error' in r)})

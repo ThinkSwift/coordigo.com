@@ -2,7 +2,7 @@
 // two print pages drawn in the reader's browser, Letter or A4, in the reader's language or English, beside the worksheet
 // in the same menu. Page 1: the title, the picture's message, facts, the stitched hoop, the floss key, what you need, the
 // finished size and how to stitch it. Page 2: the 30 x 30 chart (a symbol per colour, backstitch, couching ticks, bold
-// lines every 10, centre arrows), its legend and a stitch guide. Every page: coordigo.com, "Free to download" and the stamp.
+// lines every 10, centre arrows), its legend and a stitch guide. Every page: the stamp at the foot.
 // The pattern (library/stitch/<id>.json), the hoop and the chart drawing and the DMC key (library/stitch-draw.js) come from
 // coordigo-engine tools/cross_stitch/export_web.py; the type, the surfaces, the foot and the PDF are the worksheet's
 // (window.CoSheet, library/worksheet.js); the words are library/stitch-words.js. tools/stitch-check.py checks every page fits.
