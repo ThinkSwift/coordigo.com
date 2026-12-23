@@ -9,7 +9,7 @@ image files Google can find, a grid of them in pages (newest number first), and 
 The app's whole Library (242 in Coordigo 6.2) comes from Coordigo scripts/web-library.py <dir> → <dir>/library.js.
 
 Writes library/img/<id>.png, library/index.html (+ library/<n>/ for later pages), library/<id>/index.html and the image
-sitemap entries in sitemap.xml. The head, the shared app menu, tabs, footer and the App Store bar come from tools/page-shell.txt, so the
+sitemap entries in sitemap.xml. The <head> is tools/page-shell.txt; the button, menu and footer are tools/site_parts.py, so the
 pages look like the rest of the site. Re-run whenever library.js changes (Coordigo scripts/web-library.py).
 """
 import base64, html, io, json, os, re, sys
@@ -54,15 +54,10 @@ esc = lambda s: html.escape(s, quote=True)
 STITCH = os.path.exists(os.path.join(ROOT, 'library', 'stitch.js'))
 LANGS = ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pt-BR', 'ru', 'sv', 'th', 'tr', 'vi', 'zh-Hans', 'zh-Hant']
 
-home = open(os.path.join(ROOT, 'tools/page-shell.txt')).read()   # the shared parts (the home itself: tools/home-pages.py)
-HEAD = home[:home.index('</style>')]
-# what the shell's head carries after its style (the shared app menu's stylesheet and script), and the menu itself
-# (swiftian.com tools/app_menu.py, between its markers; founder 2026-11-08, RDM-web-app-menu-all-sites)
-HEAD_TAIL = home[home.index('</style>') + len('</style>'):home.index('</head>')]
-MENU = (re.search(r'<!-- app-menu -->.*?<!-- /app-menu -->', home) or [''])[0]
-NAV = re.search(r'<nav class="tabs-bar".*?</nav>', home, re.S).group(0)
-FOOT = re.search(r'  <!-- site-footer -->.*?<!-- /site-footer -->', home, re.S).group(0)   # shared footer (swiftian.com tools/app_menu.py)
-BAR = re.search(r'<div class="appbar".*?</a></div>', home).group(0).replace('web-co-home', 'web-co-library')
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import site_parts
+HEAD = open(os.path.join(ROOT, 'tools/page-shell.txt')).read()   # <head> down to the open <style>
 
 solve = [d for d in data if d['theme'] != 'messages']
 messages = [d for d in data if d['theme'] == 'messages']
@@ -74,12 +69,9 @@ KIND = {'animals': 'Animals', 'objects': 'Things', 'food-drink': 'Food & drink',
         'arms-battle': 'Arms & armour', 'sky-space': 'Sky & space', 'art-pattern': 'Art & patterns'}
 pages = max(1, -(-len(newest) // PER))
 # the two sections' hubs: a dozen to a page, room around each (founder 2026-11-08: too many at once tired the eye)
-# worksheets sit closer than patterns (founder 2026-11-08): 6 across on a computer and 3 on a phone, patterns 4 and 2
-HUB_PER = {'library': 18, 'stitch': 12}
+HUB_PER = {'library': 16, 'stitch': 12}   # four across (founder 2026-12-23, RDM-co-web-clean-site)
 hub_count = lambda kind: max(1, -(-len(newest) // HUB_PER[kind]))
 
-def badge(d):
-    t = TIER.get(d['id']); return f'<span class="tier {t.lower()}">{t}</span>' if t else ''
 def title(d): return (f"#{number[d['id']]} " if d['id'] in number else '') + d['title']
 def points(d): return sum(len(s) for s in d['segments'])
 def length(d):
@@ -154,169 +146,14 @@ for d in data:
     render(d).save(os.path.join(ROOT, 'library/img', d['id'] + '.png'), optimize=True)
 
 # MARK: Pages
-CSS = '''
-  /* the Library, open (founder 2026-11-04): pictures as images, a page per picture with its worksheet */
-  .tile{display:block;text-decoration:none;color:inherit}
-  .tile .face img{position:absolute;inset:0;width:100%;height:100%;display:block}
-  /* rarity as in the app (Coordigo Theme.swift): the frame in its colour, a chip with its name */
-  .tier{display:inline-block;font:600 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:3px 7px;border-radius:999px;margin-right:6px;vertical-align:1px;
-    background:#efebe4;color:#3d3a37}
-  .tier.rare{background:#d6e8ff;color:#00468f} .tier.epic{background:#e2e0fa;color:#2f2a8f} .tier.legendary{background:#ffe2bd;color:#6b3a00}
-  .tile.rare .face, .pic-grid figure.rare{border:2px solid #007aff} .tile.epic .face, .pic-grid figure.epic{border:2px solid #5952de}
-  .tile.legendary .face, .pic-grid figure.legendary{border:3px solid #ff9400}
-  .pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0}
-  .pager a{min-width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--mat);color:var(--ink);
-    text-decoration:none;font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .pager a[aria-current]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-  /* hubs: a dozen pictures to a page, at most four across, wide gaps, the name alone under each */
-  .hub{padding:52px 0 8px}
-  .hub h1{font-weight:400;font-size:clamp(30px,4.2vw,42px);line-height:1.15;margin:0 0 14px}
-  .hub .sub{max-width:32em;font-size:17px;line-height:1.65;margin:0 0 52px}
-  .hub .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 44px}
-  .hub .tile .face{border-radius:20px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 30px rgba(0,0,0,.18)}
-  .hub .tile .face img{object-fit:contain}
-  .hub .tile .t{font:400 18px/1.3 "Young Serif",Georgia,serif;text-align:center;margin:16px 4px 0}
-  .hub .tile:hover .face{transform:translateY(-2px);transition:transform .2s}
-  .hub .walk{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:64px 0 0;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted)}
-  .hub .walk a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px}
-  .hub .walk > :last-child{justify-self:end} .hub .walk > :first-child{justify-self:start}
-  @media (max-width:900px){ .hub .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px} }
-  @media (max-width:760px){ .hub{padding:32px 0 4px} .hub .sub{margin-bottom:36px} .hub .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px} .hub .tile .t{font-size:16px;margin-top:12px} .hub .walk{margin-top:44px} }
-  .hub.dense .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 26px}
-  .hub.dense .tile .face{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.14)}
-  .hub.dense .tile .t{font-size:15px;margin-top:11px}
-  @media (max-width:900px){ .hub.dense .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
-  @media (max-width:760px){ .hub.dense .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px} .hub.dense .tile .face{border-radius:10px} .hub.dense .tile .t{font-size:12.5px;margin-top:8px} }
-  .crumb{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted);margin:22px 0 0}
-  .crumb a{color:inherit}
-  .pic-page h1{margin:6px 0 4px}
-  .pic-page .count{color:var(--muted);margin:0}
-  .pic-page .words{font-style:italic;margin:8px 0 0}
-  .pic-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,560px);gap:28px;align-items:start;margin:18px 0 0}   /* the picture about half the width it had (founder 2026-11-08) */
-  .pic-grid figure{margin:0;background:var(--mat);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-  .pic-grid figure img{display:block;width:100%;height:auto}
-  .menu{background:var(--mat);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--shadow);padding:18px}
-  .menu h2{font-size:19px;margin:0 0 10px}
-  .menu fieldset{border:0;padding:0;margin:0 0 12px;display:grid;gap:8px;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .menu legend{font-weight:600;margin-bottom:4px}
-  .menu label{display:flex;gap:8px;align-items:center}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;width:max-content}
-  .seg label{padding:6px 14px;cursor:pointer}
-  .seg input{position:absolute;opacity:0;pointer-events:none}
-  .menu select{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:max-content}
-  .seg label:has(input:checked){background:var(--ink);color:var(--paper)}
-  .menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
-  .menu-head h2{margin:0}
-  .seg.kind{margin:0 0 14px;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .seg.kind[hidden],#wsOnly[hidden]{display:none!important}
-  .langrow{display:flex;align-items:center;gap:8px;margin:0 0 14px;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .langrow[hidden]{display:none}
-  .langrow svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.6}
-  .menu .check{display:flex;gap:8px;align-items:center;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 0 12px}
-  .menu .field{display:grid;gap:5px;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted);margin:0 0 12px}
-  .menu .field input,.menu .field textarea{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);
-    border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical;width:100%;box-sizing:border-box}
-  .menu .field.names{grid-template-columns:1fr 1fr;gap:8px;margin-top:-4px}
-  .menu .field.names[hidden]{display:none}
-  .acts.quiet{margin-top:8px}
-  .acts.quiet .act{border-color:var(--line);font-weight:500}
-  .sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin:24px 0 0}
-  .sheets canvas{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.12)}
-  .acts{display:flex;flex-wrap:wrap;gap:8px}
-  .act{font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border:1px solid var(--ink);border-radius:999px;
-    padding:10px 16px;background:none;color:var(--ink);text-decoration:none;display:inline-block}
-  .act.primary{background:var(--ink);color:var(--paper)}
-  .act[disabled]{opacity:.5;cursor:default}
-  #player{display:block;width:100%;height:640px;border:0;margin:22px 0 0}
-  #player[hidden]{display:none}
-  .also{margin:18px 0 0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .also a{color:var(--ink)}
-  figure.hoop,.face.hoop{background:#fff}
-  figure.hoop img,.face.hoop img{object-fit:contain}
-  .free{color:var(--muted);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:4px 0 14px}
-  .pn{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .pn a{color:var(--ink)}
-  /* a theme's page: each printable as the sheet you get, with the finished picture laid on its corner; and the row of themes */
-  .hub .crumb{margin:0 0 10px}
-  .hub .themes{display:flex;flex-wrap:wrap;gap:8px;margin:-24px 0 48px;padding:0;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .hub .themes a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 15px}
-  .hub .themes a:hover{border-color:var(--ink)}
-  .hub .themes.last{margin:18px 0 0}
-  .hub h2,.pic-page .more-row h2{font-weight:400;font-size:22px;line-height:1.3;margin:0}
-  .hub h2{margin-top:72px}
-  .hub .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 38px}
-  .hub.dense .picks{grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 30px}
-  .pick{display:block;text-decoration:none;color:inherit}
-  /* a picture's page: the sheet solved, in full view */
-  .plot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;margin:72px 0 0}
-  .plot h2{font-weight:400;font-size:28px;line-height:1.25;margin:0 0 12px}
-  .plot p{max-width:26em;font-size:17px;line-height:1.6;margin:0}
-  .plot img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 14px 34px rgba(60,45,20,.16)}
-  @media (max-width:760px){ .plot{grid-template-columns:1fr;gap:22px;margin:52px 0 0} }
-  .pick .sheet{position:relative;display:block}
-  .pick .sheet > img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 10px 26px rgba(0,0,0,.16);transition:transform .2s}
-  .pick:hover .sheet > img{transform:translateY(-3px)}
-  .pick .sheet .on{position:absolute;right:-10px;bottom:-12px;width:46%;background:#fff;padding:5px;border-radius:5px;transform:rotate(3deg);box-shadow:0 1px 2px rgba(0,0,0,.16),0 8px 20px rgba(40,30,10,.22)}
-  .pick .sheet .on img{display:block;width:100%;height:auto;border-radius:2px}
-  .pick .t{display:block;font:400 18px/1.3 "Young Serif",Georgia,serif;margin:24px 0 0}
-  .pick .d{display:block;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted);margin:4px 0 0}
-  .pic-page .more-row{margin-top:64px}
-  .pic-page .more-row h2 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--line)}
-  .pic-page .more-row .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin:22px 0 0}
-  .pic-page .more-row .tile .face{border-radius:14px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.14)}
-  .pic-page .more-row .tile .t{font:400 15px/1.3 "Young Serif",Georgia,serif;text-align:center;margin:11px 2px 0}
-  @media (max-width:900px){ .hub .picks,.hub.dense .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px} }
-  @media (max-width:760px){ .hub .picks,.hub.dense .picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px} .pick .t{font-size:16px;margin-top:20px} .hub .themes{margin:-12px 0 36px}
-    .hub .themes a{padding:11px 14px} .pic-page .more-row .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px} .pic-page .more-row .tile .t{font-size:13px} }
-  @media (max-width:760px){ .pic-grid{grid-template-columns:1fr} .pic-grid figure{width:100%;max-width:220px;margin:0 auto} }
-  /* the picture page as a product page (founder 2026-11-08: the big picture looked childish, the form unrefined): the printed pages
-     small on a backdrop with the finished picture laid on them like a sample, the words and the way to get it beside them */
-  .pic-page{--stage:#ece5d7}
-  @media (prefers-color-scheme: dark){ .pic-page{--stage:#252731} }
-  .pic-page h1{font-size:clamp(28px,3.8vw,42px);line-height:1.1;margin:8px 0 8px}
-  .pic-hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;align-items:start;margin:30px 0 0}
-  .stage{position:relative;background:var(--stage);border-radius:24px;padding:44px 44px 52px}
-  .stage .sheets{display:flex;justify-content:center;gap:22px;margin:0}
-  .stage .sheets:empty::before{content:"";display:block;width:100%;aspect-ratio:1.62}
-  .stage .sheets canvas,.stage .sheets img{display:block;height:auto;background:#fff;width:calc(50% - 11px);cursor:zoom-in;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 14px 34px rgba(60,45,20,.16);transition:transform .2s}
-  .stage .sheets :is(canvas,img):hover,.stage .sheets :is(canvas,img):focus-visible{transform:translateY(-3px)}
-  .stage .sheets :is(canvas,img):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .sample{position:absolute;left:-18px;bottom:-26px;width:112px;margin:0;background:#fff;padding:7px;border-radius:6px;transform:rotate(-4deg);
-    box-shadow:0 1px 2px rgba(0,0,0,.16),0 12px 28px rgba(40,30,10,.22);pointer-events:none}
-  .sample img{display:block;width:100%;height:auto;border-radius:2px}
-  .sample.hoop{padding:4px}
-  .aside .words{font:italic 21px/1.35 "Young Serif",Georgia,serif;margin:0 0 14px}
-  .aside .free{font-size:15px;line-height:1.6;margin:0 0 22px}
-  .aside .menu{background:none;border:0;box-shadow:none;padding:22px 0 0;border-top:1px solid var(--line);border-radius:0}
-  .aside .menu h2{font-size:17px}
-  .aside .acts{margin:4px 0 0}
-  .aside .act{padding:12px 20px}
-  .more{margin:18px 0 0;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .more summary{cursor:pointer;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:8px}
-  .more summary::-webkit-details-marker{display:none}
-  .more summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
-  .more[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
-  .more[open] summary{margin-bottom:14px}
-  .quiet-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:20px 0 0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .quiet-links a,.quiet-links button{color:var(--muted);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
-  .quiet-links a:hover,.quiet-links button:hover{color:var(--ink)}
-  .pic-page .pn{margin-top:72px;padding-top:22px;border-top:1px solid var(--hair)}
-  dialog.zoom{padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible}
-  dialog.zoom::backdrop{background:rgba(20,18,16,.74)}
-  dialog.zoom :is(canvas,img){display:block;width:auto;height:auto;max-width:94vw;max-height:92vh;background:#fff;border-radius:4px;cursor:zoom-out}
-  @media (max-width:900px){ .pic-hero{grid-template-columns:minmax(0,1fr) 290px;gap:36px} .stage{padding:30px 28px 40px} }
-  @media (max-width:760px){
-    .pic-hero{grid-template-columns:1fr;gap:44px;margin-top:22px}
-    .stage{padding:22px 16px 30px;border-radius:18px}
-    .stage .sheets{gap:12px} .stage .sheets :is(canvas,img){width:calc(50% - 6px)}
-    .sample{width:72px;left:-6px;bottom:-18px;padding:4px}
-  }
-'''
+CSS = site_parts.CSS + open(os.path.join(ROOT, 'tools/pages.css')).read()
+BAND = {'library': '#c9f4ff', 'stitch': '#ffc482'}   # each section's color, as in the home
 
 I18N = '''<script src="/store.js"></script>
+<script src="/site-menu.js"></script>
 <script src="/mystery/strings.js"></script>
 <script>
-  (function () {   // the site's words in the reader's language, and the App Store bar on every device once Coordigo 6.2 is in the store
+  (function () {   // the site's words in the reader's language, and the App Store links on every device
     var table = window.MYSTERY_STRINGS || {}, lang = (navigator.language || 'en').toLowerCase(), L = 'en';
     if (lang.indexOf('zh') === 0) L = /hant|tw|hk|mo/.test(lang) ? 'zh-Hant' : 'zh-Hans';
     else if (lang.indexOf('pt') === 0) L = 'pt-BR'; else if (table[lang.split('-')[0]]) L = lang.split('-')[0];
@@ -326,8 +163,6 @@ I18N = '''<script src="/store.js"></script>
     document.querySelectorAll('[data-store]').forEach(function (a) { a.href = 'https://apps.apple.com/app/id1486330879?ct=' + (pin || a.dataset.store); });
     var preview = /[?&]store=preview/.test(location.search);
     if (!preview && window.CO_STORE !== true) document.querySelectorAll('[data-apple]').forEach(function (e) { e.hidden = true; });
-    var cur = document.querySelector('.tabs [aria-current]'), bar = cur && cur.parentNode;   // a phone shows the current tab
-    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2;
   })();
 </script>'''
 
@@ -341,27 +176,15 @@ def head(page_title, desc, path, image=None, ld=None):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', h, count=1)
     if image: h = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{ORIGIN}{image}">', h, count=1)
     if ld: h = h.replace('</script>', '</script>\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>', 1)
-    return h + CSS + '</style>' + HEAD_TAIL + '</head>\n'
+    return h + CSS + '</style>\n</head>\n'
 
-def nav(cur):
-    n = NAV.replace(' aria-current="page"', '')
-    at = {'library': '/library/', 'stitch': '/cross-stitch/'}.get(cur)
-    return n.replace(f'href="{at}">', f'href="{at}" aria-current="page">') if at else n
-
-def tile(d):
-    t = TIER.get(d['id'], '').lower()
-    return (f'<a class="tile{" " + t if t else ""}" href="/library/{d["id"]}/"><div class="face"><img src="/library/img/{d["id"]}.png" width="600" height="600" '
-            f'loading="lazy" alt="{esc(alt(d))}"></div><div class="t">{esc(title(d))}</div>'
-            f'<div class="d">{badge(d)}{esc(d["message"] if d["theme"] == "messages" else KIND.get(d["theme"], length(d)))}</div></a>')
-
-def body(inner, kind='library'):
-    return f'''<body>
-<main>
-{'  ' + MENU + chr(10) if MENU else ''}  {nav(kind)}
+def body(inner, kind='library', top=''):
+    return f'''<body style="--band:{BAND[kind]}">
+{site_parts.header('web-co-library', kind)}
+{top}<main>
 {inner}
-{FOOT}
 </main>
-{BAR}
+{site_parts.footer()}
 {I18N}
 <script type="module" src="/trace/track.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "644eea6fa19b4175b7160496dfbd77a8"}}'></script>
@@ -378,8 +201,8 @@ def body(inner, kind='library'):
 #   /cross-stitch/<id>/  Cross stitch:        "<Picture> Cross Stitch Pattern · Free Printable PDF"
 # and a hub for each (/library/, /cross-stitch/, paged).
 SEC = {
-    'library': {'path': '/library/', 'crumb': 'Worksheets', 't': 'navSheets'},
-    'stitch': {'path': '/cross-stitch/', 'crumb': 'Cross stitch', 't': 'stitchCaps'},
+    'library': {'path': '/library/', 'crumb': 'Coordinate drawings'},
+    'stitch': {'path': '/cross-stitch/', 'crumb': 'Cross stitch'},
 }
 LANG_ROW = '''          <div class="langrow" id="langSet" role="radiogroup" aria-label="Language" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><div class="seg"><label><input type="radio" name="lang" value="" id="langOwn"> <span id="langOwnName"></span></label><label><input type="radio" name="lang" value="en"> <span lang="en">English</span></label></div></div>
           <fieldset>
@@ -398,18 +221,19 @@ WS_ONLY = '''          <details class="more" id="wsOnly"{hide}><summary data-ws=
 SWITCH = '          <div class="seg kind" id="kindSet" role="radiogroup" hidden><label><input type="radio" name="kind" value="worksheet" checked> <span data-w="worksheet">Worksheet</span></label><label><input type="radio" name="kind" value="stitch"> <span data-st="menu">Cross stitch pattern</span></label></div>\n'
 
 def menu(kind, d):
+    tab = lambda k, w: f'<a href="{SEC[k]["path"]}{d["id"]}/"{" aria-current=" + chr(34) + "page" + chr(34) if k == kind else ""} data-m="{w}">{site_parts.WORDS["en"][w]}</a>'
+    # the same picture's two printables; a message picture has no pattern
+    top = f'<nav class="seg kind" aria-label="{esc(title(d))}">{tab("library", "cd")}{tab("stitch", "cs")}</nav>' if d['theme'] != 'messages' else ''
     if kind == 'library':
-        top, form_head, extra = '<h2>Print the worksheet</h2>', '', f'''
+        form_head, extra = '', f'''
         <div class="quiet-links">
-          <button id="solveHere" type="button">Solve it here</button>
           <a href="/library/img/{d['id']}.png" download="{file_stem(d)}.png">Save the picture (PNG)</a>
         </div>'''
     else:
-        top = '<h2>Get the pattern</h2>'
         form_head = '          <input type="hidden" name="kind" value="stitch">\n' if kind == 'stitch' else ''
         extra = ''
     return f'''      <div class="menu">
-        <div class="menu-head">{top}</div>
+        {top}
         <form id="sheetForm" onsubmit="return false">
 {form_head}{LANG_ROW}          <div class="acts">
             <button class="act primary" id="sheetPrint" type="button" data-w="print">Print</button>
@@ -427,17 +251,12 @@ def stitch_facts(d):
     return {'W': max(xs) - min(xs), 'H': max(ys) - min(ys), 'colors': len(p['colors']), 'cells': len(p['cells'])}
 
 def drawing_alt(d): return f'{d["title"]} coordinate drawing with points and answer, from CoordiGo'
-def drawing(d):
-    f = files_have('library', d)
-    if not f: return ''
-    return (f'<section class="plot"><div><h2>{esc(d["title"])} coordinate drawing</h2><p>The worksheet solved: each of the {points(d)} points in its place on the '
-            f'coordinate grid, joined in order, in the picture’s own colors. Check a finished drawing against it, or copy it onto graph paper.</p></div>'
-            f'<img src="{f["img"][2]}" width="979" height="1267" alt="{esc(drawing_alt(d))}"></section>')
-
 def stills(kind, d, h1):
     f = files_have(kind, d)
     if not f: return ''
-    names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']   # the coordinate drawing has its own place below
+    if kind == 'library':   # the blank sheet and the drawing it becomes; the answer page is in the row below
+        return ''.join(f'<img src="{u}" width="979" height="1267" tabindex="0" data-still alt="{a}">' for u, a in ((f['img'][0], f'{h1}: the grid and the points, from CoordiGo'), (f['img'][2], esc(drawing_alt(d)))))
+    names = ['the floss key and how to stitch it', 'the chart']
     return ''.join(f'<img src="{u}" width="979" height="1267" tabindex="0" data-still alt="{h1} from CoordiGo, page {i + 1}: {n}">' for i, (u, n) in enumerate(zip(f['img'], names)))
 
 def sheet_page(kind, d, prev, nxt):
@@ -447,18 +266,20 @@ def sheet_page(kind, d, prev, nxt):
     link = lambda e, label: f'<a href="{sec["path"]}{e["id"]}/">{label}: {esc(title(e))}</a>' if e else '<span></span>'
     words = f'<p class="words">“{esc(message(d))}”</p>' if message(d) else ''
     attrs = f'''data-picture="{d['id']}" data-number="{number.get(d['id'], 0)}" data-title="{esc(d['title'])}" data-tier="{TIER.get(d['id'], '')}" data-file="{file_stem(d)}" data-payload="{esc(d['payload'])}"'''
-    pic = f'<figure class="sample"><img src="/library/img/{d["id"]}.png" width="600" height="600" alt="{esc(alt(d))}"></figure>'
+    answer = files_have('library', d) if kind == 'library' else None
+    pic = (f'<div class="also"><figure><img src="/library/img/{d["id"]}.png" width="600" height="600" alt="{esc(alt(d))}"></figure>'
+           + (f'<figure><img src="{answer["img"][1]}" width="979" height="1267" loading="lazy" alt="{esc(T)} coordinate drawing worksheet from CoordiGo, the answer page"></figure>' if answer else '') + '</div>')
 
     if kind == 'library':
-        h1 = f'{esc(T)} coordinate graphing worksheet'
-        count = f'''{badge(d)}Free printable PDF · {len(d['segments'])} lines · {points(d)} points{'' if d['theme'] == 'messages' else ' · ' + esc(length(d))}'''
-        lead = (f'<p class="free">Plot the points on the 16 × 16 coordinate grid, join each line in order and the picture appears: {esc(t)}. '
-                f'The answer page comes with it. Letter or A4, in your language or English: download, print or share it free, or solve it here.</p>')
+        h1 = f'{esc(T)} coordinate drawing'
+        count = f'''Free printable PDF · {points(d)} points{'' if d['theme'] == 'messages' else ' · ' + esc(length(d))}'''
+        lead = (f'<p class="free">A coordinate graphing worksheet: plot the points on the 16 × 16 grid, join each line in order and the picture appears. '
+                f'The answer page comes with it. Letter or A4, in your language or English: print or share it free.</p>')
         page_title = f'{T} Mystery Picture · Free Coordinate Drawing and Graphing Worksheet (PDF) · CoordiGo'
         desc = (f'Free printable {t} coordinate drawing worksheet, a coordinate graphing mystery picture (PDF): plot the points on a 16 × 16 grid and join '
                 f'them. Coordinate drawing with points and answer included. Letter or A4, in your language or English.')
         image = f'/library/img/{d["id"]}.png'
-        ld_main = {'@type': ['CreativeWork', 'LearningResource'], 'name': f'{T} coordinate graphing worksheet', 'url': ORIGIN + path,
+        ld_main = {'@type': ['CreativeWork', 'LearningResource'], 'name': f'{T} coordinate drawing worksheet', 'url': ORIGIN + path,
                    'image': ORIGIN + image, 'description': desc, 'isAccessibleForFree': True, 'learningResourceType': 'Worksheet',
                    'educationalUse': 'Coordinate graphing', 'encodingFormat': 'application/pdf', 'inLanguage': LANGS,
                    'publisher': {'@id': 'https://swiftian.com/#org'}, 'isPartOf': {'@id': 'https://coordigo.com/#site'}}
@@ -473,7 +294,7 @@ def sheet_page(kind, d, prev, nxt):
         desc = (f'Free {t} cross stitch pattern (PDF): {f["W"]} × {f["H"]} stitches, {f["colors"]} DMC colours plus black backstitch, '
                 f'a chart with symbols and a floss key. Letter or A4, in your language or English.')
         image = f'/cross-stitch/img/{d["id"]}.jpg'
-        pic = f'<figure class="sample hoop"><img src="{image}" width="600" height="648" alt="{esc(T)} cross stitch pattern from CoordiGo, stitched in a hoop"></figure>'
+        pic = f'<div class="also one"><figure><img src="{image}" width="600" height="648" alt="{esc(T)} cross stitch pattern from CoordiGo, stitched in a hoop"></figure></div>'
         words = ''
         ld_main = {'@type': 'CreativeWork', 'name': f'{T} cross stitch pattern', 'url': ORIGIN + path, 'image': ORIGIN + image,
                    'description': desc, 'isAccessibleForFree': True, 'genre': 'Cross stitch pattern', 'encodingFormat': 'application/pdf',
@@ -494,22 +315,19 @@ def sheet_page(kind, d, prev, nxt):
         {'@type': 'ListItem', 'position': 3, 'name': h1.replace('&amp;', '&'), 'item': ORIGIN + path}]}]
     inner = f'''
   <section class="pic-page" {attrs}>
-    <p class="crumb"><a href="{sec['path']}" data-t="{sec['t']}">{sec['crumb']}</a> › <a href="{sec['path']}{own['slug']}/">{esc(theme_label(own))}</a></p>
-    <h1>{h1}</h1>
-    <p class="count">{count}</p>
     <div class="pic-hero">
-      <div class="stage">
-        <div class="sheets" id="sheetPreview" aria-live="polite">{stills(kind, d, h1)}</div>
+      <div class="show">
+        <div class="stage"><div class="sheets" id="sheetPreview" aria-live="polite">{stills(kind, d, h1)}</div></div>
         {pic}
       </div>
       <div class="aside">
+        <h1>{h1}</h1>
+        <p class="count">{count}</p>
         {words}
         {lead}
 {menu(kind, d)}
       </div>
     </div>
-    {drawing(d) if kind == 'library' else ''}
-    {'<iframe id="player" title="Mystery picture" hidden></iframe>' if kind == 'library' else ''}
     <section class="more-row"><h2><a href="{sec['path']}{own['slug']}/">{esc(theme_word(own))} {WHAT[kind]}</a></h2>
       <div class="row">{''.join(hub_tile(kind, e) for e in near)}</div></section>
     <nav class="pn" aria-label="More pictures">{link(prev, 'Newer')}{link(nxt, 'Older')}</nav>
@@ -527,7 +345,7 @@ def sheet_page(kind, d, prev, nxt):
                         + '<script src="/library/worksheet-words.js"></script>\n<script src="/library/worksheet-site-words.js"></script>\n<script src="/library/worksheet.js"></script>'
                         + ('\n<script src="/library/stitch-words.js"></script>\n<script src="/library/stitch-draw.js"></script>\n<script src="/library/stitch.js"></script>' if stitch_js else ''), 1)
     # the worksheet's typefaces (Latin; other scripts use the reader's own fonts)
-    page = page.replace('</head>', '<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Silkscreen&display=swap" rel="stylesheet">\n</head>', 1)
+    page = page.replace('</head>', '<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Silkscreen&display=swap" rel="stylesheet">\n</head>', 1)
     open(out, 'w').write(page)
 
 def hub_tile(kind, d):
@@ -541,15 +359,13 @@ def hub_tile(kind, d):
 HUB = {
     # each section in its own words for its own readers; no count (founder 2026-11-08: the number is no boast and will grow,
     # and the two need not advertise that they share their pictures)
-    'library': {'h1': 'Coordinate drawing worksheets',
-                'sub': 'Each worksheet hides a picture in a list of coordinates. Plot the points on the grid, join them in order and watch it '
-                       'appear; the answer is on the back page. Print it free on Letter or A4, in your language or English.',
+    'library': {'h1': 'Coordinate drawings',
+                'sub': 'Plot the points, join them in order, and the picture appears. Every worksheet is free to print, with an answer page to check against.',
                 'title': 'Free Coordinate Drawing Worksheets · Coordinate Graphing Mystery Pictures (PDF) · CoordiGo',
                 'desc': 'Free printable coordinate drawing worksheets, each a mystery picture: plot coordinates on a 16 × 16 grid, join the points and a picture appears. '
                         'Answer page included. PDF for Letter or A4, in your language or English.'},
-    'stitch': {'h1': 'Small cross stitch patterns',
-               'sub': 'Little designs that fit in a 10 cm hoop, about 5 cm across on 14 count Aida. Every pattern comes with a symbol chart, '
-                      'a DMC floss key and a short stitch guide. Free PDF for Letter or A4, in your language or English.',
+    'stitch': {'h1': 'Cross stitch patterns',
+               'sub': 'Small patterns with a symbol chart, a DMC floss key and a short guide, about 2 inches (5 cm) across. Every one is free to print.',
                'title': 'Free Cross Stitch Patterns · Small PDF Charts with DMC Key · CoordiGo',
                'desc': 'Free small counted cross stitch patterns: symbol charts, DMC floss keys and a stitch guide, about 5 cm on 14 count Aida. '
                        'PDF for Letter or A4, in your language or English.'},
@@ -564,12 +380,14 @@ def card(kind, d, first):
         s = stitch_facts(d); sheet, on, w, h = f['img'][1], f'/cross-stitch/img/{d["id"]}.jpg', 600, 648
         alt1, alt2, facts = f'{T} cross stitch chart from CoordiGo', f'{T} cross stitch pattern from CoordiGo, stitched in a hoop', f'{s["W"]} × {s["H"]} stitches · {s["colors"]} DMC colors'
     else:
-        sheet, on, w, h = f['img'][2], f'/library/img/{d["id"]}.png', 600, 600   # the drawing: blank sheets all look alike
-        alt1, alt2, facts = drawing_alt(d), f'{T} mystery picture from CoordiGo', f'{points(d)} points · {length(d)}'
+        sheet, on = f['img'][2], None   # the drawing: blank sheets all look alike
+        alt1, facts = drawing_alt(d), f'{points(d)} points · {length(d)}'
     lazy = '' if first else 'loading="lazy" '
-    return (f'<a class="pick" href="{SEC[kind]["path"]}{d["id"]}/"><span class="sheet"><img src="{sheet}" width="979" height="1267" {lazy}alt="{esc(alt1)}">'
-            f'<span class="on"><img src="{on}" width="{w}" height="{h}" {lazy}alt="{esc(alt2)}"></span></span>'
+    corner = f'<span class="on"><img src="{on}" width="{w}" height="{h}" {lazy}alt="{esc(alt2)}"></span>' if on else ''
+    return (f'<a class="pick" href="{SEC[kind]["path"]}{d["id"]}/"><span class="sheet"><img src="{sheet}" width="979" height="1267" {lazy}alt="{esc(alt1)}">{corner}</span>'
             f'<span class="t">{esc(T)}</span><span class="d">{esc(facts)}</span></a>')
+
+def band(h1, p): return f'<div class="band"><div><h1>{esc(h1)}</h1><p>{esc(p)}</p></div></div>\n'
 
 def theme_page(kind, th):
     sec = SEC[kind]; path = f'{sec["path"]}{th["slug"]}/'; h1 = f'{theme_word(th)} {WHAT[kind]}'
@@ -593,9 +411,6 @@ def theme_page(kind, th):
             {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': ORIGIN + path}]}]}
     inner = f'''
   <section class="hub">
-    <p class="crumb"><a href="{sec['path']}" data-t="{sec['t']}">{sec['crumb']}</a></p>
-    <h1>{esc(h1)}</h1>
-    <p class="sub">{esc(words)} {how}</p>
     <div class="picks">{''.join(card(kind, d, i < 4) for i, d in enumerate(th['pics']))}</div>
     <h2>More themes</h2>
     {theme_links(kind, th, True)}
@@ -603,7 +418,7 @@ def theme_page(kind, th):
 '''
     out = os.path.join(ROOT, path.strip('/'), 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w').write(head(page_title, desc, path, image, ld) + body(inner, kind))
+    open(out, 'w').write(head(page_title, desc, path, image, ld) + body(inner, kind, band(h1, f'{words} {how}')))
 
 def hub_page(kind, k):
     sec = SEC[kind]; base = sec['path']; path = base if k == 1 else f'{base}{k}/'
@@ -613,9 +428,7 @@ def hub_page(kind, k):
            + (f'<a href="{at(k + 1)}" rel="next">Older →</a>' if k < hub_pages else '<span class="gap"></span>')
     h = HUB[kind]
     inner = f'''
-  <section class="hub{' dense' if kind == 'library' else ''}">
-    <h1>{h['h1']}</h1>
-    <p class="sub">{h['sub']}</p>
+  <section class="hub">
     {theme_links(kind)}
     <div class="picks">{''.join(card(kind, d, i < 6) for i, d in enumerate(items))}</div>
     <nav class="walk" aria-label="Pages">{walk}</nav>
@@ -632,7 +445,7 @@ def hub_page(kind, k):
     page_title = h['title'] if k == 1 else f'{names[0]}, {names[1]} and more · Free {what}, page {k} · CoordiGo'
     desc = h['desc'] if k == 1 else f'Free printable {what}, page {k}: {", ".join(names[:-1])} and {names[-1]}. PDF for Letter or A4.'
     ld.update(name=h['h1'] if k == 1 else f'{h["h1"]}, page {k}', description=desc)
-    open(out, 'w').write(head(page_title, desc, path, image, ld) + body(inner, kind))
+    open(out, 'w').write(head(page_title, desc, path, image, ld) + body(inner, kind, band(h['h1'], h['sub'])))
 
 # the two sections are made again from nothing each time (the hoop images stay: tools/stitch-hoops.py makes them)
 shutil.rmtree(os.path.join(ROOT, 'worksheets'), ignore_errors=True)   # merged into /library/ (founder 2026-11-08)
@@ -655,7 +468,7 @@ for kind in (('stitch',) if STITCH else ()):
 
 # MARK: Sitemap — every Library page, each picture's page with its image
 sm_path = os.path.join(ROOT, 'sitemap.xml'); sm = open(sm_path).read()
-sm = re.sub(r'\s*<url><loc>https://coordigo\.com/(?:library|worksheets|cross-stitch|postcards)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
+sm = re.sub(r'\s*<url><loc>https://coordigo\.com/(?:library|worksheets|cross-stitch|postcards|pictures|trace)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
 if 'xmlns:image' not in sm:
     sm = sm.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', 1)
 def sm_images(kind, d, first):

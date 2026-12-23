@@ -22,6 +22,8 @@ git -C "$REPO" show "${WORDS_REF:-rules/coord-16-v0}:Docs/library-descriptions.j
 git -C "$REPO" show "${WORDS_REF:-rules/coord-16-v0}:Docs/library-messages.json" > "$TMP/messages-rules.json"
 python3 "$SITE/tools/library-pages.py" "$TMP/lib.json" "$TMP/src/Sources/Resources/Mystery/library.json" "$TMP/faces.json" \
   "$TMP/src/Sources/Resources/Mystery/messages.json" "$TMP/src/Sources/Resources/Localizable.xcstrings" "$TMP/descriptions.json" "$TMP/messages-rules.json"
-# the shared app menu and footer in each page's language (swiftian.com tools/app_menu.py, RDM-web-one-footer)
-python3 "$HOME/Projects/swiftian.com/tools/app_menu.py" --site coordigo.com
+# the home, and support, privacy and the forwarding pages (founder 2026-12-23, RDM-co-web-clean-site: this site has its own
+# menu and footer, tools/site_parts.py, not the shared Swiftian bar)
+python3 "$SITE/tools/home-pages.py"
+python3 "$SITE/tools/plain-pages.py"
 echo "from $(git -C "$REPO" rev-parse --short "$REF") ($REF)"

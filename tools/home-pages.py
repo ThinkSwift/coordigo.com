@@ -4,19 +4,20 @@
   python3 tools/home-pages.py          # writes index.html, <lang>/index.html, home-words.js
 
 Large pictures, each with its own message as the title; worksheets and cross stitch are the free downloads; one button, the
-CoordiGo icon with the App Store under its name. No Swiftian bar, no tabs and no puzzles here: the puzzle pages (/turn/,
-/mystery/) stay, for links sent from the app. To change the pictures, change FEATURED.
+CoordiGo icon with the App Store under its name, beside the menu of two (tools/site_parts.py). No puzzles: the puzzle pages
+(/turn/, /mystery/) stay unlisted, for links sent from the app. To change the pictures, change FEATURED.
 
 Pictures, titles and messages come from the picture pages (library/<id>/index.html), so run this after tools/library-pages.py.
-The other words are in tools/home-words.json. The parts the picture pages take from "the home" live in tools/page-shell.txt.
+The other words are in tools/home-words.json. What all pages share is in tools/site_parts.py.
 Coordigo scripts/web-landing.py wrote the old home's language copies: do not run it any more, it would overwrite these.
 """
-import html, json, os, re, subprocess, tempfile
+import html, json, os, re, subprocess, sys, tempfile
+sys.dont_write_bytecode = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-os.chdir(ROOT)
+os.chdir(ROOT); sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import site_parts
 ORIGIN = 'https://coordigo.com'
-STORE = 'https://apps.apple.com/app/id1486330879?ct='
 esc = lambda s: html.escape(s, quote=True)
 
 # id, background, ink. The background is the picture's own, so the picture runs into the page.
@@ -78,9 +79,7 @@ a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #1b1917;o
 h1,h2,h3{font-family:"Young Serif",var(--serif,Georgia),Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
 :lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(ru) h1,:lang(ru) h2,:lang(ru) h3,:lang(vi) h1,:lang(vi) h2,:lang(vi) h3,:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3,:lang(th) h1,:lang(th) h2,:lang(th) h3{font-weight:700}
 :lang(ko){word-break:keep-all}:lang(ja){word-break:auto-phrase}
-.top{position:absolute;z-index:3;top:22px;inset-inline-start:32px}
-.store{display:inline-flex;align-items:center;gap:12px;background:#fffdf8;color:#1b1917;border-radius:14px;padding:8px 18px;padding-inline-start:8px;font-size:14px;line-height:1.3}
-.store img{display:block;width:46px;height:46px;border-radius:10px}.store b{display:block;font:400 20px/1.15 "Young Serif",Georgia,serif}
+.top{position:absolute;z-index:3;top:0;inset-inline:0}
 .feat{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);color:var(--ink);min-height:min(50vw,820px)}
 .pic{position:relative;overflow:hidden}.pic svg{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);display:block}
 .flip .pic{order:2}.say{display:flex;align-items:center;justify-content:center;padding:72px 6vw}.in{width:100%;max-width:500px}.first .say{padding-top:120px}
@@ -95,22 +94,23 @@ h1,h2,h3{font-family:"Young Serif",var(--serif,Georgia),Georgia,serif;font-weigh
 .obj img:first-child{left:6%;top:0;transform:rotate(-4deg)}.obj img:last-child{right:6%;top:12%;transform:rotate(3deg)}.obj .hoop{width:54%;border-radius:14px}.obj img.hoop:last-child{top:30%}
 .pair h3{font-size:34px;line-height:1.25;margin:52px 0 8px}.pair p{font-size:18px;line-height:1.5;color:#5d564a;margin:0;max-width:26em}
 .go{display:inline-block;margin-top:20px;border:1.5px solid #1b1917;border-radius:12px;padding:11px 20px;font-weight:700;font-size:16.5px}
-@media(hover:hover){.go,.get a,.store{transition:background-color .15s,color .15s}.pair>a:hover .go{background:#1b1917;color:#fffdf8}.get a:hover,.store:hover{background:#efe9da}}
+@media(hover:hover){.go,.get a{transition:background-color .15s,color .15s}.pair>a:hover .go{background:#1b1917;color:#fffdf8}.get a:hover{background:#efe9da}}
 .end{position:relative;height:min(62vw,760px);min-height:520px;overflow:hidden;color:#fff}.eye svg{position:absolute;inset:0;width:100%;height:100%}
 .end:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c140eee 0,#0c140ebb 42%,#0c140e00 78%)}[dir=rtl] .end:after{transform:scaleX(-1)}
 .over{position:absolute;z-index:2;inset-inline-start:6vw;bottom:9%;max-width:min(440px,36vw)}.over h2{font-size:clamp(28px,3.5vw,50px);line-height:1.18;margin-bottom:34px}
-footer{padding:28px 32px;font-size:14px;color:#5d564a;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}footer a{padding:4px 0}footer a:hover{text-decoration:underline}
-@media(max-width:760px){.top{top:14px;inset-inline-start:16px}.feat{grid-template-columns:1fr;min-height:0}.flip .pic{order:0}.first{padding-top:84px}.pic{aspect-ratio:1}
+@media(max-width:760px){.feat{grid-template-columns:1fr;min-height:0}.flip .pic{order:0}.pic{aspect-ratio:1}
 .say,.first .say{padding:36px 22px 52px;justify-content:flex-start}.name{margin-bottom:10px}.get{margin-top:28px}.get a{width:100%}
 .two{padding:76px 22px 84px}.pair{grid-template-columns:1fr;gap:72px;margin-top:52px}.pair h3{margin-top:40px}
-.end{height:640px}.eye svg{height:62%}.end:after,[dir=rtl] .end:after{transform:none;background:linear-gradient(#0c140e00 25%,#0c140e 60%)}.over{inset-inline:22px;bottom:44px;max-width:none}}'''
+.end{height:640px}.eye svg{height:62%}.end:after,[dir=rtl] .end:after{transform:none;background:linear-gradient(#0c140e00 25%,#0c140e 60%)}.over{inset-inline:22px;bottom:44px;max-width:none}}
+@media(max-width:1100px){.top{position:static;background:#c9f4ff}.first .say{padding-top:72px}}@media(max-width:760px){.first .say{padding-top:36px}}
+@media(max-width:360px){.big{font-size:30px}}
+''' + site_parts.CSS
 
 def page(lang):
     w, (folder, _, serif) = W[lang], LANGS[lang]
     url = f'{ORIGIN}/{folder}/' if folder else ORIGIN + '/'
     t = lambda k: f' data-w="{k}">{esc(w[k])}'
-    def store(ct): return (f'<a class="store" data-apple data-store="{ct}" href="{STORE}{ct}"><img src="/art/icon-512.png" width="46" height="46" alt="">'
-                           f'<span><b>CoordiGo</b><span{t("store")}</span></span></a>')
+    def store(ct): return site_parts.store(ct, w, 'data-w')
     def get(i): return (f'<div class="get"><a href="/library/{i}/"><img src="/library/img/{i}.png" width="52" height="52" loading="lazy" alt=""><span><b{t("cd")}</b><span{t("pdf")}</span></span></a>'
                         f'<a href="/cross-stitch/{i}/"><img src="/cross-stitch/img/{i}.jpg" width="52" height="52" loading="lazy" alt=""><span><b{t("cs")}</b><span{t("pdf")}</span></span></a></div>')
     def feat(k):
@@ -187,10 +187,10 @@ def page(lang):
 </head>
 <body>
 <!-- made by tools/home-pages.py -->
-<header class="top">{store('web-co-home')}</header>
+{site_parts.header('web-co-home', None, w, 'data-w', ' top')}
 <main>
 {feat(0)}{two}{''.join(feat(k) for k in range(1, len(FEATURED)))}{end}</main>
-<footer><span dir="ltr">&copy; 2026 Swiftian Inc.</span><a href="/support/"{t('support')}</a><a href="/privacy/"{t('privacy')}</a></footer>
+{site_parts.footer(w, 'data-w')}
 {swap}<script src="/store.js"></script>
 <script>if (!/[?&]store=preview/.test(location.search) && window.CO_STORE !== true) document.querySelectorAll('[data-apple]').forEach(function (e) {{ e.hidden = true; e.style.display = 'none'; }});</script>
 <script type="module" src="/trace/track.js"></script>

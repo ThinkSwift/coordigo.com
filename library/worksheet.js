@@ -588,37 +588,11 @@
     }
     doc.save(fileName(o));
   });
-  // The menu names its activity as the site's two sections do (Coordinate graphing · Cross stitch), with a switch to the
-  // same picture's other printable — the pair the app shows (founder 2026-11-18).
-  const head = document.querySelector('.menu-head h2'), T = window.MYSTERY_STRINGS;
-  if (head && T) {
-    const words = T[readerLang] || T.en, id = page.dataset.picture, isStitch = kind() === 'stitch';
-    head.textContent = isStitch ? words.stitchCaps : words.graphCaps;
-    const sw = document.createElement('nav'); sw.className = 'seg kind'; sw.setAttribute('aria-label', head.textContent);
-    for (const [href, label, on] of [['/library/' + id + '/', words.graphCaps, !isStitch], ['/cross-stitch/' + id + '/', words.stitchCaps, isStitch]]) {
-      const a = document.createElement('a'); a.href = href; a.textContent = label; if (on) a.setAttribute('aria-current', 'page');
-      sw.appendChild(a);
-    }
-    head.parentNode.after(sw);
-    const st = document.createElement('style');
-    st.textContent = '.seg.kind a{padding:6px 14px;color:inherit;text-decoration:none}.seg.kind a[aria-current]{background:var(--ink);color:var(--paper)}';
-    document.head.appendChild(st);
-  }
   let typing = 0;
   form.addEventListener('change', preview);
   form.elements.words.addEventListener('input', e => { e.target.dataset.edited = '1'; });
   for (const n of ['label1', 'label2']) form.elements[n].addEventListener('input', e => { e.target.dataset.edited = '1'; });
   form.addEventListener('input', e => { if (e.target.type === 'text' || e.target.tagName === 'TEXTAREA') { clearTimeout(typing); typing = setTimeout(preview, 250); } });
-  const solve = $('solveHere'), player = $('player');      // the Library's picture page only
-  if (solve && player) solve.addEventListener('click', () => {
-    player.hidden = false;
-    player.src = '/mystery/?embed#' + item.payload;
-    player.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  if (player) addEventListener('message', e => {
-    if (e.source !== player.contentWindow || !e.data || !e.data.co) return;
-    if (e.data.co === 'height') player.style.height = Math.max(420, e.data.h + 8) + 'px';
-  });
   // for tools/worksheet-check.py: the pages at 3x with given settings, and each page's fit with the notes it raised
   window.CoSheet = { PAPER, MARGINS, readerLang, say, sayS, pick, noEmoji, width, pieces, lines, block, blockH, balanced, text, face,
     F_SERIF, F_SANS, F_MONO, F_PIX, D_INK, SOFT, LIGHT, RULE, CAP, RTL, RTL_LANG, LATIN, foot, canvasSurface, pdfSurface, nothing,

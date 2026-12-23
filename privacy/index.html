@@ -14,40 +14,29 @@
   <meta name="theme-color" content="#15161c" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <style>
-    :root{--paper:#f7f4ec;--ink:#1b1917;--muted:#6d6557;--hair:rgba(27,25,23,.12);--gold:#a8761a;--grid:rgba(27,25,23,.055);--mark:#d02670}
-    @media (prefers-color-scheme: dark){
-      :root{--paper:#15161c;--ink:#eae5da;--muted:#9b9486;--hair:rgba(234,229,218,.14);--gold:#dcac48;--grid:rgba(234,229,218,.05);--mark:#ef5fa0}
-    }
-    *{box-sizing:border-box} html,body{margin:0}
-    body{background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.65;
-      -webkit-font-smoothing:antialiased;
-      background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-      background-size:23px 23px}
-    .wrap{max-width:660px;margin:0 auto;padding:0 22px 60px}
-    nav{display:flex;align-items:center;gap:11px;padding:24px 0 6px}
-    nav a{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
-    .mark{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--mark);font-weight:600;font-size:13px}
-    nav .name{font-weight:600;font-size:19px}
-    h1{font-weight:600;font-size:clamp(28px,5vw,38px);letter-spacing:-.02em;margin:42px 0 6px}
-    .date{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-    h2{font-weight:600;font-size:19px;margin:34px 0 4px}
-    p{margin:10px 0 0;color:var(--ink)}
-    p.q{color:var(--muted)}
-    ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
-    li{margin:4px 0}
-    .lead{font-size:19px;margin-top:18px}
-    a{color:var(--gold)}
-    footer{border-top:1px solid var(--hair);margin-top:48px;padding-top:18px;font-size:13.5px;color:var(--muted)}
-    footer a{text-decoration:none}
-    footer a:hover{text-decoration:underline;text-underline-offset:3px}
-    footer .sep{opacity:.4;margin:0 7px}
-  </style>
+    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{background:#fffdf8;color:#1b1917;font:17px/1.65 Karla,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:660px;margin:0 auto;padding:0 20px 40px}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;text-wrap:balance}h1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:52px 0 6px}h2{font-size:22px;line-height:1.3;margin:38px 0 0}
+.lead{font-size:19px;margin-top:16px}.date,.lead,.prices,p.a,ul{color:#5d564a}.date,.prices{font-size:15px}
+p{margin:8px 0 0}ul{margin:8px 0 0;padding-inline-start:20px}li{margin:4px 0}strong{color:#1b1917}.wrap a{color:inherit;text-underline-offset:3px}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 30px;padding:22px 32px;font-family:Karla,system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 26px;margin:0;padding:0}.bar nav a{display:block;padding:10px 0 7px;border-bottom:3px solid transparent;color:inherit;text-decoration:none;font-weight:700;font-size:17px;line-height:1.3}
+.bar nav a[aria-current]{border-color:currentColor}
+.store{display:inline-flex;align-items:center;gap:12px;background:#fffdf8;color:#1b1917;border-radius:14px;padding:8px 18px;padding-inline-start:8px;font-size:14px;line-height:1.3;text-decoration:none}
+.store img{display:block;width:46px;height:46px;border-radius:10px}.store b{display:block;font:400 20px/1.15 "Young Serif",Georgia,serif}
+@media(hover:hover){.bar nav a:hover{border-color:currentColor}.store{transition:background-color .15s}.store:hover{background:#efe9da}}
+.foot{padding:28px 32px;font:14px/1.5 Karla,system-ui,-apple-system,"Segoe UI",sans-serif;color:#5d564a;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
+.foot a{color:inherit;text-decoration:none;padding:4px 0}.foot a:hover{text-decoration:underline}
+@media(max-width:760px){.bar{padding:14px 20px}.bar nav{gap:0 22px}.bar nav a{font-size:16px}}
+.bar{background:#c9f4ff}
+</style>
 </head>
 <body>
+<header class="bar"><a class="store" data-apple data-store="web-co-privacy" href="https://apps.apple.com/app/id1486330879?ct=web-co-privacy"><img src="/art/icon-512.png" width="46" height="46" alt=""><span><b>CoordiGo</b><span data-m="store">Download on the App Store</span></span></a><nav aria-label="CoordiGo"><a href="/library/" data-m="menuDraw">Coordinate drawings</a><a href="/cross-stitch/" data-m="cs">Cross stitch</a></nav></header>
   <div class="wrap">
-    <nav><a href="/"><span class="name">CoordiGo</span></a></nav>
 
     <h1>Privacy</h1>
     <div class="date">Last updated: 23 November 2026 · CoordiGo 6.3</div>
@@ -91,11 +80,9 @@
     <h2>Contact</h2>
     <p>Write to <a class="email" data-u="hello" data-d="swiftian.com" href="#">our address</a>, or through <a href="/support/">the support page</a>. Changes to this policy appear here with a new date.</p>
 
-    <footer>
-      &copy; 2026 CoordiGo &middot; <a href="https://swiftian.com">Swiftian Inc.</a>
-      <span class="sep">&middot;</span><a href="/">Home</a><span class="sep">&middot;</span><a href="/support/">Support</a>
-    </footer>
   </div>
+<footer class="foot"><span dir="ltr">&copy; 2026 Swiftian Inc.</span><a href="/support/" data-m="support">Support</a><a href="/privacy/" data-m="privacy">Privacy</a></footer>
+
   <script>
   document.querySelectorAll("a.email").forEach(function(a){
     a.href = "mailto:" + a.dataset.u + String.fromCharCode(64) + a.dataset.d;
@@ -103,5 +90,7 @@
   });
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "644eea6fa19b4175b7160496dfbd77a8"}'></script>
+<script src="/site-menu.js"></script>
+<script type="module" src="/trace/track.js"></script>
 </body>
 </html>
