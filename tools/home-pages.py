@@ -3,8 +3,8 @@
 
   python3 tools/home-pages.py          # writes index.html, <lang>/index.html, home-words.js
 
-Large pictures, each with its own message as the title; worksheets and cross stitch are the free downloads; one button, the
-CoordiGo icon with the App Store under its name, beside the menu of two (tools/site_parts.py). No puzzles: the puzzle pages
+Large pictures, each with its own message as the title; under each its card to send and its two free downloads; one button, the
+CoordiGo icon with the App Store under its name, beside the menu of three (tools/site_parts.py). No puzzles: the puzzle pages
 (/turn/, /mystery/) stay unlisted, for links sent from the app. To change the pictures, change FEATURED.
 
 Pictures, titles and messages come from the picture pages (library/<id>/index.html), so run this after tools/library-pages.py.
@@ -71,6 +71,7 @@ def one(pattern):
     d = os.path.dirname(pattern); got = [n for n in os.listdir(d) if n.endswith(os.path.basename(pattern))]
     assert len(got) == 1, (pattern, got); return f'/{d}/{got[0]}'
 SHEET, DRAWING = one(f'library/files/{SHEETS}/-worksheet.webp'), one(f'library/files/{SHEETS}/-coordinate-drawing.webp')
+CARDS = json.load(open('tools/card-files.json'))   # each picture as a card (tools/card_pages.py)
 CHART = one(f'cross-stitch/files/{SHEETS}/-chart.webp')
 
 CSS = '''*{box-sizing:border-box}html,body{margin:0}html{color-scheme:light;-webkit-text-size-adjust:100%}
@@ -86,7 +87,7 @@ h1,h2,h3{font-family:"Young Serif",var(--serif,Georgia),Georgia,serif;font-weigh
 .name{font-size:18px;margin:0 0 16px}.feat h1,.feat h2{font-size:clamp(32px,4vw,58px);line-height:1.12}
 :lang(ko) .feat h1,:lang(ko) .feat h2,:lang(ja) .feat h1,:lang(ja) .feat h2,:lang(zh) .feat h1,:lang(zh) .feat h2,:lang(ar) .feat h1,:lang(ar) .feat h2,:lang(hi) .feat h1,:lang(hi) .feat h2,:lang(th) .feat h1,:lang(th) .feat h2,:lang(vi) .feat h1,:lang(vi) .feat h2,:lang(ru) .feat h1,:lang(ru) .feat h2{font-size:clamp(29px,3.5vw,50px);line-height:1.35}
 .get{display:flex;gap:14px;margin:40px 0 0;flex-wrap:wrap}.get a{display:flex;align-items:center;gap:13px;background:#fffdf8;color:#1b1917;border-radius:12px;padding:9px;padding-inline-end:20px;font-size:14.5px;line-height:1.35}
-.get img{display:block;flex:none;width:52px;height:52px;object-fit:cover;border-radius:5px;border:1px solid #1b191722}.get b{display:block;font-size:16.5px}
+.get img{display:block;flex:none;width:52px;height:52px;object-fit:cover;border-radius:5px;border:1px solid #1b191722}.get b{display:block;font-size:16.5px}.get .send img{width:39px;border-radius:4px}.get+.get{margin-top:14px}
 .two{padding:120px 32px 130px;max-width:1240px;margin:auto}.big{font-size:clamp(34px,4.6vw,64px);line-height:1.12;text-align:center}
 .lead{text-align:center;font-size:20px;line-height:1.5;color:#5d564a;margin:20px auto 0;max-width:34em;text-wrap:balance}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:76px}.pair>a{display:block;min-width:0}.obj{position:relative;aspect-ratio:1.1}
@@ -111,7 +112,8 @@ def page(lang):
     url = f'{ORIGIN}/{folder}/' if folder else ORIGIN + '/'
     t = lambda k: f' data-w="{k}">{esc(w[k])}'
     def store(ct): return site_parts.store(ct, w, 'data-w')
-    def get(i): return (f'<div class="get"><a href="/library/{i}/"><img src="/library/img/{i}.png" width="52" height="52" loading="lazy" alt=""><span><b{t("cd")}</b><span{t("pdf")}</span></span></a>'
+    def get(i): return (f'<div class="get"><a class="send" href="/cards/{i}/"><img src="{CARDS[i]}" width="39" height="52" loading="lazy" alt=""><span><b{t("asCard")}</b><span{t("cardSub")}</span></span></a></div>'
+                        f'<div class="get"><a href="/library/{i}/"><img src="/library/img/{i}.png" width="52" height="52" loading="lazy" alt=""><span><b{t("cd")}</b><span{t("pdf")}</span></span></a>'
                         f'<a href="/cross-stitch/{i}/"><img src="/cross-stitch/img/{i}.jpg" width="52" height="52" loading="lazy" alt=""><span><b{t("cs")}</b><span{t("pdf")}</span></span></a></div>')
     def feat(k):
         i, bg, ink = FEATURED[k]; h = 'h2' if k else 'h1'; cls = 'feat flip first' if k == 0 else 'feat' if k % 2 else 'feat flip'
