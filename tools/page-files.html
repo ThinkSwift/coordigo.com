@@ -23,6 +23,7 @@
         const ws = (await open(id)) || (await open(id));
         if (!ws) { res[id] = { error: 'no page code' }; continue; }
         const pngs = await ws.pages(o, SCALE), imgs = [];
+        if (!STITCH) pngs.push(await ws.drawing(SCALE));   // the worksheet solved: the coordinate drawing
         for (const p of pngs) imgs.push(await webp(p));
         res[id] = { imgs };
       } catch (e) { res[id] = { error: String(e) }; }

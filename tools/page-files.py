@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Each printable's two pages as WebP, so search sees them (founder 2026-11-08): the worksheet's and the pattern's pages,
+"""Each printable's two pages as WebP, and a worksheet's coordinate drawing (the same sheet solved, founder 2026-12-23), so search sees them (founder 2026-11-08): the worksheet's and the pattern's pages,
 English, Letter, drawn in headless Chrome by the pages' own code (tools/page-files.html). Where they go comes from
 tools/page-files.json, which tools/library-pages.py writes; it puts the files in the pages once they are there.
   tools/page-files.py [--kind library|stitch] [--ids a,b] [--force]
@@ -32,7 +32,7 @@ for kind in kinds:
         got = json.loads(m.group(1).replace('&quot;', '"').replace('&amp;', '&')) if m else {}
         for i in chunk:
             r = got.get(i) or {'error': 'no result'}
-            if 'error' in r or len(r.get('imgs', [])) != 2: print(f'FAIL {kind} {i}: {r.get("error", "pages %d" % len(r.get("imgs", [])))}', file=sys.stderr); fail += 1; continue
+            if 'error' in r or len(r.get('imgs', [])) != len(files[i]['img']): print(f'FAIL {kind} {i}: {r.get("error", "pages %d" % len(r.get("imgs", [])))}', file=sys.stderr); fail += 1; continue
             f = files[i]
             for u, data in zip(f['img'], r['imgs']):
                 p = SITE / u.strip('/'); p.parent.mkdir(parents=True, exist_ok=True)

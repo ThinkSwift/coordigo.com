@@ -291,7 +291,7 @@
     const siteX = rtl ? right : left, siteA = rtl ? 'right' : 'left';
     text(S, 'coordigo.com', face(F_SANS, 9), SOFT, siteX, bottom - 11, siteA);
     text(S, sayS(o.lang, 'free'), face(F_SANS, 7), LIGHT, siteX, bottom - 2.2, siteA);
-    text(S, k + ' / ' + n, face(F_PIX, 7), LIGHT, pg.w / 2, bottom - 2.2, 'center', 0.08);
+    if (n) text(S, k + ' / ' + n, face(F_PIX, 7), LIGHT, pg.w / 2, bottom - 2.2, 'center', 0.08);
     const bf = face(F_SANS, 10, 700), bw = width('coordigo', bf), icon = 13, row = icon + 5 + bw;
     const sx = rtl ? left : right - row;
     S.mark(sx, bottom - 24, icon, 3);
@@ -319,6 +319,21 @@
         ctx.textAlign = 'right'; ctx.fillText(d, ox - 10 * k, oy + v + 4 * k);
       }
     });
+  }
+
+  // The coordinate drawing: the picture in its own colours on the numbered grid, every point marked and joined in order
+  // (founder 2026-12-23, RDM-co-web-coordinate-drawing)
+  function plotted(S, x, y, GW, p) {
+    const k = GW / 431.6, C = 26 * k, ox = x + C, oy = y + C, at = q => [ox + q.x * C, oy + q.y * C];
+    for (const [color, rings] of FACES || []) S.shape(rings.map(r => r.map(([a, b]) => [ox + a * C, oy + b * C])), color);
+    grid(S, x, y, GW);
+    const strokes = p.segments.filter(s => s.length > 1).map(s => s.map(at));
+    if (strokes.length) S.lines(strokes, { color: INK, width: 0.085 * C, cap: 'round' });
+    const seen = new Set();
+    for (const s of p.segments) for (const q of s) {
+      const key = q.x + ',' + q.y; if (seen.has(key)) continue; seen.add(key);
+      S.dot(...at(q), 0.135 * C, INK);
+    }
   }
 
   // The code as numbered lines: each a ring to tick, its number and its pairs, wrapping inside its column; the columns are
@@ -370,7 +385,8 @@
   function puzzlePage(S, pg, p, o) {
     const m = MARGINS[o.paper], w = pg.w - 2 * m, rtl = RTL_LANG(o.lang), a = rtl ? 'right' : 'left';
     S.rect(0, 0, pg.w, pg.h, '#ffffff');
-    let y = block(S, say(o.lang, 'heading'), face(F_SERIF, 34), D_INK, m, m, w, o.lang, 34 * 1.02, a);
+    // o.drawing: the same sheet solved, for the page's image only (English): the picture's name and what it is
+    let y = block(S, o.drawing ? TITLE : say(o.lang, 'heading'), face(F_SERIF, 34), D_INK, m, m, w, o.lang, 34 * 1.02, a);
     // the Name and Class lines: two of the same length; their room is kept when they are off
     y += 4;
     if (o.fields) {
@@ -384,7 +400,7 @@
     }
     y += 22 + 8;
     const hf = face(F_SANS, 10.5), hw = Math.min(w, 60 * width('0', hf));
-    y = block(S, sayS(o.lang, 'how'), hf, SOFT, rtl ? pg.w - m - hw : m, y, hw, o.lang, 10.5 * 1.45, a);
+    y = block(S, o.drawing ? 'Coordinate drawing with points: plot each pair on the grid, the first digit across, the second down, and join them in order.' : sayS(o.lang, 'how'), hf, SOFT, rtl ? pg.w - m - hw : m, y, hw, o.lang, 10.5 * 1.45, a);
     // the grid, then the code under a rule; the code takes the first step that clears the foot, and only when none
     // does, the grid gives up a little room
     const items = p.segments.map((s, k) => ({ n: k + 1, pairs: s.map(q => M.pair(q)) }));
@@ -402,13 +418,13 @@
     }
     if (best.codeTop + best.L.h > footTop - 8) note('code: runs ' + Math.round(best.codeTop + best.L.h - footTop + 8) + ' pt into the foot');
     if (best.g < 1) note('grid: shrunk to ' + Math.round(best.g * 100) + '%');
-    grid(S, (pg.w - best.GW) / 2, top, best.GW);
+    (o.drawing ? plotted : grid)(S, (pg.w - best.GW) / 2, top, best.GW, p);
     const ry = top + best.GW + 14;
     S.lines([[[m, ry], [pg.w - m, ry]]], { color: RULE, width: PX });
     const cf = face(F_PIX, 7.5), cap = LATIN(counts) ? counts.toUpperCase() : counts.toLocaleUpperCase(o.lang);
     text(S, cap, cf, SOFT, rtl ? pg.w - m : m, ry + 9 + 7.5 * 0.95, a, 0.08);
     drawCode(S, best.L, m, best.codeTop, w, rtl);
-    foot(S, pg, 1, o.answer ? 2 : 1, o);
+    foot(S, pg, 1, o.drawing ? 0 : o.answer ? 2 : 1, o);   // the drawing is no page of the PDF: no number
     return { codeBottom: best.codeTop + best.L.h, footTop, columns: best.c, size: best.fz, grid: best.g };
   }
 
@@ -422,26 +438,24 @@
     const areaTop = m + 8 * 1.2 + 4 + 6, areaBottom = pg.h - m - 56, area = areaBottom - areaTop;
     const msg = o.words, desc = o.desc;
     // the design's sizes, then a step smaller at a time only if the words would not fit
-    let side = 208.8, mz = 31, dz = 15, mf, df, mw, dw, mh, dh, total;
-    for (let i = 0; i < 12; i++) {
+    const AXIS = 14;                                           // the digits above the grid
+    let side = 249, mz = 31, dz = 15, mf, df, mw, dw, mh, dh, total;
+    for (let i = -4; i < 12; i++) {                            // the picture gives up its extra room before the words do
       mf = face(F_SERIF, mz); df = face(F_SANS, dz);
       mw = msg ? balanced(msg, mf, Math.min(w, 26 * width('0', mf)), o.lang) : 0;
       dw = Math.min(w, 38 * width('0', df));
       mh = msg ? blockH(msg, mf, mw, o.lang, mz * 1.14) : 0;
       dh = desc ? blockH(desc, df, dw, o.lang, dz * 1.55) : 0;
-      total = side + (msg ? 40 + mh : 0) + (desc ? 20 + dh : 0);
+      total = AXIS + side + (msg ? 40 + mh : 0) + (desc ? 20 + dh : 0);
       if (total <= area) break;
       if (i === 11) { note('answer: runs ' + Math.round(total - area) + ' pt past its room'); break; }
+      if (i < 0) { side = Math.max(208.8, side - 10.05); continue; }
       mz = Math.max(24, mz - 1.5); dz = Math.max(12.5, dz - 0.5); side = Math.max(170, side - 6);
     }
     if (mz < 31) note('answer: words set smaller (' + mz + ' / ' + dz + ' pt)');
-    let y = areaTop + Math.max(0, (area - total) / 2);
-    const ox = (pg.w - side) / 2, u = side / 15;
-    for (const [color, rings] of FACES || []) S.shape(rings.map(r => r.map(([x, yy]) => [ox + x * u, y + yy * u])), color);
-    const strokes = p.segments.filter(s => s.length > 1).map(s => s.map(q => [ox + q.x * u, y + q.y * u]));
-    if (strokes.length) S.lines(strokes, { color: INK, width: 0.12 * u, cap: 'round' });
-    for (const s of p.segments) if (s.length === 1) S.dot(ox + s[0].x * u, y + s[0].y * u, 0.16 * u, INK);
-    S.frame(ox, y, side, side, { color: RULE, width: PX });
+    let y = areaTop + AXIS + Math.max(0, (area - total) / 2);
+    const GW = side * 431.6 / 390, edge = side / 15;           // the digits' room above and to the left
+    plotted(S, (pg.w - side) / 2 - edge, y - edge, GW, p);
     y += side;
     if (msg) { y += 40; y = block(S, msg, mf, D_INK, (pg.w - mw) / 2, y, mw, o.lang, mz * 1.14, 'center'); }
     if (desc) { y += 20; y = block(S, desc, df, SOFT, (pg.w - dw) / 2, y, dw, o.lang, dz * 1.55, 'center'); }
@@ -611,6 +625,7 @@
     pageCanvas, loadPDF, loadSVG, ready, OWN, page, note: s => note(s), collect: on => { const n = issues; issues = on ? [] : null; return n; } };
   window.CoWorksheet = {
     pages: async (o, scale = 3) => { const [p] = await ready(); return pagesOf(p, o).map(d => pageCanvas(PAPER[o.paper], d, scale).toDataURL('image/png')); },
+    drawing: async (scale = 3) => { const [p] = await ready(); return pageCanvas(PAPER.letter, S => puzzlePage(S, PAPER.letter, p, { ...complete({ paper: 'letter', answer: true, lang: 'en', fields: false }), drawing: true }), scale).toDataURL('image/png'); },
     check: async o => {
       const [p] = await ready();
       return pagesOf(p, o).map(d => { issues = []; const fit = d(nothing); const n = issues; issues = null; return { fit, notes: n }; });

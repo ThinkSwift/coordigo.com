@@ -95,7 +95,7 @@ def files_of(kind, d):
     s = slug(d['title']) or d['id']
     if kind == 'library':
         b = f'/library/files/{d["id"]}/'
-        return {'img': [b + f'{s}-mystery-picture-worksheet.webp', b + f'{s}-mystery-picture-answer.webp']}
+        return {'img': [b + f'{s}-mystery-picture-worksheet.webp', b + f'{s}-mystery-picture-answer.webp', b + f'{s}-coordinate-drawing.webp']}   # the last: the sheet solved (founder 2026-12-23, RDM-co-web-coordinate-drawing)
     b = f'/cross-stitch/files/{d["id"]}/'
     return {'img': [b + f'{s}-cross-stitch-pattern.webp', b + f'{s}-cross-stitch-chart.webp']}
 def have(u): return os.path.exists(os.path.join(ROOT, u.strip('/')))
@@ -118,7 +118,7 @@ def theme_label(th): return th.get('label') or th['name']
 def theme_word(th): return ' '.join(w if i == 0 or w in ('Day', 'Year') else w.lower() for i, w in enumerate(th['name'].split()))   # in a sentence-case heading
 PROPER = {'christmas', 'valentines-day', 'halloween', 'thanksgiving', 'new-year', 'easter-spring'}
 def theme_in(th): return theme_word(th) if th['slug'] in PROPER else theme_word(th).lower()   # inside a sentence
-WHAT = {'library': 'coordinate graphing worksheets', 'stitch': 'cross stitch patterns'}
+WHAT = {'library': 'coordinate drawing worksheets', 'stitch': 'cross stitch patterns'}
 
 # MARK: The pictures as PNGs — the fills at their raster cells, the lines drawn smooth at 3x and filtered down.
 def render(d, size=600, pad=30):
@@ -245,7 +245,14 @@ CSS = '''
   .hub h2,.pic-page .more-row h2{font-weight:400;font-size:22px;line-height:1.3;margin:0}
   .hub h2{margin-top:72px}
   .hub .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 38px}
+  .hub.dense .picks{grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 30px}
   .pick{display:block;text-decoration:none;color:inherit}
+  /* a picture's page: the sheet solved, in full view */
+  .plot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;margin:72px 0 0}
+  .plot h2{font-weight:400;font-size:28px;line-height:1.25;margin:0 0 12px}
+  .plot p{max-width:26em;font-size:17px;line-height:1.6;margin:0}
+  .plot img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 14px 34px rgba(60,45,20,.16)}
+  @media (max-width:760px){ .plot{grid-template-columns:1fr;gap:22px;margin:52px 0 0} }
   .pick .sheet{position:relative;display:block}
   .pick .sheet > img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 10px 26px rgba(0,0,0,.16);transition:transform .2s}
   .pick:hover .sheet > img{transform:translateY(-3px)}
@@ -258,8 +265,8 @@ CSS = '''
   .pic-page .more-row .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin:22px 0 0}
   .pic-page .more-row .tile .face{border-radius:14px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.14)}
   .pic-page .more-row .tile .t{font:400 15px/1.3 "Young Serif",Georgia,serif;text-align:center;margin:11px 2px 0}
-  @media (max-width:900px){ .hub .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px} }
-  @media (max-width:760px){ .hub .picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px} .pick .t{font-size:16px;margin-top:20px} .hub .themes{margin:-12px 0 36px}
+  @media (max-width:900px){ .hub .picks,.hub.dense .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px} }
+  @media (max-width:760px){ .hub .picks,.hub.dense .picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px} .pick .t{font-size:16px;margin-top:20px} .hub .themes{margin:-12px 0 36px}
     .hub .themes a{padding:11px 14px} .pic-page .more-row .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px} .pic-page .more-row .tile .t{font-size:13px} }
   @media (max-width:760px){ .pic-grid{grid-template-columns:1fr} .pic-grid figure{width:100%;max-width:220px;margin:0 auto} }
   /* the picture page as a product page (founder 2026-11-08: the big picture looked childish, the form unrefined): the printed pages
@@ -419,10 +426,18 @@ def stitch_facts(d):
         for a, b in s: xs.append(a); ys.append(b)
     return {'W': max(xs) - min(xs), 'H': max(ys) - min(ys), 'colors': len(p['colors']), 'cells': len(p['cells'])}
 
+def drawing_alt(d): return f'{d["title"]} coordinate drawing with points and answer, from CoordiGo'
+def drawing(d):
+    f = files_have('library', d)
+    if not f: return ''
+    return (f'<section class="plot"><div><h2>{esc(d["title"])} coordinate drawing</h2><p>The worksheet solved: each of the {points(d)} points in its place on the '
+            f'coordinate grid, joined in order, in the picture’s own colors. Check a finished drawing against it, or copy it onto graph paper.</p></div>'
+            f'<img src="{f["img"][2]}" width="979" height="1267" alt="{esc(drawing_alt(d))}"></section>')
+
 def stills(kind, d, h1):
     f = files_have(kind, d)
     if not f: return ''
-    names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']
+    names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']   # the coordinate drawing has its own place below
     return ''.join(f'<img src="{u}" width="979" height="1267" tabindex="0" data-still alt="{h1} from CoordiGo, page {i + 1}: {n}">' for i, (u, n) in enumerate(zip(f['img'], names)))
 
 def sheet_page(kind, d, prev, nxt):
@@ -439,9 +454,9 @@ def sheet_page(kind, d, prev, nxt):
         count = f'''{badge(d)}Free printable PDF · {len(d['segments'])} lines · {points(d)} points{'' if d['theme'] == 'messages' else ' · ' + esc(length(d))}'''
         lead = (f'<p class="free">Plot the points on the 16 × 16 coordinate grid, join each line in order and the picture appears: {esc(t)}. '
                 f'The answer page comes with it. Letter or A4, in your language or English: download, print or share it free, or solve it here.</p>')
-        page_title = f'{T} Mystery Picture · Free Coordinate Graphing Worksheet (PDF) · CoordiGo'
-        desc = (f'Free printable {t} coordinate graphing worksheet, a mystery picture (PDF): plot the points on a 16 × 16 grid and join them to reveal '
-                f'the picture. Answer page included. Letter or A4, in your language or English.')
+        page_title = f'{T} Mystery Picture · Free Coordinate Drawing and Graphing Worksheet (PDF) · CoordiGo'
+        desc = (f'Free printable {t} coordinate drawing worksheet, a coordinate graphing mystery picture (PDF): plot the points on a 16 × 16 grid and join '
+                f'them. Coordinate drawing with points and answer included. Letter or A4, in your language or English.')
         image = f'/library/img/{d["id"]}.png'
         ld_main = {'@type': ['CreativeWork', 'LearningResource'], 'name': f'{T} coordinate graphing worksheet', 'url': ORIGIN + path,
                    'image': ORIGIN + image, 'description': desc, 'isAccessibleForFree': True, 'learningResourceType': 'Worksheet',
@@ -469,6 +484,7 @@ def sheet_page(kind, d, prev, nxt):
     if have_files:
         names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']
         shots += [(ORIGIN + u, f'{plain} from CoordiGo, page {i + 1}: {n}') for i, (u, n) in enumerate(zip(have_files['img'], names))]
+        if kind == 'library': shots.insert(1, (ORIGIN + have_files['img'][2], drawing_alt(d)))
     ld_main['image'] = [{'@type': 'ImageObject', 'contentUrl': u, 'url': u, 'caption': c, 'creditText': 'CoordiGo',
                          'creator': {'@id': 'https://swiftian.com/#org'}, 'copyrightNotice': '© Swiftian Inc. · free to print and share'}
                         for u, c in shots]
@@ -492,6 +508,7 @@ def sheet_page(kind, d, prev, nxt):
 {menu(kind, d)}
       </div>
     </div>
+    {drawing(d) if kind == 'library' else ''}
     {'<iframe id="player" title="Mystery picture" hidden></iframe>' if kind == 'library' else ''}
     <section class="more-row"><h2><a href="{sec['path']}{own['slug']}/">{esc(theme_word(own))} {WHAT[kind]}</a></h2>
       <div class="row">{''.join(hub_tile(kind, e) for e in near)}</div></section>
@@ -524,11 +541,11 @@ def hub_tile(kind, d):
 HUB = {
     # each section in its own words for its own readers; no count (founder 2026-11-08: the number is no boast and will grow,
     # and the two need not advertise that they share their pictures)
-    'library': {'h1': 'Mystery pictures to plot',
+    'library': {'h1': 'Coordinate drawing worksheets',
                 'sub': 'Each worksheet hides a picture in a list of coordinates. Plot the points on the grid, join them in order and watch it '
                        'appear; the answer is on the back page. Print it free on Letter or A4, in your language or English.',
-                'title': 'Free Mystery Picture Worksheets · Coordinate Graphing PDFs · CoordiGo',
-                'desc': 'Free printable mystery picture worksheets: plot coordinates on a 16 × 16 grid, join the points and a picture appears. '
+                'title': 'Free Coordinate Drawing Worksheets · Coordinate Graphing Mystery Pictures (PDF) · CoordiGo',
+                'desc': 'Free printable coordinate drawing worksheets, each a mystery picture: plot coordinates on a 16 × 16 grid, join the points and a picture appears. '
                         'Answer page included. PDF for Letter or A4, in your language or English.'},
     'stitch': {'h1': 'Small cross stitch patterns',
                'sub': 'Little designs that fit in a 10 cm hoop, about 5 cm across on 14 count Aida. Every pattern comes with a symbol chart, '
@@ -547,8 +564,8 @@ def card(kind, d, first):
         s = stitch_facts(d); sheet, on, w, h = f['img'][1], f'/cross-stitch/img/{d["id"]}.jpg', 600, 648
         alt1, alt2, facts = f'{T} cross stitch chart from CoordiGo', f'{T} cross stitch pattern from CoordiGo, stitched in a hoop', f'{s["W"]} × {s["H"]} stitches · {s["colors"]} DMC colors'
     else:
-        sheet, on, w, h = f['img'][0], f'/library/img/{d["id"]}.png', 600, 600
-        alt1, alt2, facts = f'{T} coordinate graphing worksheet from CoordiGo', f'{T} mystery picture from CoordiGo', f'{points(d)} points · {length(d)}'
+        sheet, on, w, h = f['img'][2], f'/library/img/{d["id"]}.png', 600, 600   # the drawing: blank sheets all look alike
+        alt1, alt2, facts = drawing_alt(d), f'{T} mystery picture from CoordiGo', f'{points(d)} points · {length(d)}'
     lazy = '' if first else 'loading="lazy" '
     return (f'<a class="pick" href="{SEC[kind]["path"]}{d["id"]}/"><span class="sheet"><img src="{sheet}" width="979" height="1267" {lazy}alt="{esc(alt1)}">'
             f'<span class="on"><img src="{on}" width="{w}" height="{h}" {lazy}alt="{esc(alt2)}"></span></span>'
@@ -558,9 +575,9 @@ def theme_page(kind, th):
     sec = SEC[kind]; path = f'{sec["path"]}{th["slug"]}/'; h1 = f'{theme_word(th)} {WHAT[kind]}'
     names = [d['title'] for d in th['pics'][:5]]; some = ', '.join(names[:-1]) + ' and ' + names[-1]
     if kind == 'library':
-        page_title = f'{th["name"]} Coordinate Graphing Worksheets · Free Mystery Pictures (PDF) · CoordiGo'
-        desc = f'Free printable {theme_in(th)} mystery picture worksheets: {some}. Plot the coordinates, join the points, check the answer page. PDF, Letter or A4.'
-        how = 'Free PDF with an answer page, Letter or A4. The grid is 16 × 16 and its coordinates run from 0 to F.'
+        page_title = f'{th["name"]} Coordinate Drawing Worksheets · Free Coordinate Graphing Mystery Pictures (PDF) · CoordiGo'
+        desc = f'Free printable {theme_in(th)} coordinate drawing worksheets: {some}. Coordinate graphing mystery pictures with points and answers. PDF, Letter or A4.'
+        how = 'Each one is shown solved, as a coordinate drawing with its points; the PDF comes with a blank grid and an answer page, free, Letter or A4. The grid is 16 × 16 and its coordinates run from 0 to F.'
         words, image = th['ws'], f'/library/img/{th["pics"][0]["id"]}.png'
     else:
         page_title = f'Free {th["name"]} Cross Stitch Patterns · Small PDF Charts · CoordiGo'
@@ -600,7 +617,7 @@ def hub_page(kind, k):
     <h1>{h['h1']}</h1>
     <p class="sub">{h['sub']}</p>
     {theme_links(kind)}
-    <div class="grid">{''.join(hub_tile(kind, d) for d in items)}</div>
+    <div class="picks">{''.join(card(kind, d, i < 6) for i, d in enumerate(items))}</div>
     <nav class="walk" aria-label="Pages">{walk}</nav>
   </section>
 '''
@@ -611,7 +628,7 @@ def hub_page(kind, k):
     out = os.path.join(ROOT, path.strip('/'), 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     # a later page says what is on it: 43 pages with one title were one page to a search engine (2026-12-22)
-    names = [d['title'] for d in items]; what = 'mystery picture worksheets' if kind == 'library' else 'cross stitch patterns'
+    names = [d['title'] for d in items]; what = 'coordinate drawing worksheets' if kind == 'library' else 'cross stitch patterns'
     page_title = h['title'] if k == 1 else f'{names[0]}, {names[1]} and more · Free {what}, page {k} · CoordiGo'
     desc = h['desc'] if k == 1 else f'Free printable {what}, page {k}: {", ".join(names[:-1])} and {names[-1]}. PDF for Letter or A4.'
     ld.update(name=h['h1'] if k == 1 else f'{h["h1"]}, page {k}', description=desc)
@@ -641,20 +658,23 @@ sm_path = os.path.join(ROOT, 'sitemap.xml'); sm = open(sm_path).read()
 sm = re.sub(r'\s*<url><loc>https://coordigo\.com/(?:library|worksheets|cross-stitch|postcards)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
 if 'xmlns:image' not in sm:
     sm = sm.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', 1)
-urls = [f'  <url><loc>{ORIGIN}/library/</loc></url>'] + [f'  <url><loc>{ORIGIN}/library/{k}/</loc></url>' for k in range(2, hub_count('library') + 1)]
 def sm_images(kind, d, first):
     f = files_have(kind, d)
     return ''.join(f'<image:image><image:loc>{ORIGIN}{u}</image:loc></image:image>' for u in [first] + (f['img'] if f else []))
+img = lambda u: f'<image:image><image:loc>{ORIGIN}{u}</image:loc></image:image>'
+def hub_urls(kind, first):
+    n = HUB_PER[kind]
+    return [f'  <url><loc>{ORIGIN}{SEC[kind]["path"]}{f"{k}/" if k > 1 else ""}</loc>' + ''.join(img(files_of(kind, d)['img'][first]) for d in newest[(k - 1) * n: k * n]) + '</url>' for k in range(1, hub_count(kind) + 1)]
+urls = hub_urls('library', 2)
 def theme_urls(kind, first):
-    img = lambda u: f'<image:image><image:loc>{ORIGIN}{u}</image:loc></image:image>'
     return [f'  <url><loc>{ORIGIN}{SEC[kind]["path"]}{th["slug"]}/</loc>' + ''.join(img(files_of(kind, d)['img'][first]) for d in th['pics']) + '</url>' for th in THEMES]
-urls += theme_urls('library', 0)
+urls += theme_urls('library', 2)
 urls += [f'  <url><loc>{ORIGIN}/library/{d["id"]}/</loc>{sm_images("library", d, f"/library/img/{d["id"]}.png")}</url>' for d in order]
 
-for base, img in ([('cross-stitch', lambda i: f'/cross-stitch/img/{i}.jpg')] if STITCH else []):
-    urls += [f'  <url><loc>{ORIGIN}/{base}/</loc></url>'] + [f'  <url><loc>{ORIGIN}/{base}/{k}/</loc></url>' for k in range(2, hub_count('stitch') + 1)]
+for base, hoop in ([('cross-stitch', lambda i: f'/cross-stitch/img/{i}.jpg')] if STITCH else []):
+    urls += hub_urls('stitch', 1)
     urls += theme_urls('stitch', 1)
-    urls += [f'  <url><loc>{ORIGIN}/{base}/{d["id"]}/</loc>{sm_images("stitch", d, img(d["id"]))}</url>' for d in newest]
+    urls += [f'  <url><loc>{ORIGIN}/{base}/{d["id"]}/</loc>{sm_images("stitch", d, hoop(d["id"]))}</url>' for d in newest]
 
 import datetime
 TODAY = datetime.date.today().isoformat()
