@@ -9,7 +9,7 @@ image files Google can find, a grid of them in pages (newest number first), and 
 The app's whole Library (242 in Coordigo 6.2) comes from Coordigo scripts/web-library.py <dir> → <dir>/library.js.
 
 Writes library/img/<id>.png, library/index.html (+ library/<n>/ for later pages), library/<id>/index.html and the image
-sitemap entries in sitemap.xml. The head, the shared app menu, tabs, footer and the App Store bar come from index.html, so the
+sitemap entries in sitemap.xml. The head, the shared app menu, tabs, footer and the App Store bar come from tools/page-shell.txt, so the
 pages look like the rest of the site. Re-run whenever library.js changes (Coordigo scripts/web-library.py).
 """
 import base64, html, io, json, os, re, sys
@@ -54,9 +54,9 @@ esc = lambda s: html.escape(s, quote=True)
 STITCH = os.path.exists(os.path.join(ROOT, 'library', 'stitch.js'))
 LANGS = ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pt-BR', 'ru', 'sv', 'th', 'tr', 'vi', 'zh-Hans', 'zh-Hant']
 
-home = open(os.path.join(ROOT, 'index.html')).read()
+home = open(os.path.join(ROOT, 'tools/page-shell.txt')).read()   # the shared parts (the home itself: tools/home-pages.py)
 HEAD = home[:home.index('</style>')]
-# what index.html's head carries after its style (the shared app menu's stylesheet and script), and the menu itself
+# what the shell's head carries after its style (the shared app menu's stylesheet and script), and the menu itself
 # (swiftian.com tools/app_menu.py, between its markers; founder 2026-11-08, RDM-web-app-menu-all-sites)
 HEAD_TAIL = home[home.index('</style>') + len('</style>'):home.index('</head>')]
 MENU = (re.search(r'<!-- app-menu -->.*?<!-- /app-menu -->', home) or [''])[0]
