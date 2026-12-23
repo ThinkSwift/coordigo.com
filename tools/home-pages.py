@@ -103,7 +103,7 @@ h1,h2,h3{font-family:"Young Serif",var(--serif,Georgia),Georgia,serif;font-weigh
 .two{padding:76px 22px 84px}.pair{grid-template-columns:1fr;gap:72px;margin-top:52px}.pair h3{margin-top:40px}
 .end{height:640px}.eye svg{height:62%}.end:after,[dir=rtl] .end:after{transform:none;background:linear-gradient(#0c140e00 25%,#0c140e 60%)}.over{inset-inline:22px;bottom:44px;max-width:none}}
 @media(max-width:1100px){.top{position:static;background:#c9f4ff}.first .say{padding-top:72px}}@media(max-width:760px){.first .say{padding-top:36px}}
-@media(max-width:360px){.big{font-size:30px}}
+@media(max-width:360px){.big{font-size:30px}.feat h2,.feat h1{font-size:28px}}
 ''' + site_parts.CSS
 
 def page(lang):
