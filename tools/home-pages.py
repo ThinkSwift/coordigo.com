@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """The home page: a featured landing (founder 2026-12-23, RDM-co-web-featured-home) - index.html and its 18 language copies.
 
-  python3 tools/home-pages.py          # writes index.html, <lang>/index.html, home-words.js
+  python3 tools/home-pages.py          # writes index.html, <lang>/index.html, home-words.js, jewels.js
 
 Large pictures, each with its own message as the title; under each its card to send and its two free downloads; one button, the
 CoordiGo icon with the App Store under its name, beside the menu of three (tools/site_parts.py). No puzzles: the puzzle pages
 (/turn/, /mystery/) stay unlisted, for links sent from the app. To change the pictures, change FEATURED.
 
 Pictures, titles and messages come from the picture pages (library/<id>/index.html), so run this after tools/library-pages.py.
+After JEWELS_AFTER comes a black section with jewels on a gold wire (founder 2026-12-26, RDM-co-web-jewel-section): decoration, no button.
+What hangs there: WIDE and SLIM in tools/jewels.js, then tools/jewel-cuts.py.
+
 The other words are in tools/home-words.json. What all pages share is in tools/site_parts.py.
 Coordigo scripts/web-landing.py wrote the old home's language copies: do not run it any more, it would overwrite these.
 """
@@ -30,8 +33,9 @@ FEATURED = [
     ('genre-lovebirds', '#c9f4ff', '#1b1917'),
 ]
 LAST = 'genre-dragon-eye'
+JEWELS, JEWELS_AFTER = 'genre-stained-glass', 'genre-sunflower'   # whose message stands under the jewels; the picture before them
 SHEETS = 'next3-hot-cocoa'   # the picture on the two sheets and the hoop
-IDS = [f[0] for f in FEATURED] + [LAST, SHEETS]
+IDS = [f[0] for f in FEATURED] + [LAST, JEWELS, SHEETS]
 
 # language: folder, the picture words' locale, its serif where Young Serif has no letters
 LANGS = {'en': ('', 'en-US', ''), 'ar': ('ar', 'ar-SA', 'Noto Naskh Arabic'), 'de': ('de', 'de-DE', ''), 'es': ('es', 'es-ES', ''),
@@ -105,6 +109,8 @@ h1,h2,h3{font-family:"Young Serif",var(--serif,Georgia),Georgia,serif;font-weigh
 .end{height:640px}.eye svg{height:62%}.end:after,[dir=rtl] .end:after{transform:none;background:linear-gradient(#0c140e00 25%,#0c140e 60%)}.over{inset-inline:22px;bottom:44px;max-width:none}}
 @media(max-width:1200px){.top{position:static;background:#c9f4ff}.first .say{padding-top:72px}}@media(max-width:760px){.first .say{padding-top:36px}}
 @media(max-width:360px){.big{font-size:30px}.feat h2,.feat h1{font-size:28px}}
+.jewels{position:relative;background:#09080c;color:#f6eed8;overflow:hidden}.jewels canvas{display:block;width:100%;height:clamp(446px,46vw,740px)}
+.jewels h2{font-size:clamp(30px,3.7vw,54px);line-height:1.15;text-align:center;max-width:16em;margin:0 auto;padding:clamp(20px,3vw,44px) 24px clamp(76px,9vw,132px)}
 ''' + site_parts.CSS
 
 def page(lang):
@@ -127,6 +133,7 @@ def page(lang):
            f'<a href="/cross-stitch/"><div class="obj">{sheet(CHART, "")}' + sheet(f'/cross-stitch/img/{SHEETS}.jpg', alt('cs'), ' class="hoop"', 'width="600" height="648"') +
            f'</div><h3{t("stitch")}</h3><p{t("stitchSub")}</p><span class="go"{t("stitchGo")}</span></a></div></section>\n')
     end = (f'<section class="end"><div class="eye">{svg(LAST, w["t:" + LAST])}</div><div class="over"><h2{t("m:" + LAST)}</h2>{store("web-co-home-get")}</div></section>\n')
+    jewels = f'<section class="jewels"><canvas aria-hidden="true"></canvas><h2{t("m:" + JEWELS)}</h2></section>\n'
     links = [f'<link rel="alternate" hreflang="{l}" href="{ORIGIN}/{LANGS[l][0] + "/" if LANGS[l][0] else ""}">' for l in LANGS] + [f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">']
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', '@id': ORIGIN + '/#site', 'name': 'CoordiGo', 'alternateName': 'CoordiGo: Mystery Pictures', 'url': ORIGIN + '/', 'publisher': {'@id': 'https://swiftian.com/#org'}},
@@ -191,9 +198,10 @@ def page(lang):
 <!-- made by tools/home-pages.py -->
 {site_parts.header('web-co-home', None, w, 'data-w', ' top')}
 <main>
-{feat(0)}{two}{''.join(feat(k) for k in range(1, len(FEATURED)))}{end}</main>
+{feat(0)}{two}{''.join(feat(k) + (jewels if FEATURED[k][0] == JEWELS_AFTER else '') for k in range(1, len(FEATURED)))}{end}</main>
 {site_parts.footer(w, 'data-w')}
-{swap}<script src="/store.js"></script>
+{swap}<script src="/jewels.js"></script>
+<script src="/store.js"></script>
 <script>if (!/[?&]store=preview/.test(location.search) && window.CO_STORE !== true) document.querySelectorAll('[data-apple]').forEach(function (e) {{ e.hidden = true; e.style.display = 'none'; }});</script>
 <script type="module" src="/trace/track.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "644eea6fa19b4175b7160496dfbd77a8"}}'></script>
@@ -204,6 +212,7 @@ def page(lang):
 for l, (folder, _, serif) in LANGS.items():
     os.makedirs(folder or '.', exist_ok=True)
     open(os.path.join(folder, 'index.html'), 'w').write(page(l))
-js = {l: {**{k: v for k, v in w.items() if k not in ('title', 'desc', 't:' + SHEETS)}, **({'serif': LANGS[l][2]} if LANGS[l][2] else {})} for l, w in W.items() if l != 'en'}
+open('jewels.js', 'w').write('// The jewels on the home page (tools/home-pages.py from tools/jewels.js and tools/jewels.json)\nwindow.CO_JEWELS = ' + open('tools/jewels.json').read() + ';\n' + open('tools/jewels.js').read())
+js = {l: {**{k: v for k, v in w.items() if k not in ('title', 'desc', 't:' + SHEETS, 't:' + JEWELS)}, **({'serif': LANGS[l][2]} if LANGS[l][2] else {})} for l, w in W.items() if l != 'en'}
 open('home-words.js', 'w').write('// The home page in the visitor\'s language (tools/home-pages.py)\nwindow.CO_HOME = ' + json.dumps(js, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(f'home: {len(LANGS)} languages, {COUNT} pictures, index.html {os.path.getsize("index.html") // 1024} KB')
