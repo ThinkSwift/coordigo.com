@@ -43,7 +43,7 @@ for name in ('support', 'privacy'):
     s, b = one(r'(?<=<body>\n)(?:<header class="bar">.*?</header>\n)?', header('web-co-' + name) + '\n', s)
     s = re.sub(r'\s*<nav><a href="/"><span class="name">CoordiGo</span></a></nav>', '', s, count=1)
     s, c = one(r'[ \t]*<footer.*?</footer>\n(?:\s*</div>)?' if 'class="foot"' not in s else r'<footer class="foot">.*?</footer>\n',
-               ('  </div>\n' if 'class="foot"' not in s else '') + footer() + '\n', s)
+               ('  </div>\n' if 'class="foot"' not in s else '') + footer(banner=False) + '\n', s)
     if '/site-menu.js' not in s:
         s, d = one(r'(?=</body>)', '<script src="/site-menu.js"></script>\n<script type="module" src="/trace/track.js"></script>\n', s); assert d
     assert a and b and c, (name, a, b, c); open(p, 'w').write(s)

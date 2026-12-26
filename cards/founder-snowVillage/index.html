@@ -36,7 +36,10 @@
 .bar nav a[aria-current]{border-color:currentColor}
 .store{display:inline-flex;align-items:center;gap:12px;background:#fffdf8;color:#1b1917;border-radius:14px;padding:8px 18px;padding-inline-start:8px;font-size:14px;line-height:1.3;text-decoration:none}
 .store img{display:block;width:46px;height:46px;border-radius:10px}.store b{display:block;font:400 20px/1.15 "Young Serif",Georgia,serif}
-@media(hover:hover){.bar nav a:hover{border-color:currentColor}.store{transition:background-color .15s}.store:hover{background:#efe9da}}
+@media(hover:hover){.bar nav a:hover{border-color:currentColor}.store{transition:background-color .15s}.store:hover{background:#efe9da}.partner:hover .film{transform:rotate(0) scale(1.04)}}
+.partner{display:flex;align-items:center;justify-content:center;gap:clamp(22px,5vw,72px);padding:clamp(36px,5vw,68px) 24px;background:#ffeb99;color:#14141a;text-decoration:none;font:700 clamp(17px,1.7vw,23px)/1.35 Karla,system-ui,-apple-system,"Segoe UI",sans-serif}
+.partner b{display:block;font:400 clamp(34px,5.4vw,76px)/1.1 "Young Serif",Georgia,serif}.partner .film{flex:none;width:clamp(116px,19vw,250px);border:3px solid #14141a;border-radius:18px;overflow:hidden;transform:rotate(-4deg);transition:transform .2s}.partner img{display:block;width:100%;height:auto}
+.partner:focus-visible{outline:3px solid #14141a;outline-offset:-8px}
 .foot{padding:28px 32px;font:14px/1.5 Karla,system-ui,-apple-system,"Segoe UI",sans-serif;color:#5d564a;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
 .foot a{color:inherit;text-decoration:none;padding:4px 0}.foot a:hover{text-decoration:underline}
 @media(max-width:760px){.bar{padding:14px 20px}.bar nav{gap:0 22px}.bar nav a{font-size:16px}}
@@ -128,6 +131,7 @@ dialog.zoom :is(canvas,img){display:block;width:auto;height:auto;max-width:94vw;
     <div class="row"><a class="card" href="/cards/genre-space-station/"><img src="/cards/files/ring-space-station-card-genre-space-station.webp" width="900" height="1200" loading="lazy" alt="Ring space station card: “Thinking of you from very far away.”, from CoordiGo"></a><a class="card" href="/cards/genre-love-lock/"><img src="/cards/files/love-lock-card-genre-love-lock.webp" width="900" height="1200" loading="lazy" alt="Love lock card: “Locked in. No take-backs.”, from CoordiGo"></a><a class="card" href="/cards/genre-apple-branch/"><img src="/cards/files/apple-on-the-branch-card-genre-apple-branch.webp" width="900" height="1200" loading="lazy" alt="Apple on the branch card: “Good things ripen in their own time.”, from CoordiGo"></a><a class="card" href="/cards/genre-castle-gate/"><img src="/cards/files/castle-gate-card-genre-castle-gate.webp" width="900" height="1200" loading="lazy" alt="Castle gate card: “Password accepted. The castle gate creaks open.”, from CoordiGo"></a><a class="card" href="/cards/genre-dandelion/"><img src="/cards/files/dandelion-clock-card-genre-dandelion.webp" width="900" height="1200" loading="lazy" alt="Dandelion clock card: “Make a wish. I&#x27;ll make one for you too.”, from CoordiGo"></a><a class="card" href="/cards/genre-golden-gate/"><img src="/cards/files/golden-gate-bridge-card-genre-golden-gate.webp" width="900" height="1200" loading="lazy" alt="Golden Gate Bridge card: “The orange was only primer. It looked too good to change.”, from CoordiGo"></a></div></section>
 
 </main>
+<a class="partner" href="https://iflipbook.com/"><span class="film"><img src="/art/iflipbook.webp" width="300" height="300" loading="lazy" alt=""></span><span><b>iFlipbook</b><span data-m="movies">Micro movies</span></span></a>
 <footer class="foot"><span dir="ltr">&copy; 2026 Swiftian Inc.</span><a href="/support/" data-m="support">Support</a><a href="/privacy/" data-m="privacy">Privacy</a></footer>
 <script src="/store.js"></script>
 <script src="/site-menu.js"></script>
