@@ -74,7 +74,7 @@
     <canvas id="c" aria-hidden="true"></canvas>
     <span class="tag" id="tag" hidden></span>
     <span class="banner" id="banner" role="status" hidden></span>
-    <div class="caption" id="caption" hidden><span class="t" id="capT"></span><span class="m" id="capM"></span><span class="m f" id="capF" hidden></span></div>
+    <div class="caption" id="caption" hidden><span class="t" id="capT"></span><span class="m" id="capM" dir="auto"></span><span class="m f" id="capF" dir="auto" hidden></span></div>
   </div>
   <p class="hint" id="hint"></p>
   <div class="row">
@@ -84,6 +84,7 @@
     <span class="meta" id="meta"></span>
   </div>
   <p class="hint" id="more" hidden>There are hundreds more in the app. Any picture you find can go to a friend, with your own words.</p>
+  <p class="hint" id="runs" hidden>Free on iPhone, iPad, Mac and Apple Watch.</p>
 </div>
 <script src="/store.js"></script>
 <script src="../mystery/engine.js"></script>
@@ -119,6 +120,8 @@
   $('again').textContent = tr('newPuzzle');
   $('get').textContent = tr('getFree');
   $('more').textContent = tr('more');
+  $('runs').textContent = tr('getSubWatch');
+  const appleDevice = /iPhone|iPad|Macintosh/.test(navigator.userAgent);       // elsewhere the App Store link says what the app runs on
   // ?embed: the landing's board. It sizes itself to the page's height and hears when a picture is found.
   const embed = new URLSearchParams(location.search).has('embed');
   const tell = msg => { if (embed && parent !== window) parent.postMessage(Object.assign({ co: true }, msg), '*'); };
@@ -136,13 +139,14 @@
   const banner = document.querySelector('meta[name="apple-itunes-app"]');
   if (banner) banner.content = 'app-id=1486330879, app-argument=' + location.href;
 
-  // MARK: The puzzle in the link (no link: a first-stage puzzle, so the page still plays)
+  // MARK: The puzzle in the link (no link, its end cut off by a chat app: the page says so, and a first-stage puzzle still plays)
 
   function problem(text) { $('problem').textContent = text; $('problem').hidden = false; }
   let link;
   try {
     const frag = location.hash.slice(1);
     if (frag) link = await T.readLinkAsync(frag);
+    else if (!embed && !new URLSearchParams(location.search).has('new')) problem(tr('incomplete'));       // ?new: New puzzle was pressed
   } catch (e) {
     problem(e.kind === 'newer' ? tr('newer') : tr('incomplete'));
   }
@@ -475,7 +479,7 @@
     $('banner').hidden = !r;
     if (r) $('banner').textContent = left() > 0 ? tr('oneMore') : (pics.length === 2 ? tr('bothFound') : tr('foundIt'));
     if (!r) { $('caption').hidden = true; captionShown = false; clearTimeout(foldTimer); }
-    $('get').hidden = !any; $('more').hidden = !any || left() > 0;
+    $('get').hidden = !any; $('more').hidden = !any || left() > 0; $('runs').hidden = !any || appleDevice || embed;
     $('answer').hidden = P.found.every(f => f);
   }
   function caption(t) {
@@ -503,7 +507,7 @@
     tr('points', object.points.length), pics.length === 2 ? `${Math.round(Math.abs(built.theta) / DEG)}°` : null].filter(Boolean).join(' · ');
   // No friend's link: a puzzle dealt here; another one on a press (the landing's board, and the page on its own)
   $('again').hidden = received;
-  $('again').addEventListener('click', () => { say('turn_web_again', {}); location.replace(location.pathname + location.search); });
+  $('again').addEventListener('click', () => { say('turn_web_again', {}); const q = new URLSearchParams(location.search); q.set('new', 1); location.replace(location.pathname + '?' + q); });
   $('answer').addEventListener('click', showAnswer);
   ui();
 

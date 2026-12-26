@@ -76,7 +76,9 @@
 
   async function inflateRaw(bytes) {
     // At most 16 KB out (MysteryLink.Limits.inflated): a crafted link cannot balloon in the page.
-    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    let unpack;
+    try { unpack = new DecompressionStream('deflate-raw'); } catch (e) { return inflateByHand(bytes); }
+    const reader = new Blob([bytes]).stream().pipeThrough(unpack).getReader();
     const chunks = [];
     let size = 0;
     for (;;) {
@@ -90,6 +92,88 @@
     let at = 0;
     for (const c of chunks) { out.set(c, at); at += c.length; }
     return out;
+  }
+
+  // Raw DEFLATE (RFC 1951) for browsers without 'deflate-raw' — Chrome and the messengers' own browsers before 103, Firefox
+  // before 113: a good link read as broken there (INC-2026-12-26-co-web-player-wrong-without-apple-device).
+  function inflateByHand(src) {
+    const out = [], bad = () => { throw new Problem('broken'); };
+    let at = 0, hold = 0, held = 0;
+    const bits = n => {
+      while (held < n) { if (at >= src.length) bad(); hold |= src[at++] << held; held += 8; }
+      const v = hold & ((1 << n) - 1);
+      hold >>>= n; held -= n;
+      return v;
+    };
+    // A Huffman code as how many codes each length has, and the symbols in code order.
+    const tree = lengths => {
+      const count = new Array(16).fill(0), next = [0, 0], symbols = [];
+      for (const n of lengths) if (n) count[n]++;
+      for (let n = 1; n < 15; n++) next[n + 1] = next[n] + count[n];
+      lengths.forEach((n, s) => { if (n) symbols[next[n]++] = s; });
+      return { count, symbols };
+    };
+    const read = t => {
+      let code = 0, first = 0, index = 0;
+      for (let n = 1; n < 16; n++) {
+        code |= bits(1);
+        const c = t.count[n];
+        if (code - c < first) return t.symbols[index + code - first];
+        index += c; first = (first + c) << 1; code <<= 1;
+      }
+      return bad();
+    };
+    const LENGTH = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+    const LENGTH_BITS = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+    const BACK = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145,
+                  8193, 12289, 16385, 24577];
+    const ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+    let last;
+    do {
+      last = bits(1);
+      const kind = bits(2);
+      if (kind === 0) {                                             // stored as it is
+        hold = held = 0;
+        const n = src[at] | src[at + 1] << 8;
+        if (at + 4 + n > src.length || n !== (~(src[at + 2] | src[at + 3] << 8) & 0xffff)) bad();
+        for (let i = 0; i < n; i++) out.push(src[at + 4 + i]);
+        at += 4 + n;
+      } else if (kind === 3) bad();
+      else {
+        let letters, backs;
+        if (kind === 1) {
+          letters = tree(Array.from({ length: 288 }, (_, i) => (i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8)));
+          backs = tree(new Array(30).fill(5));
+        } else {
+          const nl = bits(5) + 257, nb = bits(5) + 1, nc = bits(4) + 4, sizes = new Array(19).fill(0), all = [];
+          for (let i = 0; i < nc; i++) sizes[ORDER[i]] = bits(3);
+          const t = tree(sizes);
+          while (all.length < nl + nb) {
+            const s = read(t);
+            if (s < 16) { all.push(s); continue; }
+            if (s === 16 && !all.length) bad();
+            const v = s === 16 ? all[all.length - 1] : 0;
+            for (let k = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); k > 0; k--) all.push(v);
+          }
+          if (all.length > nl + nb) bad();
+          letters = tree(all.slice(0, nl)); backs = tree(all.slice(nl));
+        }
+        for (let s; (s = read(letters)) !== 256;) {
+          if (s < 256) out.push(s);
+          else {
+            if (!(s < 286)) bad();
+            const n = LENGTH[s - 257] + bits(LENGTH_BITS[s - 257]), b = read(backs);
+            if (!(b < 30)) bad();
+            const back = BACK[b] + bits(b < 4 ? 0 : (b >> 1) - 1);
+            if (back > out.length) bad();
+            for (let i = 0; i < n; i++) out.push(out[out.length - back]);
+          }
+          if (out.length > 16384) bad();
+        }
+      }
+      if (out.length > 16384) bad();
+    } while (!last);
+    return Uint8Array.from(out);
   }
 
   const clip = (s, n) => {
@@ -470,7 +554,7 @@
   const length = pointCount => (pointCount < 40 ? 'quick' : pointCount < 90 ? 'medium' : 'long');
 
   const api = { DIGITS, COLOR_DIGITS, VERSION, SIDE, K, W, H, HEARTS, PALETTE, paletteColor, Problem, pair, codeString, parseCode, parseColors,
-                readPayload, atoms, pictureAtoms, raster, regionAt, regionsOf, earned, faces, regionArea, fillPaths, Solve, length };
+                readPayload, inflateByHand, atoms, pictureAtoms, raster, regionAt, regionsOf, earned, faces, regionArea, fillPaths, Solve, length };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Mystery = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -30,7 +30,9 @@
 
   // Raw DEFLATE (a link with a drawing of one's own is compressed, as a Mystery link): at most 16 KB out.
   async function inflateRaw(bytes) {
-    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    let unpack;
+    try { unpack = new DecompressionStream('deflate-raw'); } catch (e) { return root.Mystery.inflateByHand(bytes); }   // an old browser
+    const reader = new Blob([bytes]).stream().pipeThrough(unpack).getReader();
     const chunks = []; let size = 0;
     for (;;) {
       const { done, value } = await reader.read();
