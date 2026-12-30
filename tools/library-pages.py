@@ -307,8 +307,7 @@ def sheet_page(kind, d, prev, nxt):
         names = ['the grid and the points', 'the answer page'] if kind == 'library' else ['the floss key and how to stitch it', 'the chart']
         shots += [(ORIGIN + u, f'{plain} from CoordiGo, page {i + 1}: {n}') for i, (u, n) in enumerate(zip(have_files['img'], names))]
         if kind == 'library': shots.insert(0, (ORIGIN + have_files['img'][2], drawing_alt(d)))
-    ld_main['image'] = [{'@type': 'ImageObject', 'contentUrl': u, 'url': u, 'caption': c, 'creditText': 'CoordiGo',
-                         'creator': {'@id': 'https://swiftian.com/#org'}, 'copyrightNotice': '© Swiftian Inc. · free to print and share'}
+    ld_main['image'] = [{'@type': 'ImageObject', 'contentUrl': u, 'url': u, 'caption': c, **site_parts.IMAGE_RIGHTS}
                         for u, c in shots]
     graph = ([ld_main] if ld_main else []) + [{'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': sec['crumb'], 'item': ORIGIN + sec['path']},

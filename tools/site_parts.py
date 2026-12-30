@@ -13,6 +13,11 @@ KEYS = ('menuCards', 'asCard', 'menuDraw', 'cd', 'cs', 'store', 'support', 'priv
 SECTIONS = (('cards', '/cards/', 'menuCards'), ('library', '/library/', 'menuDraw'), ('stitch', '/cross-stitch/', 'cs'))
 FONTS = 'https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap'
 esc = lambda s: html.escape(s, quote=True)
+# Who made an image and how it may be used, for every ImageObject. Google asks for license and acquireLicensePage
+# (Search Console, 2026-12-30); both are the "Using the pictures" section of /support/.
+LICENSE = 'https://coordigo.com/support/#pictures'
+IMAGE_RIGHTS = {'creditText': 'CoordiGo', 'creator': {'@id': 'https://swiftian.com/#org'}, 'copyrightNotice': '© Swiftian Inc. · free to print and share',
+                'license': LICENSE, 'acquireLicensePage': LICENSE}
 
 def store(ct, w, attr='data-m'):
     return (f'<a class="store" data-apple data-store="{ct}" href="{STORE}{ct}"><img src="/art/icon-512.png" width="46" height="46" alt="">'

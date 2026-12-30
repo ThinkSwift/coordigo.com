@@ -76,8 +76,7 @@ def write(root, origin, head, body, newest, own_words, slug):
         desc = f'Free {T[0].lower() + T[1:] if T.split()[0] in ("The",) else T} card: “{m}” Write your own words, send it as an image or print one page and fold it twice. No sign-up.'
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'CreativeWork', 'name': f'{T} card', 'url': origin + path, 'description': desc, 'isAccessibleForFree': True, 'genre': 'Greeting card', 'publisher': {'@id': 'https://swiftian.com/#org'},
-             'isPartOf': {'@id': origin + '/#site'}, 'image': {'@type': 'ImageObject', 'contentUrl': origin + image(d), 'url': origin + image(d), 'caption': alt(d), 'creditText': 'CoordiGo',
-                                                               'creator': {'@id': 'https://swiftian.com/#org'}, 'copyrightNotice': '© Swiftian Inc. · free to print and share'}},
+             'isPartOf': {'@id': origin + '/#site'}, 'image': {'@type': 'ImageObject', 'contentUrl': origin + image(d), 'url': origin + image(d), 'caption': alt(d), **site_parts.IMAGE_RIGHTS}},
             crumbs(('Cards', '/cards/'), *([(f'{label(o)} cards', f'/cards/{o["slug"]}/')] if o else []), (f'{T} card', path))]}
         more = (f'<h2><a href="/cards/{o["slug"]}/" data-c="o-{o["slug"]}">{esc(label(o))} cards</a></h2>' if o else '<h2><a href="/cards/" data-c="cards">More cards</a></h2>')
         en = lambda k: site_parts.WORDS['en'][k]
