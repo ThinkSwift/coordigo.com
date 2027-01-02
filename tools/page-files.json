@@ -1,5 +1,845 @@
 {
  "library": {
+  "fun-flamingo": {
+   "img": [
+    "/library/files/fun-flamingo/flamingo-in-rain-boots-mystery-picture-worksheet.webp",
+    "/library/files/fun-flamingo/flamingo-in-rain-boots-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-flamingo/flamingo-in-rain-boots-coordinate-drawing.webp"
+  },
+  "fun-invisible-man": {
+   "img": [
+    "/library/files/fun-invisible-man/invisible-man-drinking-juice-mystery-picture-worksheet.webp",
+    "/library/files/fun-invisible-man/invisible-man-drinking-juice-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-invisible-man/invisible-man-drinking-juice-coordinate-drawing.webp"
+  },
+  "fun-tut": {
+   "img": [
+    "/library/files/fun-tut/tutankhamun-mystery-picture-worksheet.webp",
+    "/library/files/fun-tut/tutankhamun-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-tut/tutankhamun-coordinate-drawing.webp"
+  },
+  "fun-vampire": {
+   "img": [
+    "/library/files/fun-vampire/vampire-mystery-picture-worksheet.webp",
+    "/library/files/fun-vampire/vampire-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-vampire/vampire-coordinate-drawing.webp"
+  },
+  "fun-woodpecker": {
+   "img": [
+    "/library/files/fun-woodpecker/woodpecker-in-a-hard-hat-mystery-picture-worksheet.webp",
+    "/library/files/fun-woodpecker/woodpecker-in-a-hard-hat-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-woodpecker/woodpecker-in-a-hard-hat-coordinate-drawing.webp"
+  },
+  "fun-vulture": {
+   "img": [
+    "/library/files/fun-vulture/vulture-waiting-for-dinner-mystery-picture-worksheet.webp",
+    "/library/files/fun-vulture/vulture-waiting-for-dinner-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-vulture/vulture-waiting-for-dinner-coordinate-drawing.webp"
+  },
+  "fun-strongman": {
+   "img": [
+    "/library/files/fun-strongman/strongman-mystery-picture-worksheet.webp",
+    "/library/files/fun-strongman/strongman-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-strongman/strongman-coordinate-drawing.webp"
+  },
+  "fun-peacock": {
+   "img": [
+    "/library/files/fun-peacock/peacock-mystery-picture-worksheet.webp",
+    "/library/files/fun-peacock/peacock-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-peacock/peacock-coordinate-drawing.webp"
+  },
+  "fun-keyhole": {
+   "img": [
+    "/library/files/fun-keyhole/eye-at-the-keyhole-mystery-picture-worksheet.webp",
+    "/library/files/fun-keyhole/eye-at-the-keyhole-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-keyhole/eye-at-the-keyhole-coordinate-drawing.webp"
+  },
+  "fun-cat-lion": {
+   "img": [
+    "/library/files/fun-cat-lion/cat-in-the-mirror-mystery-picture-worksheet.webp",
+    "/library/files/fun-cat-lion/cat-in-the-mirror-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-cat-lion/cat-in-the-mirror-coordinate-drawing.webp"
+  },
+  "fun-secret-door": {
+   "img": [
+    "/library/files/fun-secret-door/secret-door-mystery-picture-worksheet.webp",
+    "/library/files/fun-secret-door/secret-door-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-secret-door/secret-door-coordinate-drawing.webp"
+  },
+  "fun-bird-notes": {
+   "img": [
+    "/library/files/fun-bird-notes/birds-on-five-wires-mystery-picture-worksheet.webp",
+    "/library/files/fun-bird-notes/birds-on-five-wires-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-bird-notes/birds-on-five-wires-coordinate-drawing.webp"
+  },
+  "fun-chameleon-lights": {
+   "img": [
+    "/library/files/fun-chameleon-lights/chameleon-at-the-traffic-lights-mystery-picture-worksheet.webp",
+    "/library/files/fun-chameleon-lights/chameleon-at-the-traffic-lights-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-chameleon-lights/chameleon-at-the-traffic-lights-coordinate-drawing.webp"
+  },
+  "fun-lunch-box": {
+   "img": [
+    "/library/files/fun-lunch-box/bear-lunch-box-mystery-picture-worksheet.webp",
+    "/library/files/fun-lunch-box/bear-lunch-box-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-lunch-box/bear-lunch-box-coordinate-drawing.webp"
+  },
+  "fun-mozart": {
+   "img": [
+    "/library/files/fun-mozart/mozart-in-headphones-mystery-picture-worksheet.webp",
+    "/library/files/fun-mozart/mozart-in-headphones-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-mozart/mozart-in-headphones-coordinate-drawing.webp"
+  },
+  "fun-gumballs": {
+   "img": [
+    "/library/files/fun-gumballs/planets-in-the-gumball-machine-mystery-picture-worksheet.webp",
+    "/library/files/fun-gumballs/planets-in-the-gumball-machine-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-gumballs/planets-in-the-gumball-machine-coordinate-drawing.webp"
+  },
+  "fun-wolf-sheep": {
+   "img": [
+    "/library/files/fun-wolf-sheep/wolf-in-sheep-s-clothing-mystery-picture-worksheet.webp",
+    "/library/files/fun-wolf-sheep/wolf-in-sheep-s-clothing-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-wolf-sheep/wolf-in-sheep-s-clothing-coordinate-drawing.webp"
+  },
+  "fun-bookworm": {
+   "img": [
+    "/library/files/fun-bookworm/bookworm-mystery-picture-worksheet.webp",
+    "/library/files/fun-bookworm/bookworm-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-bookworm/bookworm-coordinate-drawing.webp"
+  },
+  "fun-raccoon": {
+   "img": [
+    "/library/files/fun-raccoon/raccoon-in-the-trash-can-mystery-picture-worksheet.webp",
+    "/library/files/fun-raccoon/raccoon-in-the-trash-can-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-raccoon/raccoon-in-the-trash-can-coordinate-drawing.webp"
+  },
+  "fun-sloth": {
+   "img": [
+    "/library/files/fun-sloth/sloth-overtaken-by-a-snail-mystery-picture-worksheet.webp",
+    "/library/files/fun-sloth/sloth-overtaken-by-a-snail-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-sloth/sloth-overtaken-by-a-snail-coordinate-drawing.webp"
+  },
+  "fun-alien": {
+   "img": [
+    "/library/files/fun-alien/alien-tourist-mystery-picture-worksheet.webp",
+    "/library/files/fun-alien/alien-tourist-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-alien/alien-tourist-coordinate-drawing.webp"
+  },
+  "fun-hungry-mailbox": {
+   "img": [
+    "/library/files/fun-hungry-mailbox/hungry-mailbox-mystery-picture-worksheet.webp",
+    "/library/files/fun-hungry-mailbox/hungry-mailbox-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-hungry-mailbox/hungry-mailbox-coordinate-drawing.webp"
+  },
+  "fun-cheshire": {
+   "img": [
+    "/library/files/fun-cheshire/grin-without-a-cat-mystery-picture-worksheet.webp",
+    "/library/files/fun-cheshire/grin-without-a-cat-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-cheshire/grin-without-a-cat-coordinate-drawing.webp"
+  },
+  "fun-cat-fishbowl": {
+   "img": [
+    "/library/files/fun-cat-fishbowl/cat-and-goldfish-mystery-picture-worksheet.webp",
+    "/library/files/fun-cat-fishbowl/cat-and-goldfish-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-cat-fishbowl/cat-and-goldfish-coordinate-drawing.webp"
+  },
+  "fun-penguin-fridge": {
+   "img": [
+    "/library/files/fun-penguin-fridge/penguin-in-the-fridge-mystery-picture-worksheet.webp",
+    "/library/files/fun-penguin-fridge/penguin-in-the-fridge-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-penguin-fridge/penguin-in-the-fridge-coordinate-drawing.webp"
+  },
+  "fun-ugly-duckling": {
+   "img": [
+    "/library/files/fun-ugly-duckling/ugly-duckling-mystery-picture-worksheet.webp",
+    "/library/files/fun-ugly-duckling/ugly-duckling-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-ugly-duckling/ugly-duckling-coordinate-drawing.webp"
+  },
+  "fun-jack-box": {
+   "img": [
+    "/library/files/fun-jack-box/jack-in-the-box-mystery-picture-worksheet.webp",
+    "/library/files/fun-jack-box/jack-in-the-box-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-jack-box/jack-in-the-box-coordinate-drawing.webp"
+  },
+  "fun-owl-coffee": {
+   "img": [
+    "/library/files/fun-owl-coffee/owl-with-coffee-mystery-picture-worksheet.webp",
+    "/library/files/fun-owl-coffee/owl-with-coffee-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-owl-coffee/owl-with-coffee-coordinate-drawing.webp"
+  },
+  "fun-oni": {
+   "img": [
+    "/library/files/fun-oni/under-the-oni-mask-mystery-picture-worksheet.webp",
+    "/library/files/fun-oni/under-the-oni-mask-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-oni/under-the-oni-mask-coordinate-drawing.webp"
+  },
+  "fun-bigger-fish": {
+   "img": [
+    "/library/files/fun-bigger-fish/bigger-fish-mystery-picture-worksheet.webp",
+    "/library/files/fun-bigger-fish/bigger-fish-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-bigger-fish/bigger-fish-coordinate-drawing.webp"
+  },
+  "fun-moon-cat": {
+   "img": [
+    "/library/files/fun-moon-cat/cat-on-the-moon-mystery-picture-worksheet.webp",
+    "/library/files/fun-moon-cat/cat-on-the-moon-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-moon-cat/cat-on-the-moon-coordinate-drawing.webp"
+  },
+  "fun-croc-bird": {
+   "img": [
+    "/library/files/fun-croc-bird/crocodile-and-bird-mystery-picture-worksheet.webp",
+    "/library/files/fun-croc-bird/crocodile-and-bird-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-croc-bird/crocodile-and-bird-coordinate-drawing.webp"
+  },
+  "fun-upright-bat": {
+   "img": [
+    "/library/files/fun-upright-bat/one-bat-the-right-way-up-mystery-picture-worksheet.webp",
+    "/library/files/fun-upright-bat/one-bat-the-right-way-up-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-upright-bat/one-bat-the-right-way-up-coordinate-drawing.webp"
+  },
+  "fun-cloud-umbrella": {
+   "img": [
+    "/library/files/fun-cloud-umbrella/small-cloud-under-an-umbrella-mystery-picture-worksheet.webp",
+    "/library/files/fun-cloud-umbrella/small-cloud-under-an-umbrella-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-cloud-umbrella/small-cloud-under-an-umbrella-coordinate-drawing.webp"
+  },
+  "fun-van-gogh": {
+   "img": [
+    "/library/files/fun-van-gogh/van-gogh-takes-a-selfie-mystery-picture-worksheet.webp",
+    "/library/files/fun-van-gogh/van-gogh-takes-a-selfie-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-van-gogh/van-gogh-takes-a-selfie-coordinate-drawing.webp"
+  },
+  "fun-bowling-pins": {
+   "img": [
+    "/library/files/fun-bowling-pins/frightened-bowling-pins-mystery-picture-worksheet.webp",
+    "/library/files/fun-bowling-pins/frightened-bowling-pins-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-bowling-pins/frightened-bowling-pins-coordinate-drawing.webp"
+  },
+  "fun-chilli": {
+   "img": [
+    "/library/files/fun-chilli/fire-breathing-chili-mystery-picture-worksheet.webp",
+    "/library/files/fun-chilli/fire-breathing-chili-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-chilli/fire-breathing-chili-coordinate-drawing.webp"
+  },
+  "fun-monster": {
+   "img": [
+    "/library/files/fun-monster/one-eyed-monster-with-a-monocle-mystery-picture-worksheet.webp",
+    "/library/files/fun-monster/one-eyed-monster-with-a-monocle-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-monster/one-eyed-monster-with-a-monocle-coordinate-drawing.webp"
+  },
+  "fun-rubber-duck": {
+   "img": [
+    "/library/files/fun-rubber-duck/rubber-duck-and-a-fin-mystery-picture-worksheet.webp",
+    "/library/files/fun-rubber-duck/rubber-duck-and-a-fin-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-rubber-duck/rubber-duck-and-a-fin-coordinate-drawing.webp"
+  },
+  "fun-dog-table": {
+   "img": [
+    "/library/files/fun-dog-table/dog-and-sausage-mystery-picture-worksheet.webp",
+    "/library/files/fun-dog-table/dog-and-sausage-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-dog-table/dog-and-sausage-coordinate-drawing.webp"
+  },
+  "fun-pinocchio": {
+   "img": [
+    "/library/files/fun-pinocchio/pinocchio-mystery-picture-worksheet.webp",
+    "/library/files/fun-pinocchio/pinocchio-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-pinocchio/pinocchio-coordinate-drawing.webp"
+  },
+  "fun-flytrap": {
+   "img": [
+    "/library/files/fun-flytrap/venus-flytrap-mystery-picture-worksheet.webp",
+    "/library/files/fun-flytrap/venus-flytrap-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-flytrap/venus-flytrap-coordinate-drawing.webp"
+  },
+  "fun-banana-coat": {
+   "img": [
+    "/library/files/fun-banana-coat/banana-without-its-coat-mystery-picture-worksheet.webp",
+    "/library/files/fun-banana-coat/banana-without-its-coat-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-banana-coat/banana-without-its-coat-coordinate-drawing.webp"
+  },
+  "fun-corn-hair": {
+   "img": [
+    "/library/files/fun-corn-hair/corn-with-popcorn-hair-mystery-picture-worksheet.webp",
+    "/library/files/fun-corn-hair/corn-with-popcorn-hair-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-corn-hair/corn-with-popcorn-hair-coordinate-drawing.webp"
+  },
+  "fun-dragon-candles": {
+   "img": [
+    "/library/files/fun-dragon-candles/dragon-lighting-the-candles-mystery-picture-worksheet.webp",
+    "/library/files/fun-dragon-candles/dragon-lighting-the-candles-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-dragon-candles/dragon-lighting-the-candles-coordinate-drawing.webp"
+  },
+  "fun-egg-flowers": {
+   "img": [
+    "/library/files/fun-egg-flowers/fried-eggs-in-bloom-mystery-picture-worksheet.webp",
+    "/library/files/fun-egg-flowers/fried-eggs-in-bloom-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-egg-flowers/fried-eggs-in-bloom-coordinate-drawing.webp"
+  },
+  "fun-gopher-golf": {
+   "img": [
+    "/library/files/fun-gopher-golf/gopher-and-the-golf-ball-mystery-picture-worksheet.webp",
+    "/library/files/fun-gopher-golf/gopher-and-the-golf-ball-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-gopher-golf/gopher-and-the-golf-ball-coordinate-drawing.webp"
+  },
+  "fun-gorilla-phone": {
+   "img": [
+    "/library/files/fun-gorilla-phone/gorilla-on-the-banana-phone-mystery-picture-worksheet.webp",
+    "/library/files/fun-gorilla-phone/gorilla-on-the-banana-phone-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-gorilla-phone/gorilla-on-the-banana-phone-coordinate-drawing.webp"
+  },
+  "fun-hedgehog-cactus": {
+   "img": [
+    "/library/files/fun-hedgehog-cactus/hedgehog-hugging-a-cactus-mystery-picture-worksheet.webp",
+    "/library/files/fun-hedgehog-cactus/hedgehog-hugging-a-cactus-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-hedgehog-cactus/hedgehog-hugging-a-cactus-coordinate-drawing.webp"
+  },
+  "fun-koala-lamp": {
+   "img": [
+    "/library/files/fun-koala-lamp/koala-on-a-lamp-post-mystery-picture-worksheet.webp",
+    "/library/files/fun-koala-lamp/koala-on-a-lamp-post-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-koala-lamp/koala-on-a-lamp-post-coordinate-drawing.webp"
+  },
+  "fun-opera-glass": {
+   "img": [
+    "/library/files/fun-opera-glass/opera-singer-and-the-glass-mystery-picture-worksheet.webp",
+    "/library/files/fun-opera-glass/opera-singer-and-the-glass-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-opera-glass/opera-singer-and-the-glass-coordinate-drawing.webp"
+  },
+  "fun-peas-canoe": {
+   "img": [
+    "/library/files/fun-peas-canoe/peas-in-a-canoe-mystery-picture-worksheet.webp",
+    "/library/files/fun-peas-canoe/peas-in-a-canoe-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-peas-canoe/peas-in-a-canoe-coordinate-drawing.webp"
+  },
+  "fun-broccoli": {
+   "img": [
+    "/library/files/fun-broccoli/picnic-under-the-broccoli-mystery-picture-worksheet.webp",
+    "/library/files/fun-broccoli/picnic-under-the-broccoli-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-broccoli/picnic-under-the-broccoli-coordinate-drawing.webp"
+  },
+  "fun-guard-nest": {
+   "img": [
+    "/library/files/fun-guard-nest/royal-guard-with-a-nest-mystery-picture-worksheet.webp",
+    "/library/files/fun-guard-nest/royal-guard-with-a-nest-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-guard-nest/royal-guard-with-a-nest-coordinate-drawing.webp"
+  },
+  "fun-shark-brush": {
+   "img": [
+    "/library/files/fun-shark-brush/shark-brushing-its-teeth-mystery-picture-worksheet.webp",
+    "/library/files/fun-shark-brush/shark-brushing-its-teeth-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-shark-brush/shark-brushing-its-teeth-coordinate-drawing.webp"
+  },
+  "fun-snail-mail": {
+   "img": [
+    "/library/files/fun-snail-mail/snail-mail-mystery-picture-worksheet.webp",
+    "/library/files/fun-snail-mail/snail-mail-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-snail-mail/snail-mail-coordinate-drawing.webp"
+  },
+  "fun-stork": {
+   "img": [
+    "/library/files/fun-stork/stork-with-a-heavy-bundle-mystery-picture-worksheet.webp",
+    "/library/files/fun-stork/stork-with-a-heavy-bundle-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-stork/stork-with-a-heavy-bundle-coordinate-drawing.webp"
+  },
+  "fun-bottle": {
+   "img": [
+    "/library/files/fun-bottle/text-message-in-a-bottle-mystery-picture-worksheet.webp",
+    "/library/files/fun-bottle/text-message-in-a-bottle-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-bottle/text-message-in-a-bottle-coordinate-drawing.webp"
+  },
+  "fun-two-heads": {
+   "img": [
+    "/library/files/fun-two-heads/two-headed-dragon-and-one-ice-cream-mystery-picture-worksheet.webp",
+    "/library/files/fun-two-heads/two-headed-dragon-and-one-ice-cream-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-two-heads/two-headed-dragon-and-one-ice-cream-coordinate-drawing.webp"
+  },
+  "fun-sock-washer": {
+   "img": [
+    "/library/files/fun-sock-washer/washing-machine-eating-socks-mystery-picture-worksheet.webp",
+    "/library/files/fun-sock-washer/washing-machine-eating-socks-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-sock-washer/washing-machine-eating-socks-coordinate-drawing.webp"
+  },
+  "fun-snowman-nose": {
+   "img": [
+    "/library/files/fun-snowman-nose/horse-and-snowman-mystery-picture-worksheet.webp",
+    "/library/files/fun-snowman-nose/horse-and-snowman-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-snowman-nose/horse-and-snowman-coordinate-drawing.webp"
+  },
+  "fun-seal-bowl": {
+   "img": [
+    "/library/files/fun-seal-bowl/seal-balancing-a-fishbowl-mystery-picture-worksheet.webp",
+    "/library/files/fun-seal-bowl/seal-balancing-a-fishbowl-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-seal-bowl/seal-balancing-a-fishbowl-coordinate-drawing.webp"
+  },
+  "fun-giraffe-car": {
+   "img": [
+    "/library/files/fun-giraffe-car/giraffe-in-a-small-car-mystery-picture-worksheet.webp",
+    "/library/files/fun-giraffe-car/giraffe-in-a-small-car-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-giraffe-car/giraffe-in-a-small-car-coordinate-drawing.webp"
+  },
+  "fun-santa-stuck": {
+   "img": [
+    "/library/files/fun-santa-stuck/santa-stuck-in-the-chimney-mystery-picture-worksheet.webp",
+    "/library/files/fun-santa-stuck/santa-stuck-in-the-chimney-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-santa-stuck/santa-stuck-in-the-chimney-coordinate-drawing.webp"
+  },
+  "fun-car-dog": {
+   "img": [
+    "/library/files/fun-car-dog/dog-at-the-car-window-mystery-picture-worksheet.webp",
+    "/library/files/fun-car-dog/dog-at-the-car-window-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-car-dog/dog-at-the-car-window-coordinate-drawing.webp"
+  },
+  "fun-moon-gnome": {
+   "img": [
+    "/library/files/fun-moon-gnome/astronaut-meets-a-garden-gnome-mystery-picture-worksheet.webp",
+    "/library/files/fun-moon-gnome/astronaut-meets-a-garden-gnome-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-moon-gnome/astronaut-meets-a-garden-gnome-coordinate-drawing.webp"
+  },
+  "fun-axolotl": {
+   "img": [
+    "/library/files/fun-axolotl/axolotl-with-a-snorkel-mystery-picture-worksheet.webp",
+    "/library/files/fun-axolotl/axolotl-with-a-snorkel-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-axolotl/axolotl-with-a-snorkel-coordinate-drawing.webp"
+  },
+  "fun-dumpling-sauna": {
+   "img": [
+    "/library/files/fun-dumpling-sauna/dumpling-in-the-sauna-mystery-picture-worksheet.webp",
+    "/library/files/fun-dumpling-sauna/dumpling-in-the-sauna-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-dumpling-sauna/dumpling-in-the-sauna-coordinate-drawing.webp"
+  },
+  "fun-bed-monster": {
+   "img": [
+    "/library/files/fun-bed-monster/monster-under-the-bed-mystery-picture-worksheet.webp",
+    "/library/files/fun-bed-monster/monster-under-the-bed-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-bed-monster/monster-under-the-bed-coordinate-drawing.webp"
+  },
+  "fun-rocking-napoleon": {
+   "img": [
+    "/library/files/fun-rocking-napoleon/napoleon-on-a-rocking-horse-mystery-picture-worksheet.webp",
+    "/library/files/fun-rocking-napoleon/napoleon-on-a-rocking-horse-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-rocking-napoleon/napoleon-on-a-rocking-horse-coordinate-drawing.webp"
+  },
+  "fun-pea-fork": {
+   "img": [
+    "/library/files/fun-pea-fork/pea-running-from-a-fork-mystery-picture-worksheet.webp",
+    "/library/files/fun-pea-fork/pea-running-from-a-fork-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-pea-fork/pea-running-from-a-fork-coordinate-drawing.webp"
+  },
+  "fun-tea-bath": {
+   "img": [
+    "/library/files/fun-tea-bath/tea-bag-in-a-hot-bath-mystery-picture-worksheet.webp",
+    "/library/files/fun-tea-bath/tea-bag-in-a-hot-bath-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-tea-bath/tea-bag-in-a-hot-bath-coordinate-drawing.webp"
+  },
+  "fun-cat-glass": {
+   "img": [
+    "/library/files/fun-cat-glass/cat-pushing-a-glass-mystery-picture-worksheet.webp",
+    "/library/files/fun-cat-glass/cat-pushing-a-glass-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-cat-glass/cat-pushing-a-glass-coordinate-drawing.webp"
+  },
+  "fun-chick-pilot": {
+   "img": [
+    "/library/files/fun-chick-pilot/chick-flying-a-paper-plane-mystery-picture-worksheet.webp",
+    "/library/files/fun-chick-pilot/chick-flying-a-paper-plane-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-chick-pilot/chick-flying-a-paper-plane-coordinate-drawing.webp"
+  },
+  "fun-bremen": {
+   "img": [
+    "/library/files/fun-bremen/town-musicians-of-bremen-mystery-picture-worksheet.webp",
+    "/library/files/fun-bremen/town-musicians-of-bremen-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-bremen/town-musicians-of-bremen-coordinate-drawing.webp"
+  },
+  "fun-avocado": {
+   "img": [
+    "/library/files/fun-avocado/avocado-couple-mystery-picture-worksheet.webp",
+    "/library/files/fun-avocado/avocado-couple-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-avocado/avocado-couple-coordinate-drawing.webp"
+  },
+  "fun-claw-machine": {
+   "img": [
+    "/library/files/fun-claw-machine/claw-machine-mystery-picture-worksheet.webp",
+    "/library/files/fun-claw-machine/claw-machine-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-claw-machine/claw-machine-coordinate-drawing.webp"
+  },
+  "fun-kraken": {
+   "img": [
+    "/library/files/fun-kraken/kraken-and-ship-mystery-picture-worksheet.webp",
+    "/library/files/fun-kraken/kraken-and-ship-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-kraken/kraken-and-ship-coordinate-drawing.webp"
+  },
+  "fun-tiger-magpie": {
+   "img": [
+    "/library/files/fun-tiger-magpie/tiger-and-magpie-mystery-picture-worksheet.webp",
+    "/library/files/fun-tiger-magpie/tiger-and-magpie-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-tiger-magpie/tiger-and-magpie-coordinate-drawing.webp"
+  },
+  "fun-brain-lift": {
+   "img": [
+    "/library/files/fun-brain-lift/brain-lifting-weights-mystery-picture-worksheet.webp",
+    "/library/files/fun-brain-lift/brain-lifting-weights-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-brain-lift/brain-lifting-weights-coordinate-drawing.webp"
+  },
+  "fun-frog-prince": {
+   "img": [
+    "/library/files/fun-frog-prince/frog-prince-after-the-kisses-mystery-picture-worksheet.webp",
+    "/library/files/fun-frog-prince/frog-prince-after-the-kisses-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-frog-prince/frog-prince-after-the-kisses-coordinate-drawing.webp"
+  },
+  "fun-kiwi": {
+   "img": [
+    "/library/files/fun-kiwi/kiwi-and-kiwi-mystery-picture-worksheet.webp",
+    "/library/files/fun-kiwi/kiwi-and-kiwi-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-kiwi/kiwi-and-kiwi-coordinate-drawing.webp"
+  },
+  "fun-magnet-knight": {
+   "img": [
+    "/library/files/fun-magnet-knight/knight-stuck-to-a-magnet-mystery-picture-worksheet.webp",
+    "/library/files/fun-magnet-knight/knight-stuck-to-a-magnet-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-magnet-knight/knight-stuck-to-a-magnet-coordinate-drawing.webp"
+  },
+  "fun-mouse-love": {
+   "img": [
+    "/library/files/fun-mouse-love/mouse-meets-mouse-mystery-picture-worksheet.webp",
+    "/library/files/fun-mouse-love/mouse-meets-mouse-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-mouse-love/mouse-meets-mouse-coordinate-drawing.webp"
+  },
+  "fun-ant-cake": {
+   "img": [
+    "/library/files/fun-ant-cake/ant-carrying-a-cake-mystery-picture-worksheet.webp",
+    "/library/files/fun-ant-cake/ant-carrying-a-cake-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-ant-cake/ant-carrying-a-cake-coordinate-drawing.webp"
+  },
+  "fun-dormouse": {
+   "img": [
+    "/library/files/fun-dormouse/dormouse-in-the-teapot-mystery-picture-worksheet.webp",
+    "/library/files/fun-dormouse/dormouse-in-the-teapot-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-dormouse/dormouse-in-the-teapot-coordinate-drawing.webp"
+  },
+  "fun-tall-sandwich": {
+   "img": [
+    "/library/files/fun-tall-sandwich/sandwich-too-tall-to-bite-mystery-picture-worksheet.webp",
+    "/library/files/fun-tall-sandwich/sandwich-too-tall-to-bite-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-tall-sandwich/sandwich-too-tall-to-bite-coordinate-drawing.webp"
+  },
+  "fun-capybara": {
+   "img": [
+    "/library/files/fun-capybara/capybara-in-a-hot-spring-mystery-picture-worksheet.webp",
+    "/library/files/fun-capybara/capybara-in-a-hot-spring-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-capybara/capybara-in-a-hot-spring-coordinate-drawing.webp"
+  },
+  "fun-hedgehog-balloon": {
+   "img": [
+    "/library/files/fun-hedgehog-balloon/hedgehog-with-a-balloon-mystery-picture-worksheet.webp",
+    "/library/files/fun-hedgehog-balloon/hedgehog-with-a-balloon-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-hedgehog-balloon/hedgehog-with-a-balloon-coordinate-drawing.webp"
+  },
+  "fun-humpty": {
+   "img": [
+    "/library/files/fun-humpty/humpty-dumpty-mystery-picture-worksheet.webp",
+    "/library/files/fun-humpty/humpty-dumpty-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-humpty/humpty-dumpty-coordinate-drawing.webp"
+  },
+  "fun-shoe-house": {
+   "img": [
+    "/library/files/fun-shoe-house/shoe-house-mystery-picture-worksheet.webp",
+    "/library/files/fun-shoe-house/shoe-house-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-shoe-house/shoe-house-coordinate-drawing.webp"
+  },
+  "fun-butterfly-dots": {
+   "img": [
+    "/library/files/fun-butterfly-dots/butterfly-waiting-for-its-other-wing-mystery-picture-worksheet.webp",
+    "/library/files/fun-butterfly-dots/butterfly-waiting-for-its-other-wing-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-butterfly-dots/butterfly-waiting-for-its-other-wing-coordinate-drawing.webp"
+  },
+  "fun-square-wheel": {
+   "img": [
+    "/library/files/fun-square-wheel/caveman-on-square-wheels-mystery-picture-worksheet.webp",
+    "/library/files/fun-square-wheel/caveman-on-square-wheels-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-square-wheel/caveman-on-square-wheels-coordinate-drawing.webp"
+  },
+  "fun-grandma-skate": {
+   "img": [
+    "/library/files/fun-grandma-skate/grandma-on-a-skateboard-mystery-picture-worksheet.webp",
+    "/library/files/fun-grandma-skate/grandma-on-a-skateboard-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-grandma-skate/grandma-on-a-skateboard-coordinate-drawing.webp"
+  },
+  "fun-phoenix": {
+   "img": [
+    "/library/files/fun-phoenix/phoenix-hatching-its-egg-mystery-picture-worksheet.webp",
+    "/library/files/fun-phoenix/phoenix-hatching-its-egg-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-phoenix/phoenix-hatching-its-egg-coordinate-drawing.webp"
+  },
+  "fun-pufferfish": {
+   "img": [
+    "/library/files/fun-pufferfish/pufferfish-stuck-in-a-swim-ring-mystery-picture-worksheet.webp",
+    "/library/files/fun-pufferfish/pufferfish-stuck-in-a-swim-ring-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-pufferfish/pufferfish-stuck-in-a-swim-ring-coordinate-drawing.webp"
+  },
+  "fun-hat-rabbit": {
+   "img": [
+    "/library/files/fun-hat-rabbit/rabbit-pulls-out-a-magician-mystery-picture-worksheet.webp",
+    "/library/files/fun-hat-rabbit/rabbit-pulls-out-a-magician-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-hat-rabbit/rabbit-pulls-out-a-magician-coordinate-drawing.webp"
+  },
+  "fun-topiary": {
+   "img": [
+    "/library/files/fun-topiary/topiary-poodle-mystery-picture-worksheet.webp",
+    "/library/files/fun-topiary/topiary-poodle-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-topiary/topiary-poodle-coordinate-drawing.webp"
+  },
+  "fun-zebra": {
+   "img": [
+    "/library/files/fun-zebra/zebra-on-laundry-day-mystery-picture-worksheet.webp",
+    "/library/files/fun-zebra/zebra-on-laundry-day-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-zebra/zebra-on-laundry-day-coordinate-drawing.webp"
+  },
+  "fun-mouse-knight": {
+   "img": [
+    "/library/files/fun-mouse-knight/mouse-knight-mystery-picture-worksheet.webp",
+    "/library/files/fun-mouse-knight/mouse-knight-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-mouse-knight/mouse-knight-coordinate-drawing.webp"
+  },
+  "fun-finger-puppets": {
+   "img": [
+    "/library/files/fun-finger-puppets/finger-puppets-mystery-picture-worksheet.webp",
+    "/library/files/fun-finger-puppets/finger-puppets-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-finger-puppets/finger-puppets-coordinate-drawing.webp"
+  },
+  "fun-newton-apple": {
+   "img": [
+    "/library/files/fun-newton-apple/newton-and-the-apple-mystery-picture-worksheet.webp",
+    "/library/files/fun-newton-apple/newton-and-the-apple-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-newton-apple/newton-and-the-apple-coordinate-drawing.webp"
+  },
+  "fun-monkey-peek": {
+   "img": [
+    "/library/files/fun-monkey-peek/peeking-monkey-mystery-picture-worksheet.webp",
+    "/library/files/fun-monkey-peek/peeking-monkey-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-monkey-peek/peeking-monkey-coordinate-drawing.webp"
+  },
+  "fun-sleepwalker": {
+   "img": [
+    "/library/files/fun-sleepwalker/sleepwalker-on-the-roof-mystery-picture-worksheet.webp",
+    "/library/files/fun-sleepwalker/sleepwalker-on-the-roof-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-sleepwalker/sleepwalker-on-the-roof-coordinate-drawing.webp"
+  },
+  "fun-balloon-dog": {
+   "img": [
+    "/library/files/fun-balloon-dog/balloon-dog-mystery-picture-worksheet.webp",
+    "/library/files/fun-balloon-dog/balloon-dog-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-balloon-dog/balloon-dog-coordinate-drawing.webp"
+  },
+  "fun-chick": {
+   "img": [
+    "/library/files/fun-chick/hatching-chick-mystery-picture-worksheet.webp",
+    "/library/files/fun-chick/hatching-chick-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-chick/hatching-chick-coordinate-drawing.webp"
+  },
+  "fun-pineapple": {
+   "img": [
+    "/library/files/fun-pineapple/pineapple-in-sunglasses-mystery-picture-worksheet.webp",
+    "/library/files/fun-pineapple/pineapple-in-sunglasses-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-pineapple/pineapple-in-sunglasses-coordinate-drawing.webp"
+  },
+  "fun-luchador": {
+   "img": [
+    "/library/files/fun-luchador/masked-wrestler-at-teatime-mystery-picture-worksheet.webp",
+    "/library/files/fun-luchador/masked-wrestler-at-teatime-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-luchador/masked-wrestler-at-teatime-coordinate-drawing.webp"
+  },
+  "fun-queen-bee": {
+   "img": [
+    "/library/files/fun-queen-bee/queen-bee-mystery-picture-worksheet.webp",
+    "/library/files/fun-queen-bee/queen-bee-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-queen-bee/queen-bee-coordinate-drawing.webp"
+  },
+  "fun-fence-sheep": {
+   "img": [
+    "/library/files/fun-fence-sheep/sheep-asleep-on-the-fence-mystery-picture-worksheet.webp",
+    "/library/files/fun-fence-sheep/sheep-asleep-on-the-fence-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-fence-sheep/sheep-asleep-on-the-fence-coordinate-drawing.webp"
+  },
+  "fun-ostrich": {
+   "img": [
+    "/library/files/fun-ostrich/ostrich-mystery-picture-worksheet.webp",
+    "/library/files/fun-ostrich/ostrich-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-ostrich/ostrich-coordinate-drawing.webp"
+  },
+  "fun-medusa": {
+   "img": [
+    "/library/files/fun-medusa/medusa-drying-her-hair-mystery-picture-worksheet.webp",
+    "/library/files/fun-medusa/medusa-drying-her-hair-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-medusa/medusa-drying-her-hair-coordinate-drawing.webp"
+  },
+  "fun-skunk": {
+   "img": [
+    "/library/files/fun-skunk/skunk-with-a-clothespin-mystery-picture-worksheet.webp",
+    "/library/files/fun-skunk/skunk-with-a-clothespin-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-skunk/skunk-with-a-clothespin-coordinate-drawing.webp"
+  },
+  "fun-hermit-crab": {
+   "img": [
+    "/library/files/fun-hermit-crab/hermit-crab-in-a-teacup-mystery-picture-worksheet.webp",
+    "/library/files/fun-hermit-crab/hermit-crab-in-a-teacup-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-hermit-crab/hermit-crab-in-a-teacup-coordinate-drawing.webp"
+  },
+  "fun-kangaroo": {
+   "img": [
+    "/library/files/fun-kangaroo/boxing-kangaroo-mystery-picture-worksheet.webp",
+    "/library/files/fun-kangaroo/boxing-kangaroo-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-kangaroo/boxing-kangaroo-coordinate-drawing.webp"
+  },
+  "fun-new-clothes": {
+   "img": [
+    "/library/files/fun-new-clothes/emperor-s-new-clothes-mystery-picture-worksheet.webp",
+    "/library/files/fun-new-clothes/emperor-s-new-clothes-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-new-clothes/emperor-s-new-clothes-coordinate-drawing.webp"
+  },
+  "fun-panda": {
+   "img": [
+    "/library/files/fun-panda/panda-playing-a-bamboo-flute-mystery-picture-worksheet.webp",
+    "/library/files/fun-panda/panda-playing-a-bamboo-flute-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-panda/panda-playing-a-bamboo-flute-coordinate-drawing.webp"
+  },
+  "fun-wolf": {
+   "img": [
+    "/library/files/fun-wolf/wolf-on-stage-mystery-picture-worksheet.webp",
+    "/library/files/fun-wolf/wolf-on-stage-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-wolf/wolf-on-stage-coordinate-drawing.webp"
+  },
+  "fun-meerkat": {
+   "img": [
+    "/library/files/fun-meerkat/meerkat-with-binoculars-mystery-picture-worksheet.webp",
+    "/library/files/fun-meerkat/meerkat-with-binoculars-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-meerkat/meerkat-with-binoculars-coordinate-drawing.webp"
+  },
+  "fun-gulliver": {
+   "img": [
+    "/library/files/fun-gulliver/gulliver-tied-down-mystery-picture-worksheet.webp",
+    "/library/files/fun-gulliver/gulliver-tied-down-mystery-picture-answer.webp"
+   ],
+   "drawing": "/library/files/fun-gulliver/gulliver-tied-down-coordinate-drawing.webp"
+  },
   "next3-skier": {
    "img": [
     "/library/files/next3-skier/skier-mystery-picture-worksheet.webp",
@@ -2270,6 +3110,726 @@
   }
  },
  "stitch": {
+  "fun-flamingo": {
+   "img": [
+    "/cross-stitch/files/fun-flamingo/flamingo-in-rain-boots-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-flamingo/flamingo-in-rain-boots-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-invisible-man": {
+   "img": [
+    "/cross-stitch/files/fun-invisible-man/invisible-man-drinking-juice-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-invisible-man/invisible-man-drinking-juice-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-tut": {
+   "img": [
+    "/cross-stitch/files/fun-tut/tutankhamun-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-tut/tutankhamun-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-vampire": {
+   "img": [
+    "/cross-stitch/files/fun-vampire/vampire-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-vampire/vampire-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-woodpecker": {
+   "img": [
+    "/cross-stitch/files/fun-woodpecker/woodpecker-in-a-hard-hat-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-woodpecker/woodpecker-in-a-hard-hat-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-vulture": {
+   "img": [
+    "/cross-stitch/files/fun-vulture/vulture-waiting-for-dinner-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-vulture/vulture-waiting-for-dinner-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-strongman": {
+   "img": [
+    "/cross-stitch/files/fun-strongman/strongman-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-strongman/strongman-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-peacock": {
+   "img": [
+    "/cross-stitch/files/fun-peacock/peacock-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-peacock/peacock-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-keyhole": {
+   "img": [
+    "/cross-stitch/files/fun-keyhole/eye-at-the-keyhole-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-keyhole/eye-at-the-keyhole-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-cat-lion": {
+   "img": [
+    "/cross-stitch/files/fun-cat-lion/cat-in-the-mirror-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-cat-lion/cat-in-the-mirror-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-secret-door": {
+   "img": [
+    "/cross-stitch/files/fun-secret-door/secret-door-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-secret-door/secret-door-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-bird-notes": {
+   "img": [
+    "/cross-stitch/files/fun-bird-notes/birds-on-five-wires-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-bird-notes/birds-on-five-wires-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-chameleon-lights": {
+   "img": [
+    "/cross-stitch/files/fun-chameleon-lights/chameleon-at-the-traffic-lights-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-chameleon-lights/chameleon-at-the-traffic-lights-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-lunch-box": {
+   "img": [
+    "/cross-stitch/files/fun-lunch-box/bear-lunch-box-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-lunch-box/bear-lunch-box-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-mozart": {
+   "img": [
+    "/cross-stitch/files/fun-mozart/mozart-in-headphones-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-mozart/mozart-in-headphones-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-gumballs": {
+   "img": [
+    "/cross-stitch/files/fun-gumballs/planets-in-the-gumball-machine-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-gumballs/planets-in-the-gumball-machine-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-wolf-sheep": {
+   "img": [
+    "/cross-stitch/files/fun-wolf-sheep/wolf-in-sheep-s-clothing-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-wolf-sheep/wolf-in-sheep-s-clothing-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-bookworm": {
+   "img": [
+    "/cross-stitch/files/fun-bookworm/bookworm-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-bookworm/bookworm-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-raccoon": {
+   "img": [
+    "/cross-stitch/files/fun-raccoon/raccoon-in-the-trash-can-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-raccoon/raccoon-in-the-trash-can-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-sloth": {
+   "img": [
+    "/cross-stitch/files/fun-sloth/sloth-overtaken-by-a-snail-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-sloth/sloth-overtaken-by-a-snail-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-alien": {
+   "img": [
+    "/cross-stitch/files/fun-alien/alien-tourist-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-alien/alien-tourist-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-hungry-mailbox": {
+   "img": [
+    "/cross-stitch/files/fun-hungry-mailbox/hungry-mailbox-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-hungry-mailbox/hungry-mailbox-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-cheshire": {
+   "img": [
+    "/cross-stitch/files/fun-cheshire/grin-without-a-cat-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-cheshire/grin-without-a-cat-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-cat-fishbowl": {
+   "img": [
+    "/cross-stitch/files/fun-cat-fishbowl/cat-and-goldfish-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-cat-fishbowl/cat-and-goldfish-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-penguin-fridge": {
+   "img": [
+    "/cross-stitch/files/fun-penguin-fridge/penguin-in-the-fridge-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-penguin-fridge/penguin-in-the-fridge-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-ugly-duckling": {
+   "img": [
+    "/cross-stitch/files/fun-ugly-duckling/ugly-duckling-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-ugly-duckling/ugly-duckling-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-jack-box": {
+   "img": [
+    "/cross-stitch/files/fun-jack-box/jack-in-the-box-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-jack-box/jack-in-the-box-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-owl-coffee": {
+   "img": [
+    "/cross-stitch/files/fun-owl-coffee/owl-with-coffee-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-owl-coffee/owl-with-coffee-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-oni": {
+   "img": [
+    "/cross-stitch/files/fun-oni/under-the-oni-mask-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-oni/under-the-oni-mask-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-bigger-fish": {
+   "img": [
+    "/cross-stitch/files/fun-bigger-fish/bigger-fish-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-bigger-fish/bigger-fish-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-moon-cat": {
+   "img": [
+    "/cross-stitch/files/fun-moon-cat/cat-on-the-moon-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-moon-cat/cat-on-the-moon-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-croc-bird": {
+   "img": [
+    "/cross-stitch/files/fun-croc-bird/crocodile-and-bird-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-croc-bird/crocodile-and-bird-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-upright-bat": {
+   "img": [
+    "/cross-stitch/files/fun-upright-bat/one-bat-the-right-way-up-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-upright-bat/one-bat-the-right-way-up-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-cloud-umbrella": {
+   "img": [
+    "/cross-stitch/files/fun-cloud-umbrella/small-cloud-under-an-umbrella-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-cloud-umbrella/small-cloud-under-an-umbrella-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-van-gogh": {
+   "img": [
+    "/cross-stitch/files/fun-van-gogh/van-gogh-takes-a-selfie-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-van-gogh/van-gogh-takes-a-selfie-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-bowling-pins": {
+   "img": [
+    "/cross-stitch/files/fun-bowling-pins/frightened-bowling-pins-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-bowling-pins/frightened-bowling-pins-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-chilli": {
+   "img": [
+    "/cross-stitch/files/fun-chilli/fire-breathing-chili-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-chilli/fire-breathing-chili-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-monster": {
+   "img": [
+    "/cross-stitch/files/fun-monster/one-eyed-monster-with-a-monocle-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-monster/one-eyed-monster-with-a-monocle-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-rubber-duck": {
+   "img": [
+    "/cross-stitch/files/fun-rubber-duck/rubber-duck-and-a-fin-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-rubber-duck/rubber-duck-and-a-fin-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-dog-table": {
+   "img": [
+    "/cross-stitch/files/fun-dog-table/dog-and-sausage-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-dog-table/dog-and-sausage-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-pinocchio": {
+   "img": [
+    "/cross-stitch/files/fun-pinocchio/pinocchio-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-pinocchio/pinocchio-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-flytrap": {
+   "img": [
+    "/cross-stitch/files/fun-flytrap/venus-flytrap-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-flytrap/venus-flytrap-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-banana-coat": {
+   "img": [
+    "/cross-stitch/files/fun-banana-coat/banana-without-its-coat-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-banana-coat/banana-without-its-coat-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-corn-hair": {
+   "img": [
+    "/cross-stitch/files/fun-corn-hair/corn-with-popcorn-hair-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-corn-hair/corn-with-popcorn-hair-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-dragon-candles": {
+   "img": [
+    "/cross-stitch/files/fun-dragon-candles/dragon-lighting-the-candles-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-dragon-candles/dragon-lighting-the-candles-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-egg-flowers": {
+   "img": [
+    "/cross-stitch/files/fun-egg-flowers/fried-eggs-in-bloom-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-egg-flowers/fried-eggs-in-bloom-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-gopher-golf": {
+   "img": [
+    "/cross-stitch/files/fun-gopher-golf/gopher-and-the-golf-ball-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-gopher-golf/gopher-and-the-golf-ball-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-gorilla-phone": {
+   "img": [
+    "/cross-stitch/files/fun-gorilla-phone/gorilla-on-the-banana-phone-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-gorilla-phone/gorilla-on-the-banana-phone-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-hedgehog-cactus": {
+   "img": [
+    "/cross-stitch/files/fun-hedgehog-cactus/hedgehog-hugging-a-cactus-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-hedgehog-cactus/hedgehog-hugging-a-cactus-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-koala-lamp": {
+   "img": [
+    "/cross-stitch/files/fun-koala-lamp/koala-on-a-lamp-post-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-koala-lamp/koala-on-a-lamp-post-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-opera-glass": {
+   "img": [
+    "/cross-stitch/files/fun-opera-glass/opera-singer-and-the-glass-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-opera-glass/opera-singer-and-the-glass-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-peas-canoe": {
+   "img": [
+    "/cross-stitch/files/fun-peas-canoe/peas-in-a-canoe-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-peas-canoe/peas-in-a-canoe-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-broccoli": {
+   "img": [
+    "/cross-stitch/files/fun-broccoli/picnic-under-the-broccoli-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-broccoli/picnic-under-the-broccoli-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-guard-nest": {
+   "img": [
+    "/cross-stitch/files/fun-guard-nest/royal-guard-with-a-nest-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-guard-nest/royal-guard-with-a-nest-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-shark-brush": {
+   "img": [
+    "/cross-stitch/files/fun-shark-brush/shark-brushing-its-teeth-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-shark-brush/shark-brushing-its-teeth-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-snail-mail": {
+   "img": [
+    "/cross-stitch/files/fun-snail-mail/snail-mail-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-snail-mail/snail-mail-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-stork": {
+   "img": [
+    "/cross-stitch/files/fun-stork/stork-with-a-heavy-bundle-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-stork/stork-with-a-heavy-bundle-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-bottle": {
+   "img": [
+    "/cross-stitch/files/fun-bottle/text-message-in-a-bottle-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-bottle/text-message-in-a-bottle-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-two-heads": {
+   "img": [
+    "/cross-stitch/files/fun-two-heads/two-headed-dragon-and-one-ice-cream-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-two-heads/two-headed-dragon-and-one-ice-cream-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-sock-washer": {
+   "img": [
+    "/cross-stitch/files/fun-sock-washer/washing-machine-eating-socks-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-sock-washer/washing-machine-eating-socks-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-snowman-nose": {
+   "img": [
+    "/cross-stitch/files/fun-snowman-nose/horse-and-snowman-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-snowman-nose/horse-and-snowman-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-seal-bowl": {
+   "img": [
+    "/cross-stitch/files/fun-seal-bowl/seal-balancing-a-fishbowl-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-seal-bowl/seal-balancing-a-fishbowl-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-giraffe-car": {
+   "img": [
+    "/cross-stitch/files/fun-giraffe-car/giraffe-in-a-small-car-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-giraffe-car/giraffe-in-a-small-car-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-santa-stuck": {
+   "img": [
+    "/cross-stitch/files/fun-santa-stuck/santa-stuck-in-the-chimney-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-santa-stuck/santa-stuck-in-the-chimney-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-car-dog": {
+   "img": [
+    "/cross-stitch/files/fun-car-dog/dog-at-the-car-window-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-car-dog/dog-at-the-car-window-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-moon-gnome": {
+   "img": [
+    "/cross-stitch/files/fun-moon-gnome/astronaut-meets-a-garden-gnome-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-moon-gnome/astronaut-meets-a-garden-gnome-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-axolotl": {
+   "img": [
+    "/cross-stitch/files/fun-axolotl/axolotl-with-a-snorkel-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-axolotl/axolotl-with-a-snorkel-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-dumpling-sauna": {
+   "img": [
+    "/cross-stitch/files/fun-dumpling-sauna/dumpling-in-the-sauna-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-dumpling-sauna/dumpling-in-the-sauna-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-bed-monster": {
+   "img": [
+    "/cross-stitch/files/fun-bed-monster/monster-under-the-bed-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-bed-monster/monster-under-the-bed-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-rocking-napoleon": {
+   "img": [
+    "/cross-stitch/files/fun-rocking-napoleon/napoleon-on-a-rocking-horse-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-rocking-napoleon/napoleon-on-a-rocking-horse-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-pea-fork": {
+   "img": [
+    "/cross-stitch/files/fun-pea-fork/pea-running-from-a-fork-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-pea-fork/pea-running-from-a-fork-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-tea-bath": {
+   "img": [
+    "/cross-stitch/files/fun-tea-bath/tea-bag-in-a-hot-bath-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-tea-bath/tea-bag-in-a-hot-bath-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-cat-glass": {
+   "img": [
+    "/cross-stitch/files/fun-cat-glass/cat-pushing-a-glass-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-cat-glass/cat-pushing-a-glass-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-chick-pilot": {
+   "img": [
+    "/cross-stitch/files/fun-chick-pilot/chick-flying-a-paper-plane-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-chick-pilot/chick-flying-a-paper-plane-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-bremen": {
+   "img": [
+    "/cross-stitch/files/fun-bremen/town-musicians-of-bremen-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-bremen/town-musicians-of-bremen-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-avocado": {
+   "img": [
+    "/cross-stitch/files/fun-avocado/avocado-couple-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-avocado/avocado-couple-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-claw-machine": {
+   "img": [
+    "/cross-stitch/files/fun-claw-machine/claw-machine-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-claw-machine/claw-machine-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-kraken": {
+   "img": [
+    "/cross-stitch/files/fun-kraken/kraken-and-ship-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-kraken/kraken-and-ship-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-tiger-magpie": {
+   "img": [
+    "/cross-stitch/files/fun-tiger-magpie/tiger-and-magpie-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-tiger-magpie/tiger-and-magpie-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-brain-lift": {
+   "img": [
+    "/cross-stitch/files/fun-brain-lift/brain-lifting-weights-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-brain-lift/brain-lifting-weights-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-frog-prince": {
+   "img": [
+    "/cross-stitch/files/fun-frog-prince/frog-prince-after-the-kisses-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-frog-prince/frog-prince-after-the-kisses-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-kiwi": {
+   "img": [
+    "/cross-stitch/files/fun-kiwi/kiwi-and-kiwi-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-kiwi/kiwi-and-kiwi-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-magnet-knight": {
+   "img": [
+    "/cross-stitch/files/fun-magnet-knight/knight-stuck-to-a-magnet-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-magnet-knight/knight-stuck-to-a-magnet-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-mouse-love": {
+   "img": [
+    "/cross-stitch/files/fun-mouse-love/mouse-meets-mouse-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-mouse-love/mouse-meets-mouse-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-ant-cake": {
+   "img": [
+    "/cross-stitch/files/fun-ant-cake/ant-carrying-a-cake-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-ant-cake/ant-carrying-a-cake-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-dormouse": {
+   "img": [
+    "/cross-stitch/files/fun-dormouse/dormouse-in-the-teapot-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-dormouse/dormouse-in-the-teapot-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-tall-sandwich": {
+   "img": [
+    "/cross-stitch/files/fun-tall-sandwich/sandwich-too-tall-to-bite-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-tall-sandwich/sandwich-too-tall-to-bite-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-capybara": {
+   "img": [
+    "/cross-stitch/files/fun-capybara/capybara-in-a-hot-spring-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-capybara/capybara-in-a-hot-spring-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-hedgehog-balloon": {
+   "img": [
+    "/cross-stitch/files/fun-hedgehog-balloon/hedgehog-with-a-balloon-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-hedgehog-balloon/hedgehog-with-a-balloon-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-humpty": {
+   "img": [
+    "/cross-stitch/files/fun-humpty/humpty-dumpty-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-humpty/humpty-dumpty-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-shoe-house": {
+   "img": [
+    "/cross-stitch/files/fun-shoe-house/shoe-house-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-shoe-house/shoe-house-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-butterfly-dots": {
+   "img": [
+    "/cross-stitch/files/fun-butterfly-dots/butterfly-waiting-for-its-other-wing-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-butterfly-dots/butterfly-waiting-for-its-other-wing-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-square-wheel": {
+   "img": [
+    "/cross-stitch/files/fun-square-wheel/caveman-on-square-wheels-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-square-wheel/caveman-on-square-wheels-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-grandma-skate": {
+   "img": [
+    "/cross-stitch/files/fun-grandma-skate/grandma-on-a-skateboard-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-grandma-skate/grandma-on-a-skateboard-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-phoenix": {
+   "img": [
+    "/cross-stitch/files/fun-phoenix/phoenix-hatching-its-egg-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-phoenix/phoenix-hatching-its-egg-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-pufferfish": {
+   "img": [
+    "/cross-stitch/files/fun-pufferfish/pufferfish-stuck-in-a-swim-ring-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-pufferfish/pufferfish-stuck-in-a-swim-ring-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-hat-rabbit": {
+   "img": [
+    "/cross-stitch/files/fun-hat-rabbit/rabbit-pulls-out-a-magician-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-hat-rabbit/rabbit-pulls-out-a-magician-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-topiary": {
+   "img": [
+    "/cross-stitch/files/fun-topiary/topiary-poodle-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-topiary/topiary-poodle-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-zebra": {
+   "img": [
+    "/cross-stitch/files/fun-zebra/zebra-on-laundry-day-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-zebra/zebra-on-laundry-day-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-mouse-knight": {
+   "img": [
+    "/cross-stitch/files/fun-mouse-knight/mouse-knight-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-mouse-knight/mouse-knight-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-finger-puppets": {
+   "img": [
+    "/cross-stitch/files/fun-finger-puppets/finger-puppets-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-finger-puppets/finger-puppets-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-newton-apple": {
+   "img": [
+    "/cross-stitch/files/fun-newton-apple/newton-and-the-apple-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-newton-apple/newton-and-the-apple-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-monkey-peek": {
+   "img": [
+    "/cross-stitch/files/fun-monkey-peek/peeking-monkey-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-monkey-peek/peeking-monkey-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-sleepwalker": {
+   "img": [
+    "/cross-stitch/files/fun-sleepwalker/sleepwalker-on-the-roof-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-sleepwalker/sleepwalker-on-the-roof-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-balloon-dog": {
+   "img": [
+    "/cross-stitch/files/fun-balloon-dog/balloon-dog-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-balloon-dog/balloon-dog-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-chick": {
+   "img": [
+    "/cross-stitch/files/fun-chick/hatching-chick-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-chick/hatching-chick-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-pineapple": {
+   "img": [
+    "/cross-stitch/files/fun-pineapple/pineapple-in-sunglasses-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-pineapple/pineapple-in-sunglasses-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-luchador": {
+   "img": [
+    "/cross-stitch/files/fun-luchador/masked-wrestler-at-teatime-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-luchador/masked-wrestler-at-teatime-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-queen-bee": {
+   "img": [
+    "/cross-stitch/files/fun-queen-bee/queen-bee-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-queen-bee/queen-bee-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-fence-sheep": {
+   "img": [
+    "/cross-stitch/files/fun-fence-sheep/sheep-asleep-on-the-fence-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-fence-sheep/sheep-asleep-on-the-fence-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-ostrich": {
+   "img": [
+    "/cross-stitch/files/fun-ostrich/ostrich-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-ostrich/ostrich-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-medusa": {
+   "img": [
+    "/cross-stitch/files/fun-medusa/medusa-drying-her-hair-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-medusa/medusa-drying-her-hair-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-skunk": {
+   "img": [
+    "/cross-stitch/files/fun-skunk/skunk-with-a-clothespin-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-skunk/skunk-with-a-clothespin-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-hermit-crab": {
+   "img": [
+    "/cross-stitch/files/fun-hermit-crab/hermit-crab-in-a-teacup-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-hermit-crab/hermit-crab-in-a-teacup-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-kangaroo": {
+   "img": [
+    "/cross-stitch/files/fun-kangaroo/boxing-kangaroo-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-kangaroo/boxing-kangaroo-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-new-clothes": {
+   "img": [
+    "/cross-stitch/files/fun-new-clothes/emperor-s-new-clothes-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-new-clothes/emperor-s-new-clothes-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-panda": {
+   "img": [
+    "/cross-stitch/files/fun-panda/panda-playing-a-bamboo-flute-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-panda/panda-playing-a-bamboo-flute-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-wolf": {
+   "img": [
+    "/cross-stitch/files/fun-wolf/wolf-on-stage-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-wolf/wolf-on-stage-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-meerkat": {
+   "img": [
+    "/cross-stitch/files/fun-meerkat/meerkat-with-binoculars-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-meerkat/meerkat-with-binoculars-cross-stitch-chart.webp"
+   ]
+  },
+  "fun-gulliver": {
+   "img": [
+    "/cross-stitch/files/fun-gulliver/gulliver-tied-down-cross-stitch-pattern.webp",
+    "/cross-stitch/files/fun-gulliver/gulliver-tied-down-cross-stitch-chart.webp"
+   ]
+  },
   "next3-skier": {
    "img": [
     "/cross-stitch/files/next3-skier/skier-cross-stitch-pattern.webp",

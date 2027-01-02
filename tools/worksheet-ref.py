@@ -26,7 +26,7 @@ def build():
     (tmp / 'main.swift').write_text((HERE / 'worksheet-ref.swift').read_text())
     srcs = sorted(map(str, (SRC / 'Sources/CoordigoKit/Mystery').glob('*.swift'))) + [str(SRC / p) for p in [
         'Sources/Coordigo/Paper.swift', 'Sources/Coordigo/Atoms.swift', 'Sources/Coordigo/MysterySegments.swift',
-        'Sources/CoordigoKit/Drawing.swift', 'Sources/CoordigoKit/Palette.swift', 'Sources/CoordigoKit/Faces.swift']]
+        'Sources/CoordigoKit/Drawing.swift', 'Sources/CoordigoKit/Palette.swift', 'Sources/CoordigoKit/Faces.swift'] + [q for q in ['Sources/Shared/Digits.swift'] if (SRC / q).exists()]]
     subprocess.run(['swiftc', '-O', '-o', str(BIN), str(tmp / 'main.swift'), str(tmp / 'Worksheet.swift'), *srcs], check=True)
 
 build()

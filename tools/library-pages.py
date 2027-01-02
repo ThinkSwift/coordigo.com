@@ -457,15 +457,21 @@ for sec in ('cross-stitch',):
             q = os.path.join(base, name); shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
 
 order = newest + messages
+# written before any page is: a page of a new picture stops for its images, and the tools that make them read this list
+# what tools/page-files.py makes (each page's two images) and tools/drawing-files.py (the drawing)
+plan = lambda f: {'img': f['img'][:2], 'drawing': f['img'][2]}
+json.dump({'library': {d['id']: plan(files_of('library', d)) for d in order}, 'stitch': {d['id']: files_of('stitch', d) for d in newest} if STITCH else {}},
+          open(os.path.join(ROOT, 'tools', 'page-files.json'), 'w'), indent=1)
 for i, d in enumerate(order):
     sheet_page('library', d, order[i - 1] if i > 0 else None, order[i + 1] if i + 1 < len(order) else None)
+# every picture's own pages first: a list stops for a picture without images, and tools/page-files.py draws them from these pages
+for i, d in enumerate(newest if STITCH else []):
+    sheet_page('stitch', d, newest[i - 1] if i > 0 else None, newest[i + 1] if i + 1 < len(newest) else None)
 for k in range(1, hub_count('library') + 1): hub_page('library', k)
 for th in THEMES:
     for kind in ('library',) + (('stitch',) if STITCH else ()): theme_page(kind, th)
 for kind in (('stitch',) if STITCH else ()):
     for k in range(1, hub_count(kind) + 1): hub_page(kind, k)
-    for i, d in enumerate(newest):
-        sheet_page(kind, d, newest[i - 1] if i > 0 else None, newest[i + 1] if i + 1 < len(newest) else None)
 
 # MARK: Sitemap — every Library page, each picture's page with its image
 sm_path = os.path.join(ROOT, 'sitemap.xml'); sm = open(sm_path).read()
@@ -497,9 +503,5 @@ import datetime
 TODAY = datetime.date.today().isoformat()
 urls = [u.replace('</loc>', f'</loc><lastmod>{TODAY}</lastmod>', 1) for u in urls]
 sm = sm.replace('</urlset>', '\n'.join(urls) + '\n</urlset>')
-# what tools/page-files.py makes (each page's two images) and tools/drawing-files.py (the drawing)
-plan = lambda f: {'img': f['img'][:2], 'drawing': f['img'][2]}
-json.dump({'library': {d['id']: plan(files_of('library', d)) for d in order}, 'stitch': {d['id']: files_of('stitch', d) for d in newest} if STITCH else {}},
-          open(os.path.join(ROOT, 'tools', 'page-files.json'), 'w'), indent=1)
 open(sm_path, 'w').write(sm)
 print(f'{len(data)} pictures · {hub_count('library')} Library pages · {len(THEMES)} themes · {len(order)} picture pages · cross stitch: {hub_count('stitch')} hub pages and {len(newest)} pages')

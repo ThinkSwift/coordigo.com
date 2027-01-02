@@ -20,6 +20,8 @@ python3 "$SITE/tools/worksheet-words.py" "$TMP/src/Sources/Resources/Localizable
 git -C "$REPO" show "${WORDS_REF:-rules/coord-16-v0}:Docs/library-descriptions.json" > "$TMP/descriptions.json"
 # and the pictures' titles in every locale, from the messages' own file there
 git -C "$REPO" show "${WORDS_REF:-rules/coord-16-v0}:Docs/library-messages.json" > "$TMP/messages-rules.json"
+# each picture's cross stitch chart is the app's own (INC-2026-12-11-co-new-pictures-without-cross-stitch): new ones come with the ref
+if [ -d "$TMP/src/Sources/Resources/Printables/library/stitch" ]; then cp "$TMP/src/Sources/Resources/Printables/library/stitch/"*.json "$SITE/library/stitch/"; fi
 python3 "$SITE/tools/library-pages.py" "$TMP/lib.json" "$TMP/src/Sources/Resources/Mystery/library.json" "$TMP/faces.json" \
   "$TMP/src/Sources/Resources/Mystery/messages.json" "$TMP/src/Sources/Resources/Localizable.xcstrings" "$TMP/descriptions.json" "$TMP/messages-rules.json"
 # the home, and support, privacy and the forwarding pages (founder 2026-12-23, RDM-co-web-clean-site: this site has its own
